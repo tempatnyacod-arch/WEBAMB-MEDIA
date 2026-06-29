@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMB Media — User Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'emerald-glow': '0 0 20px rgba(16, 185, 129, 0.15)',
+            'emerald-glow-strong': '0 0 35px rgba(16, 185, 129, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar - same as index.html */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #010603; }
+    ::-webkit-scrollbar-thumb { background: #0e291b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+    /* Ambient glow backgrounds */
+    .ambient-glow-1 {
+      background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(0,0,0,0) 70%);
+    }
+    .ambient-glow-2 {
+      background: radial-gradient(circle, rgba(4,120,87,0.06) 0%, rgba(0,0,0,0) 70%);
+    }
+
+    /* Smooth transitions */
+    .transition-theme {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#010603] text-[#f8fafc] font-sans antialiased overflow-x-hidden transition-theme">
+
+  <!-- Ambient glow backgrounds -->
+  <div class="fixed top-0 right-0 w-full max-w-[600px] h-[400px] ambient-glow-1 pointer-events-none z-0"></div>
+  <div class="fixed bottom-0 left-0 w-full max-w-[500px] h-[300px] ambient-glow-2 pointer-events-none z-0 hidden sm:block"></div>
+
+  <!-- Sidebar - same style as index.html -->
+  <aside class="fixed left-0 top-0 bottom-0 w-56 sm:w-64 bg-[#060f0a] border-r border-[#0e291b] z-20 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-[#0e291b]">
+      <div class="flex items-center gap-2">
+        <span class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm tracking-widest shadow-emerald-glow shadow-md">
+          AMB Media
+        </span>
+        <span class="text-[10px] sm:text-xs font-mono text-[#10b981] bg-[#10b981]/10 px-2 sm:px-3 py-1 rounded-full border border-[#10b981]/30">USER</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="flex-1 p-3 sm:p-4">
+      <div class="space-y-1">
+        <button onclick="showTab('dashboard')" data-tab="dashboard" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 bg-[#10b981]/10 text-[#10b981] hover:bg-[#10b981]/10 hover:text-[#10b981] transition-all">
+          <span>📊</span> Dashboard
+        </button>
+        <button onclick="showTab('tutorial')" data-tab="tutorial" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
+          <span>🎬</span> Tutorial
+        </button>
+        <button onclick="showTab('download')" data-tab="download" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
+          <span>⬇️</span> Download
+        </button>
+        <button onclick="showTab('updates')" data-tab="updates" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
+          <span>📝</span> Updates
+        </button>
+      </div>
+    </nav>
+
+    <!-- User Info & Logout -->
+    <div class="p-4 sm:p-5 border-t border-[#0e291b]">
+      <div class="text-[10px] sm:text-xs text-slate-500 mb-2 font-mono truncate" id="userEmail">User</div>
+      <button onclick="logout()" class="w-full px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-slate-400 hover:text-red-400 transition-colors flex items-center gap-2 rounded-lg hover:bg-[#0e291b]/30">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" x2="9" y1="12" y2="12"/>
+        </svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="ml-56 sm:ml-64 min-h-screen flex flex-col">
+
+    <!-- Page Header -->
+    <div class="bg-[#060f0a] border-b border-[#0e291b] px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-sm sm:text-base lg:text-lg font-bold text-white" id="pageTitle">Dashboard</h1>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="statusBadge" class="text-[10px] sm:text-xs text-[#10b981] bg-[#10b981]/10 px-2 sm:px-3 py-1 rounded-full border border-[#10b981]/30">Premium</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Wrapper -->
+    <div class="flex-1 p-4 sm:p-6">
+
+      <!-- ========== DASHBOARD TAB ========== -->
+      <div id="tab-dashboard" class="tab-content">
+
+        <!-- Account Status Card -->
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6" id="accountCard">
+          <div class="flex items-start justify-between mb-4 sm:mb-6">
+            <div>
+              <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+                Akun Anda
+              </h2>
+            </div>
+            <span id="statusBadgeCard" class="inline-flex px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-semibold rounded-full border bg-green-500/10 text-green-400 border-green-500/30">
+              Aktif
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-xs text-slate-400 mb-1">Email</div>
+              <div class="text-xs sm:text-sm font-medium text-white truncate" id="detailEmail">-</div>
+            </div>
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-xs text-slate-400 mb-1">User ID</div>
+              <div class="text-[10px] sm:text-xs font-mono text-[#10b981] truncate" id="detailUserId">-</div>
+            </div>
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-xs text-slate-400 mb-1">Expired Date</div>
+              <div class="text-xs sm:text-sm font-medium text-white" id="detailExpired">-</div>
+            </div>
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-xs text-slate-400 mb-1">Hardware ID (HWID)</div>
+              <div class="text-[10px] sm:text-xs font-mono text-[#10b981] truncate" id="detailHwid">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expired Warning (Hidden by default) -->
+        <div class="hidden bg-yellow-500/10 border border-yellow-500/30 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6" id="expiredWarning">
+          <div class="flex items-start gap-3 sm:gap-4">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-yellow-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" sm:width-24 height="20" sm:height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" x2="12" y1="9" y2="13"/>
+                <line x1="12" x2="12.01" y1="17" y2="17"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-base sm:text-lg font-bold text-yellow-400 mb-2">Akun Expired!</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mb-3 sm:mb-4">Masa aktif akun Anda sudah habis. Hubungi admin untuk perpanjangan.</p>
+              <a href="https://wa.me/6281227717763" target="_blank" id="waRenewLink" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-medium rounded-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" sm:width="18" height="16" sm:height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Hubungi Admin via WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links Card -->
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
+          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-3 sm:mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            Menu Cepat
+          </h2>
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <button onclick="showTab('download')" class="p-3 sm:p-4 bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl hover:border-[#10b981]/50 transition-all text-left">
+              <div class="flex items-center gap-2 sm:gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-[#10b981]/20 rounded-lg sm:rounded-xl flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                </div>
+                <div>
+                  <div class="text-white font-medium text-xs sm:text-sm">Download</div>
+                  <div class="text-slate-400 text-[10px] sm:text-xs">AMB Media Seedance</div>
+                </div>
+              </div>
+            </button>
+            <button onclick="showTab('tutorial')" class="p-3 sm:p-4 bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl hover:border-[#10b981]/50 transition-all text-left">
+              <div class="flex items-center gap-2 sm:gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-[#10b981]/20 rounded-lg sm:rounded-xl flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                </div>
+                <div>
+                  <div class="text-white font-medium text-xs sm:text-sm">Tutorial</div>
+                  <div class="text-slate-400 text-[10px] sm:text-xs">Cara penggunaan</div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- End Dashboard Tab -->
+
+      <!-- ========== TUTORIAL TAB ========== -->
+      <div id="tab-tutorial" class="tab-content hidden">
+
+        <!-- Tutorial Section -->
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6" id="tutorialSection">
+          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-3 sm:mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8"/>
+            </svg>
+            Tutorial
+          </h2>
+
+          <div class="bg-[#010603] rounded-lg sm:rounded-xl p-2" id="youtubeContainer">
+            <div class="aspect-video bg-[#0e291b] rounded-lg sm:rounded-xl flex items-center justify-center" id="youtubePlaceholder" style="max-height: 280px;">
+              <div class="text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" sm:width-36 height="32" sm:height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2 opacity-50">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+                </svg>
+                <p class="text-slate-400 text-xs sm:text-sm">Tutorial belum tersedia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- End Tutorial Tab -->
+
+      <!-- ========== DOWNLOAD TAB ========== -->
+      <div id="tab-download" class="tab-content hidden">
+
+        <!-- Download Section -->
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
+          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-3 sm:mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" x2="12" y1="15" y2="3"/>
+            </svg>
+            Download Software
+          </h2>
+
+          <div class="bg-[#010603] border border-[#10b981]/30 rounded-lg sm:rounded-xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2 sm:mb-3">
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 bg-[#10b981]/20 rounded-xl flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" sm:width-24 height="20" sm:height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-white font-bold text-sm sm:text-base">AMB Media Seedance</h3>
+                    <p class="text-[10px] sm:text-xs text-slate-400" id="softwareVersion">Version 1.0.0</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-3 sm:gap-4 text-[10px] sm:text-xs text-slate-400">
+                  <span>📦 <span id="fileSize">~45 MB</span></span>
+                  <span>📅 <span id="lastUpdated">29 Juni 2026</span></span>
+                  <span>💻 Windows 10/11</span>
+                </div>
+              </div>
+              <a href="#" id="downloadBtn" target="_blank" class="w-full sm:w-auto py-2.5 sm:py-3 px-4 sm:px-6 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-emerald-glow hover:shadow-emerald-glow-strong">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- End Download Tab -->
+
+      <!-- ========== UPDATES TAB ========== -->
+      <div id="tab-updates" class="tab-content hidden">
+
+        <!-- Changelog / Updates Section -->
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6">
+          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-3 sm:mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" x2="8" y1="13" y2="13"/>
+              <line x1="16" x2="8" y1="17" y2="17"/>
+              <line x1="10" x2="8" y1="9" y2="9"/>
+            </svg>
+            Update Terbaru
+          </h2>
+
+          <div class="space-y-3 sm:space-y-4" id="changelogList">
+            <!-- Update 1 -->
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 border-l-4 border-[#10b981]">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-[#10b981] text-[#010603] text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded">v1.2.0</span>
+                <span class="text-[10px] sm:text-xs text-slate-400">29 Juni 2026</span>
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 ml-4">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Perbaikan bug login HWID
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Optimasi performa aplikasi
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  UI improvement
+                </li>
+              </ul>
+            </div>
+
+            <!-- Update 2 -->
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 border-l-4 border-[#0e291b]">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-slate-600 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded">v1.1.0</span>
+                <span class="text-[10px] sm:text-xs text-slate-400">20 Juni 2026</span>
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 ml-4">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Fitur baru: Auto-update
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Tambah support untuk resolusi 4K
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Bug fix minor
+                </li>
+              </ul>
+            </div>
+
+            <!-- Update 3 -->
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 border-l-4 border-slate-700">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-slate-700 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded">v1.0.0</span>
+                <span class="text-[10px] sm:text-xs text-slate-400">1 Juni 2026</span>
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 ml-4">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">🎉</span>
+                  Rilis pertama AMB Media Seedance
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Download video TikTok tanpa watermark
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  HWID binding untuk keamanan
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- End Updates Tab -->
+
+    </div><!-- End Content Wrapper -->
+
+    <!-- Footer -->
+    <footer class="bg-[#060f0a] border-t border-[#0e291b] py-3 sm:py-4 mt-auto">
+      <div class="text-center text-[10px] sm:text-xs text-slate-500">
+        © 2026 AMB Media. Dibuat dengan ❤️ untuk kreator Indonesia.
+      </div>
+    </footer>
+
+  </div><!-- End Main Content Area -->
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center">
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-xl p-4 sm:p-6 flex items-center gap-3 sm:gap-4">
+      <div class="animate-spin w-5 h-5 sm:w-6 sm:h-6 border-2 border-[#10b981] border-t-transparent rounded-full"></div>
+      <span class="text-white text-sm">Memuat...</span>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 hidden">
+    <div class="bg-[#10b981] text-[#010603] px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium shadow-lg shadow-emerald-500/30 flex items-center gap-2 sm:gap-3 text-sm">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastMessage">Success!</span>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="js/api-client.js?v=20260629"></script>
+  <script>
+    // Tab titles
+    const TAB_TITLES = {
+      dashboard: 'Dashboard',
+      tutorial: 'Tutorial',
+      download: 'Download',
+      updates: 'Updates'
+    };
+
+    // Tab switching function
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('bg-[#10b981]/10', 'text-[#10b981]');
+        el.classList.add('text-slate-400');
+      });
+
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-[#10b981]/10', 'text-[#10b981]');
+        activeBtn.classList.remove('text-slate-400');
+      }
+
+      // Update page title
+      if (TAB_TITLES[tabName]) {
+        document.getElementById('pageTitle').textContent = TAB_TITLES[tabName];
+      }
+    }
+
+    // Check auth
+    const userData = JSON.parse(localStorage.getItem('amb_user') || 'null');
+    if (!userData) {
+      window.location.href = 'user-login.html';
+    }
+
+    // Show user email
+    document.getElementById('userEmail').textContent = userData?.email || 'User';
+    document.getElementById('detailEmail').textContent = userData?.email || '-';
+
+    // Load user data
+    let currentUser = null;
+
+    function showLoading() { document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+
+    async function loadUserData() {
+      showLoading();
+      try {
+        const result = await api.getUsers();
+        if (result.success) {
+          currentUser = result.data.find(u => u.username === userData.email);
+
+          if (currentUser) {
+            // Update UI
+            document.getElementById('detailUserId').textContent = currentUser.user_id || '-';
+            document.getElementById('detailHwid').textContent = currentUser.hwid || 'Belum ter-bind';
+
+            // Check expired
+            const isExpired = currentUser.expired_at && currentUser.expired_at !== 'forever' && new Date(currentUser.expired_at) < new Date();
+
+            if (isExpired) {
+              document.getElementById('accountCard').classList.add('hidden');
+              document.getElementById('expiredWarning').classList.remove('hidden');
+              document.getElementById('statusBadge').className = 'text-[10px] sm:text-xs text-red-400 bg-red-500/10 px-2 sm:px-3 py-1 rounded-full border border-red-500/30';
+              document.getElementById('statusBadge').textContent = 'Expired';
+              document.getElementById('statusBadgeCard').className = 'inline-flex px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-semibold rounded-full border bg-red-500/10 text-red-400 border-red-500/30';
+              document.getElementById('statusBadgeCard').textContent = 'Expired';
+            } else {
+              document.getElementById('detailExpired').textContent = formatDate(currentUser.expired_at);
+            }
+          } else {
+            showToast('Data user tidak ditemukan');
+          }
+        }
+      } catch (e) {
+        console.error('Error:', e);
+        showToast('Gagal memuat data');
+      }
+      hideLoading();
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr || dateStr === 'forever') return 'Forever';
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function logout() {
+      localStorage.removeItem('amb_user');
+      window.location.href = 'user-login.html';
+    }
+
+    // Load settings and download link from server
+    async function loadSettings() {
+      try {
+        console.log('[Settings] Loading settings...');
+        const result = await api.getSettings();
+        console.log('[Settings] Response:', result);
+
+        if (result.success && result.data) {
+          const settings = result.data;
+
+          // Update download link
+          if (settings.drive_link) {
+            const downloadBtn = document.getElementById('downloadBtn');
+            if (downloadBtn) {
+              downloadBtn.href = settings.drive_link;
+            }
+          }
+
+          // Load YouTube video
+          console.log('[Settings] Checking youtube_link in settings:', settings.youtube_link);
+          if (settings.youtube_link) {
+            const videoId = extractYouTubeId(settings.youtube_link);
+            console.log('[Settings] Extracted video ID:', videoId);
+
+            const container = document.getElementById('youtubeContainer');
+            const placeholder = document.getElementById('youtubePlaceholder');
+
+            if (videoId && container) {
+              // Create iframe with YouTube embed
+              const iframe = document.createElement('iframe');
+              iframe.id = 'youtubeEmbed';
+              iframe.className = 'aspect-video w-full rounded-lg sm:rounded-xl';
+              iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`;
+              iframe.frameBorder = '0';
+              iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+              iframe.allowFullscreen = true;
+              iframe.loading = 'lazy';
+
+              // Replace placeholder with iframe
+              container.innerHTML = '';
+              container.appendChild(iframe);
+              console.log('[Settings] YouTube iframe created successfully');
+            } else if (placeholder) {
+              // Video ID extraction failed - show thumbnail with play button
+              placeholder.innerHTML = `
+                <a href="${settings.youtube_link}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-4 hover:opacity-80 transition-opacity">
+                  <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mb-3 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                  </div>
+                  <p class="text-slate-400 text-xs sm:text-sm">Klik untuk menonton di YouTube</p>
+                </a>
+              `;
+            }
+          } else {
+            // No YouTube link - show message
+            const placeholder = document.getElementById('youtubePlaceholder');
+            if (placeholder) {
+              placeholder.innerHTML = `
+                <div class="text-center p-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="mx-auto mb-3 opacity-50">
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+                  </svg>
+                  <p class="text-slate-400 text-xs sm:text-sm">Video tutorial belum tersedia</p>
+                  <p class="text-slate-500 text-[10px] sm:text-xs mt-1">Hubungi admin untuk info lebih lanjut</p>
+                </div>
+              `;
+            }
+          }
+        }
+      } catch (e) {
+        console.error('[Settings] Error loading settings:', e);
+      }
+    }
+
+    // Update WhatsApp link with email and load settings
+    document.addEventListener('DOMContentLoaded', () => {
+      // Update WhatsApp link
+      const waLink = document.getElementById('waRenewLink');
+      if (waLink && userData?.email) {
+        waLink.href = `https://wa.me/6281227717763?text=Halo%20admin,%20saya%20ingin%20perpanjang%20akun%20Seedance.%20Email:%20${encodeURIComponent(userData.email)}`;
+      }
+
+      // Load settings from server
+      loadSettings();
+      loadUserData();
+    });
+
+    // Extract YouTube video ID from URL
+    function extractYouTubeId(url) {
+      const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regex);
+      return match ? match[1] : null;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMB Media — Admin Settings</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'emerald-glow': '0 0 20px rgba(16, 185, 129, 0.15)',
+            'emerald-glow-strong': '0 0 35px rgba(16, 185, 129, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar - same as index.html */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #010603; }
+    ::-webkit-scrollbar-thumb { background: #0e291b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+    /* Ambient glow backgrounds */
+    .ambient-glow-1 {
+      background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(0,0,0,0) 70%);
+    }
+    .ambient-glow-2 {
+      background: radial-gradient(circle, rgba(4,120,87,0.06) 0%, rgba(0,0,0,0) 70%);
+    }
+
+    /* Smooth transitions */
+    .transition-theme {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#010603] text-[#f8fafc] font-sans antialiased min-h-screen">
+
+  <!-- Ambient glow backgrounds -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] ambient-glow-1 pointer-events-none z-0"></div>
+  <div class="fixed bottom-0 left-1/4 w-full max-w-[800px] h-[400px] ambient-glow-2 pointer-events-none z-0 hidden sm:block"></div>
+
+  <!-- Header - same style as index.html -->
+  <header class="relative z-10 bg-[#010603]/95 backdrop-blur-md border-b border-[#0e291b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="index.html" class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm tracking-widest shadow-emerald-glow shadow-md">
+          AMB Media
+        </a>
+        <span class="text-xs font-mono text-[#10b981] bg-[#10b981]/10 px-3 py-1 rounded-full border border-[#10b981]/30">ADMIN</span>
+      </div>
+      <a href="admin-dashboard.html" class="text-xs sm:text-sm text-slate-400 hover:text-white transition-colors flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Dashboard
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <h1 class="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">⚙️ Settings</h1>
+
+    <!-- General Settings -->
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
+      <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30">
+        <h2 class="text-sm sm:text-base font-bold text-white">Pengaturan Umum</h2>
+        <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Nomor WA & harga paket</p>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
+        <!-- WA Number -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="sm:w-40 sm:text-right flex-shrink-0">
+            <label class="block text-xs sm:text-sm font-medium text-white">Nomor WhatsApp</label>
+            <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Notifikasi order</p>
+          </div>
+          <div class="flex-1 relative">
+            <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">+</span>
+            <input type="text" id="settingWA" placeholder="628xxxxxxxxx" value="6281227717763" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-7 sm:pl-8 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
+          </div>
+        </div>
+
+        <!-- Weekly Price -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="sm:w-40 sm:text-right flex-shrink-0">
+            <label class="block text-xs sm:text-sm font-medium text-white">Paket Weekly</label>
+            <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Harga 7 hari</p>
+          </div>
+          <div class="flex-1 relative">
+            <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">Rp</span>
+            <input type="number" id="settingWeeklyPrice" value="49000" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
+          </div>
+        </div>
+
+        <!-- Monthly Price -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="sm:w-40 sm:text-right flex-shrink-0">
+            <label class="block text-xs sm:text-sm font-medium text-white">Paket Monthly</label>
+            <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Harga 30 hari</p>
+          </div>
+          <div class="flex-1 relative">
+            <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">Rp</span>
+            <input type="number" id="settingMonthlyPrice" value="149000" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download & Video Links -->
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
+      <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30">
+        <h2 class="text-sm sm:text-base font-bold text-white">Link Download & Video</h2>
+        <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Google Drive & YouTube</p>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
+        <!-- Drive Link -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="sm:w-40 sm:text-right flex-shrink-0">
+            <label class="block text-xs sm:text-sm font-medium text-white">Download Software</label>
+            <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link Google Drive</p>
+          </div>
+          <div class="flex-1 relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+            <input type="url" id="settingDriveLink" placeholder="https://drive.google.com/..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
+          </div>
+        </div>
+
+        <!-- YouTube Link -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="sm:w-40 sm:text-right flex-shrink-0">
+            <label class="block text-xs sm:text-sm font-medium text-white">Tutorial Video</label>
+            <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link YouTube</p>
+          </div>
+          <div class="flex-1 relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="#ff0000" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+            </svg>
+            <input type="url" id="settingYouTubeLink" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spreadsheet Info -->
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
+      <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30">
+        <h2 class="text-sm sm:text-base font-bold text-white">Info Spreadsheet</h2>
+        <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">ID spreadsheet yang digunakan</p>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-3 sm:space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="sm:w-40 sm:text-right flex-shrink-0">
+            <label class="block text-xs sm:text-sm font-medium text-white">Order Database</label>
+          </div>
+          <div class="flex-1">
+            <div class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5">
+              <code class="text-[10px] sm:text-xs text-[#10b981] font-mono break-all" id="settingOrderSheet">1f3bC3KA2oZlLuHLOV56bWpyL3rjHezwcSa7Zjg-Qpko</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+          <div class="sm:w-40 sm:text-right flex-shrink-0">
+            <label class="block text-xs sm:text-sm font-medium text-white">User Database</label>
+          </div>
+          <div class="flex-1">
+            <div class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5">
+              <code class="text-[10px] sm:text-xs text-[#10b981] font-mono break-all" id="settingUserSheet">11osPFpiSIlstTj45euOyx_Md5mL2V3RS_zHq-gHyXRs</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="flex justify-end">
+      <button onclick="saveSettings()" class="px-5 sm:px-8 py-2.5 sm:py-3 sm:py-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-sm rounded-xl transition-all shadow-emerald-glow hover:shadow-emerald-glow-strong flex items-center gap-2 sm:gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width="20" height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        Simpan Pengaturan
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 hidden">
+    <div class="bg-[#10b981] text-[#010603] px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-medium shadow-lg shadow-emerald-500/30 flex items-center gap-2 sm:gap-3 text-sm">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width="20" height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastMessage">Success!</span>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="js/api-client.js?v=20260629"></script>
+  <script>
+    // ============ AUTH GUARD ============
+    (function() {
+      const adminData = localStorage.getItem('amb_admin');
+      const token = localStorage.getItem('amb_token');
+
+      if (!adminData || !token) {
+        window.location.href = 'admin-login.html';
+        return;
+      }
+
+      // Check session expiration (24 hours)
+      try {
+        const admin = JSON.parse(adminData);
+        const sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+        if (Date.now() - admin.loginAt > sessionDuration) {
+          localStorage.removeItem('amb_admin');
+          localStorage.removeItem('amb_token');
+          window.location.href = 'admin-login.html?expired=1';
+          return;
+        }
+      } catch (e) {
+        localStorage.removeItem('amb_admin');
+        localStorage.removeItem('amb_token');
+        window.location.href = 'admin-login.html';
+        return;
+      }
+    })();
+
+    // ============ API CONFIGURATION ============
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztb09CYgSOilRpw3W2xX9re4zPVna57GUcMyVIlRnCC3CwZLFJ8fZr9EWjQmD6QdYt/exec';
+    const LOCAL_SERVER_URL = 'http://localhost:3001';
+
+    function getApiBase() {
+      const storedUrl = localStorage.getItem('API_URL');
+      if (storedUrl) return storedUrl;
+      const host = window.location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1' || host.includes('localhost')) {
+        return LOCAL_SERVER_URL;
+      }
+      if (host.includes('.web.app') || host.includes('.firebaseapp.com')) {
+        return APPS_SCRIPT_URL;
+      }
+      return LOCAL_SERVER_URL;
+    }
+
+    const API_BASE = getApiBase();
+
+    async function loadSettings() {
+      try {
+        const response = await fetch(API_BASE + '/api/settings');
+        const result = await response.json();
+        if (result.success && result.data) {
+          if (result.data.wa) document.getElementById('settingWA').value = result.data.wa;
+          if (result.data.drive_link) document.getElementById('settingDriveLink').value = result.data.drive_link;
+          if (result.data.youtube_link) document.getElementById('settingYouTubeLink').value = result.data.youtube_link;
+          if (result.data.weekly_price) document.getElementById('settingWeeklyPrice').value = result.data.weekly_price;
+          if (result.data.monthly_price) document.getElementById('settingMonthlyPrice').value = result.data.monthly_price;
+        }
+      } catch (e) {
+        console.error('Load settings error:', e);
+      }
+    }
+
+    async function saveSettings() {
+      const settings = {
+        wa: document.getElementById('settingWA').value,
+        drive_link: document.getElementById('settingDriveLink').value,
+        youtube_link: document.getElementById('settingYouTubeLink').value,
+        weekly_price: document.getElementById('settingWeeklyPrice').value,
+        monthly_price: document.getElementById('settingMonthlyPrice').value
+      };
+
+      try {
+        const response = await fetch(API_BASE + '/api/settings/bulk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ settings })
+        });
+        const result = await response.json();
+        if (result.success) {
+          showToast('Pengaturan berhasil disimpan!');
+        } else {
+          showToast('Gagal menyimpan pengaturan');
+        }
+      } catch (e) {
+        showToast('Gagal menyimpan pengaturan');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Init
+    loadSettings();
+  </script>
+</body>
+</html>
