@@ -127,7 +127,7 @@
     <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
       <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30">
         <h2 class="text-sm sm:text-base font-bold text-white">Link Download & Video</h2>
-        <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Google Drive, YouTube & PDF</p>
+        <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Google Drive & YouTube</p>
       </div>
 
       <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
@@ -157,39 +157,6 @@
               <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
             </svg>
             <input type="url" id="settingYouTubeLink" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
-          </div>
-        </div>
-
-        <!-- Landing YouTube Link -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-          <div class="sm:w-40 sm:text-right flex-shrink-0">
-            <label class="block text-xs sm:text-sm font-medium text-white">Video Landing Page</label>
-            <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link YouTube Landing</p>
-          </div>
-          <div class="flex-1 relative">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
-              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
-            </svg>
-            <input type="url" id="settingLandingYouTubeLink" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
-          </div>
-        </div>
-
-        <!-- PDF Link -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-          <div class="sm:w-40 sm:text-right flex-shrink-0">
-            <label class="block text-xs sm:text-sm font-medium text-white">Dokumen PDF</label>
-            <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link PDF (Drive)</p>
-          </div>
-          <div class="flex-1 relative">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" x2="8" y1="13" y2="13"/>
-              <line x1="16" x2="8" y1="17" y2="17"/>
-              <line x1="10" x2="8" y1="9" y2="9"/>
-            </svg>
-            <input type="url" id="settingPdfLink" placeholder="https://drive.google.com/file/d/.../view" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
           </div>
         </div>
       </div>
@@ -250,7 +217,7 @@
   </div>
 
   <!-- Script -->
-  <script src="js/api-client.js?v=20260629_jsonp_v2"></script>
+  <script src="js/api-client.js?v=20260629"></script>
   <script>
     // ============ AUTH GUARD ============
     (function() {
@@ -301,13 +268,12 @@
 
     async function loadSettings() {
       try {
-        const result = await api.getSettings();
+        const response = await fetch(API_BASE + '/api/settings');
+        const result = await response.json();
         if (result.success && result.data) {
           if (result.data.wa) document.getElementById('settingWA').value = result.data.wa;
           if (result.data.drive_link) document.getElementById('settingDriveLink').value = result.data.drive_link;
           if (result.data.youtube_link) document.getElementById('settingYouTubeLink').value = result.data.youtube_link;
-          if (result.data.landing_youtube_link) document.getElementById('settingLandingYouTubeLink').value = result.data.landing_youtube_link;
-          if (result.data.pdf_link) document.getElementById('settingPdfLink').value = result.data.pdf_link;
           if (result.data.weekly_price) document.getElementById('settingWeeklyPrice').value = result.data.weekly_price;
           if (result.data.monthly_price) document.getElementById('settingMonthlyPrice').value = result.data.monthly_price;
         }
@@ -321,14 +287,17 @@
         wa: document.getElementById('settingWA').value,
         drive_link: document.getElementById('settingDriveLink').value,
         youtube_link: document.getElementById('settingYouTubeLink').value,
-        landing_youtube_link: document.getElementById('settingLandingYouTubeLink').value,
-        pdf_link: document.getElementById('settingPdfLink').value,
         weekly_price: document.getElementById('settingWeeklyPrice').value,
         monthly_price: document.getElementById('settingMonthlyPrice').value
       };
 
       try {
-        const result = await api.saveSettings(settings);
+        const response = await fetch(API_BASE + '/api/settings/bulk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ settings })
+        });
+        const result = await response.json();
         if (result.success) {
           showToast('Pengaturan berhasil disimpan!');
         } else {

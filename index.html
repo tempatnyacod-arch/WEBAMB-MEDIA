@@ -95,9 +95,6 @@
 
     <!-- Header CTA -->
     <div class="flex items-center gap-2 sm:gap-3">
-      <a href="login.html" class="hidden lg:inline-block px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg border border-[#10b981]/50 bg-[#010603] text-xs sm:text-sm font-semibold text-[#10b981] hover:bg-[#10b981]/10 transition-all duration-300 shadow-emerald-glow text-center">
-        Masuk
-      </a>
       <a href="#pricing-section" class="hidden lg:inline-block px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg border border-[#10b981] bg-[#010603] text-xs sm:text-sm font-semibold text-[#10b981] hover:bg-[#10b981]/10 transition-all duration-300 shadow-emerald-glow text-center">
         Mulai Sekarang
       </a>
@@ -118,7 +115,6 @@
       <a href="#pricing-section" onclick="closeMobileMenu()" class="text-slate-400 hover:text-white py-2 border-b border-[#0e291b] transition-colors">Harga Paket</a>
       <a href="#faq-section" onclick="closeMobileMenu()" class="text-slate-400 hover:text-white py-2 border-b border-[#0e291b] transition-colors">FAQ</a>
     </nav>
-    <a href="login.html" onclick="closeMobileMenu()" class="block w-full py-3 text-center rounded-xl border border-[#10b981] text-[#10b981] font-bold text-sm mb-2">Masuk</a>
     <a href="#pricing-section" onclick="closeMobileMenu()" class="block w-full py-3 text-center rounded-xl bg-[#10b981] text-[#010603] font-bold text-sm">Beli Lisensi Sekarang</a>
   </div>
 
@@ -209,9 +205,7 @@
 
     <!-- Demo Video -->
     <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-3 sm:p-6 max-w-4xl mx-auto mb-6 sm:mb-10">
-      <div id="landingVideoWrapper" onclick="playLandingVideo()" class="relative bg-[#010603] rounded-lg sm:rounded-xl overflow-hidden aspect-video flex items-center justify-center group cursor-pointer">
-        <!-- Thumbnail Image -->
-        <img id="landingVideoThumbnail" src="https://img.youtube.com/vi/v6_rLWeR2U8/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/v6_rLWeR2U8/hqdefault.jpg'; this.onerror=null;" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" referrerPolicy="no-referrer">
+      <div class="relative bg-[#010603] rounded-lg sm:rounded-xl overflow-hidden aspect-video flex items-center justify-center group cursor-pointer">
         <div class="absolute inset-0 bg-gradient-to-br from-[#10b981]/10 via-transparent to-[#047857]/10"></div>
         <div class="absolute inset-0 flex items-center justify-center">
           <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#10b981]/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -230,7 +224,33 @@
       </div>
     </div>
 
-
+    <!-- Example prompts -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto">
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl p-3 sm:p-4 hover:border-[#10b981]/40 transition-all">
+        <div class="text-[9px] sm:text-[10px] font-mono text-[#10b981] mb-1 sm:mb-2">📹 YOUTUBE SHORT</div>
+        <p class="text-[10px] sm:text-xs text-slate-300 italic line-clamp-2 sm:line-clamp-none">"Cinematic drone shot of sunrise over Bali..."</p>
+        <div class="mt-2 sm:mt-3 flex gap-1.5 text-[8px] sm:text-[9px] text-slate-500 font-mono">
+          <span class="bg-[#010603] px-1.5 py-0.5 rounded">15s</span>
+          <span class="bg-[#010603] px-1.5 py-0.5 rounded">4K</span>
+        </div>
+      </div>
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl p-3 sm:p-4 hover:border-[#10b981]/40 transition-all">
+        <div class="text-[9px] sm:text-[10px] font-mono text-[#10b981] mb-1 sm:mb-2">🎬 TIKTOK REELS</div>
+        <p class="text-[10px] sm:text-xs text-slate-300 italic line-clamp-2 sm:line-clamp-none">"Close-up portrait of woman, underwater..."</p>
+        <div class="mt-2 sm:mt-3 flex gap-1.5 text-[8px] sm:text-[9px] text-slate-500 font-mono">
+          <span class="bg-[#010603] px-1.5 py-0.5 rounded">10s</span>
+          <span class="bg-[#010603] px-1.5 py-0.5 rounded">1080p</span>
+        </div>
+      </div>
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl p-3 sm:p-4 hover:border-[#10b981]/40 transition-all">
+        <div class="text-[9px] sm:text-[10px] font-mono text-[#10b981] mb-1 sm:mb-2">🖼️ THUMBNAIL</div>
+        <p class="text-[10px] sm:text-xs text-slate-300 italic line-clamp-2 sm:line-clamp-none">"Epic fantasy warrior, dramatic lightning..."</p>
+        <div class="mt-2 sm:mt-3 flex gap-1.5 text-[8px] sm:text-[9px] text-slate-500 font-mono">
+          <span class="bg-[#010603] px-1.5 py-0.5 rounded">5s</span>
+          <span class="bg-[#010603] px-1.5 py-0.5 rounded">4K</span>
+        </div>
+      </div>
+    </div>
   </section>
 
 
@@ -387,280 +407,46 @@
 
 
   <!-- ================= WORTH IT CALCULATOR ================= -->
-  <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 border-t border-[#0e291b]">
-    <!-- Custom styling for range input thumbs -->
-    <style>
-      .premium-slider {
-        -webkit-appearance: none;
-        appearance: none;
-        background: transparent;
-      }
-      .premium-slider::-webkit-slider-runnable-track {
-        background: #0e291b;
-        height: 6px;
-        border-radius: 9999px;
-      }
-      .premium-slider::-moz-range-track {
-        background: #0e291b;
-        height: 6px;
-        border-radius: 9999px;
-      }
-      .premium-slider::-webkit-slider-thumb {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: #10b981;
-        cursor: pointer;
-        margin-top: -6px; /* center it on the track */
-        box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
-        transition: all 0.15s ease;
-        border: 2px solid #060f0a;
-      }
-      .premium-slider::-webkit-slider-thumb:hover {
-        transform: scale(1.2);
-        background: #34d399;
-        box-shadow: 0 0 15px rgba(16, 185, 129, 0.9);
-      }
-      .premium-slider::-moz-range-thumb {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: #10b981;
-        cursor: pointer;
-        box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
-        transition: all 0.15s ease;
-        border: 2px solid #060f0a;
-      }
-      .premium-slider::-moz-range-thumb:hover {
-        transform: scale(1.2);
-        background: #34d399;
-        box-shadow: 0 0 15px rgba(16, 185, 129, 0.9);
-      }
-    </style>
-
-    <div class="bg-[#060f0a] border border-[#10b981]/30 rounded-3xl p-6 sm:p-8 md:p-10 relative overflow-hidden shadow-[0_0_40px_rgba(16,185,129,0.05)]">
-      <!-- Glow background effect -->
-      <div class="absolute top-0 right-0 w-full max-w-[300px] h-[300px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);"></div>
-      <div class="absolute bottom-0 left-0 w-full max-w-[250px] h-[250px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(16,185,129,0.04) 0%, transparent 70%);"></div>
+  <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20 border-t border-[#0e291b]">
+    <div class="bg-[#060f0a] border border-[#10b981]/30 rounded-2xl p-5 sm:p-8 md:p-12 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-full max-w-[200px] sm:max-w-[300px] h-[200px] sm:h-[300px] rounded-full" style="background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);"></div>
 
       <div class="relative z-10">
-        <!-- Header -->
-        <div class="text-center mb-8 sm:mb-12">
-          <span class="text-[10px] sm:text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">INTELLIGENT ROI CALCULATOR</span>
-          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">Kalkulator Penghematan AMB Media</h2>
-          <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">Geser slider di bawah untuk melihat seberapa besar biaya dan waktu yang bisa kamu pangkas setiap bulan dibanding jasa editor konvensional.</p>
+        <div class="text-center mb-6 sm:mb-8">
+          <span class="text-[10px] sm:text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">KALKULATOR PENGHEMATAN</span>
+          <h2 class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight mb-2">Berapa Yang Akan Kamu Hemat?</h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <!-- Left: Inputs (Col 7) -->
-          <div class="lg:col-span-7 flex flex-col justify-between gap-6 bg-[#010603]/60 border border-[#0e291b] p-6 sm:p-8 rounded-2xl">
-            <!-- Slider 1 -->
-            <div class="space-y-3">
-              <div class="flex justify-between items-center">
-                <label class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
-                  <span class="text-[#10b981] text-sm">📹</span> Jumlah Konten Video / Bulan
-                </label>
-                <span id="videoCountBadge" class="bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 font-mono font-bold text-xs px-2.5 py-1 rounded-md">20 Video</span>
-              </div>
-              <div class="relative flex items-center py-2">
-                <input type="range" id="calcVideos" min="4" max="100" step="1" value="20" class="w-full premium-slider cursor-pointer focus:outline-none">
-              </div>
-              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
-                <span>4 Video</span>
-                <span>50 Video</span>
-                <span>100 Video</span>
-              </div>
-            </div>
-
-            <!-- Slider 2 -->
-            <div class="space-y-3">
-              <div class="flex justify-between items-center">
-                <label class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
-                  <span class="text-[#10b981] text-sm">💸</span> Estimasi Biaya Editor / Video
-                </label>
-                <span id="costPerVideoBadge" class="bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 font-mono font-bold text-xs px-2.5 py-1 rounded-md">Rp 100.000</span>
-              </div>
-              <div class="relative flex items-center py-2">
-                <input type="range" id="calcCost" min="25000" max="500000" step="25000" value="100000" class="w-full premium-slider cursor-pointer focus:outline-none">
-              </div>
-              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
-                <span>Rp 25rb</span>
-                <span>Rp 250rb</span>
-                <span>Rp 500rb</span>
-              </div>
-            </div>
-
-            <!-- Select Level of Editing Complexity -->
-            <div class="space-y-3">
-              <label class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
-                <span class="text-[#10b981] text-sm">⏳</span> Kompleksitas & Waktu Edit Manual
-              </label>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="setComplexity('simple', 1.5, this)" class="complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#060f0a] border-[#0e291b] text-slate-400 hover:text-white">
-                  Sederhana
-                  <span class="block text-[8px] sm:text-[9px] font-normal text-slate-500 mt-0.5">~1.5 Jam / video</span>
-                </button>
-                <button type="button" onclick="setComplexity('medium', 3.0, this)" class="complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#10b981]/10 border-[#10b981] text-white">
-                  Menengah
-                  <span class="block text-[8px] sm:text-[9px] font-normal text-[#10b981] mt-0.5">~3 Jam / video</span>
-                </button>
-                <button type="button" onclick="setComplexity('hard', 7.0, this)" class="complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#060f0a] border-[#0e291b] text-slate-400 hover:text-white">
-                  Kompleks
-                  <span class="block text-[8px] sm:text-[9px] font-normal text-slate-500 mt-0.5">~7 Jam / video</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Notice Info -->
-            <div class="bg-[#060f0a] border border-[#0e291b] p-4 rounded-2xl flex items-start gap-3">
-              <span class="text-base shrink-0">💡</span>
-              <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
-                Rata-rata kreator Indonesia menghabiskan <strong class="text-white">3-4 jam</strong> hanya untuk mengedit 1 video pendek. Dengan AMB Media, AI kami memprosesnya dalam <strong class="text-[#10b981]">kurang dari 5 menit</strong> tanpa PC berspesifikasi dewa!
-              </p>
-            </div>
+        <!-- Mobile: stack, Desktop: row -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-6 sm:mb-8">
+          <div class="text-center">
+            <div class="text-[9px] sm:text-xs text-slate-500 mb-1">Video/minggu</div>
+            <div class="bg-[#010603] border border-[#0e291b] rounded-lg px-2 sm:px-4 py-2 sm:py-3 text-lg sm:text-2xl font-bold text-white">5</div>
           </div>
-
-          <!-- Right: Visualized Results (Col 5) -->
-          <div class="lg:col-span-5 flex flex-col justify-between bg-gradient-to-b from-[#060f0a] to-[#010603] border border-[#10b981] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-[0_0_30px_rgba(16,185,129,0.1)]">
-            <!-- Subtle diagonal grid pattern -->
-            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 16px 16px;"></div>
-
-            <div class="space-y-6 relative z-10">
-              <!-- Expense breakdown -->
-              <div class="space-y-3">
-                <div class="flex justify-between items-center text-xs">
-                  <span class="text-slate-400">Biaya Tradisional:</span>
-                  <span id="costTraditionalLabel" class="text-slate-400 font-mono line-through">Rp 2.000.000</span>
-                </div>
-                <div class="flex justify-between items-center text-xs">
-                  <span class="text-slate-400">Langganan AMB Media:</span>
-                  <span class="bg-[#10b981]/25 text-[#10b981] px-2.5 py-0.5 rounded font-mono font-bold">Rp 149.000</span>
-                </div>
-                <div class="h-[1px] bg-[#0e291b]"></div>
-              </div>
-
-              <!-- Grand Savings Result -->
-              <div class="text-center py-2">
-                <span class="text-[10px] sm:text-xs text-slate-400 tracking-wider uppercase block mb-1">TOTAL PENGHEMATAN KAMU / BULAN</span>
-                
-                <!-- Flex layout to prevent breaking/wrapping into 2 lines on any viewport -->
-                <div class="flex items-center justify-center gap-1.5 text-[#10b981] font-mono drop-shadow-[0_0_15px_rgba(16,185,129,0.35)]">
-                  <span class="text-xl sm:text-2xl font-bold opacity-80 self-center">Rp</span>
-                  <span id="costSavingsResult" class="text-2xl sm:text-4xl lg:text-3xl xl:text-4xl font-extrabold tracking-tight whitespace-nowrap">1.851.000</span>
-                </div>
-
-                <div class="mt-2.5">
-                  <span id="multiplierResult" class="inline-block bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 text-[10px] font-mono font-bold px-3 py-1 rounded-full whitespace-nowrap">
-                    🔥 13.4x Lebih Hemat!
-                  </span>
-                </div>
-              </div>
-
-              <!-- Time savings results -->
-              <div class="bg-[#010603]/80 border border-[#0e291b] rounded-xl p-4 flex items-center gap-4">
-                <div class="w-10 h-10 rounded-xl bg-[#10b981]/10 flex items-center justify-center text-xl shrink-0">
-                  ⏳
-                </div>
-                <div>
-                  <div id="timeSavingsResult" class="text-base sm:text-lg font-extrabold text-white font-mono">60 Jam Dihemat</div>
-                  <div class="text-[9px] sm:text-[10px] text-slate-400 leading-tight">Waktu terbebas untuk riset ide, marketing, atau kumpul keluarga.</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Button inside results card -->
-            <div class="mt-8 relative z-10">
-              <a href="#pricing-section" class="block w-full py-3.5 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-extrabold text-center text-sm rounded-xl shadow-emerald-glow hover:shadow-emerald-glow-strong transition-all duration-300">
-                Pilih Paket & Mulai Berhemat Sekarang →
-              </a>
-              <div class="text-center mt-3">
-                <span class="text-[9px] text-slate-500 font-mono">🔒 Garansi uang kembali 3 hari · Aktivasi Instan</span>
-              </div>
-            </div>
+          <div class="text-center">
+            <div class="text-[9px] sm:text-xs text-slate-500 mb-1">Editor/Bulan</div>
+            <div class="bg-[#010603] border border-[#0e291b] rounded-lg px-1 sm:px-4 py-2 sm:py-3 text-base sm:text-2xl font-bold text-white">500rb</div>
           </div>
+          <div class="text-center">
+            <div class="text-[9px] sm:text-xs text-slate-500 mb-1">Periode</div>
+            <div class="bg-[#010603] border border-[#0e291b] rounded-lg px-2 sm:px-4 py-2 sm:py-3 text-lg sm:text-2xl font-bold text-white">1 Bulan</div>
+          </div>
+        </div>
+
+        <!-- Savings result -->
+        <div class="bg-[#010603] border border-[#10b981] rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center">
+          <div class="text-[10px] sm:text-xs text-slate-400 mb-1 sm:mb-2">Dengan AMB Media, kamu hemat:</div>
+          <div class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#10b981] font-mono mb-1 sm:mb-2">Rp 2.000.000+</div>
+          <div class="text-[10px] sm:text-xs text-slate-400">setara <span class="text-white font-semibold">13x harga paket Bulanan!</span></div>
+        </div>
+
+        <div class="text-center mt-4 sm:mt-6">
+          <a href="#pricing-section" class="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-xl transition-all">
+            Hitung Penghematanmu →
+          </a>
         </div>
       </div>
     </div>
-
-    <!-- Live Calculator Logic -->
-    <script>
-      let complexityHoursMultiplier = 3.0; // default medium
-
-      function setComplexity(level, hours, btnElement) {
-        complexityHoursMultiplier = hours;
-        
-        // Reset all buttons styling
-        document.querySelectorAll('.complexity-btn').forEach(btn => {
-          btn.className = "complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#060f0a] border-[#0e291b] text-slate-400 hover:text-white";
-          // reset sub-text colors
-          const subText = btn.querySelector('span');
-          if (subText) subText.className = "block text-[8px] sm:text-[9px] font-normal text-slate-500 mt-0.5";
-        });
-
-        // Set active styling on clicked button
-        btnElement.className = "complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#10b981]/10 border-[#10b981] text-white";
-        const subText = btnElement.querySelector('span');
-        if (subText) subText.className = "block text-[8px] sm:text-[9px] font-normal text-[#10b981] mt-0.5";
-
-        // Recalculate
-        calculateSavings();
-      }
-
-      function calculateSavings() {
-        const videos = parseInt(document.getElementById('calcVideos').value);
-        const costPerVideo = parseInt(document.getElementById('calcCost').value);
-        
-        // Format labels
-        document.getElementById('videoCountBadge').innerText = videos + " Video";
-        document.getElementById('costPerVideoBadge').innerText = formatIDR(costPerVideo);
-
-        // Compute money
-        const costTraditional = videos * costPerVideo;
-        const costAMB = 149000;
-        const moneySaved = Math.max(0, costTraditional - costAMB);
-        const multiplier = costTraditional / costAMB;
-
-        // Compute time
-        const timeSavedHours = Math.round(videos * complexityHoursMultiplier);
-
-        // Update elements
-        document.getElementById('costTraditionalLabel').innerText = formatIDR(costTraditional);
-        document.getElementById('costSavingsResult').innerText = formatNumber(moneySaved);
-        
-        if (multiplier > 1) {
-          document.getElementById('multiplierResult').innerText = "🔥 " + multiplier.toFixed(1) + "x Lebih Hemat!";
-          document.getElementById('multiplierResult').classList.remove('hidden');
-        } else {
-          document.getElementById('multiplierResult').classList.add('hidden');
-        }
-
-        document.getElementById('timeSavingsResult').innerText = timeSavedHours + " Jam Dihemat";
-      }
-
-      function formatIDR(val) {
-        return "Rp " + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      }
-
-      function formatNumber(val) {
-        return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      }
-
-      // Add listeners
-      document.addEventListener('DOMContentLoaded', () => {
-        const sliderVideos = document.getElementById('calcVideos');
-        const sliderCost = document.getElementById('calcCost');
-        
-        if (sliderVideos && sliderCost) {
-          sliderVideos.addEventListener('input', calculateSavings);
-          sliderCost.addEventListener('input', calculateSavings);
-          
-          // Initial calculation
-          calculateSavings();
-        }
-      });
-    </script>
   </section>
 
 
@@ -1615,83 +1401,6 @@
 	    setInterval(updatePopupCountdown, 1000);
 	    updatePopupCountdown();
 
-	  </script>
-
-	  <script src="js/api-client.js?v=20260629_jsonp_v2"></script>
-	  <script>
-	    // Dynamic Landing Video Controller
-	    let activeLandingYoutubeId = "v6_rLWeR2U8"; // Default fallback YouTube video ID
-
-	    function extractYouTubeId(url) {
-	      if (!url) return null;
-	      url = String(url).trim();
-	      
-	      // Try shorts format
-	      const shortsMatch = url.match(/\/shorts\/([a-zA-Z0-9_-]{11})/);
-	      if (shortsMatch) return shortsMatch[1];
-	      
-	      // Try embed format
-	      const embedMatch = url.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
-	      if (embedMatch) return embedMatch[1];
-	      
-	      // Try standard watch?v= format
-	      const vMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
-	      if (vMatch) return vMatch[1];
-	      
-	      // Try youtu.be/ format
-	      const shortUrlMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
-	      if (shortUrlMatch) return shortUrlMatch[1];
-	      
-	      // Fallback regex match
-	      const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-	      const match = url.match(regex);
-	      return match ? match[1] : null;
-	    }
-
-	    function playLandingVideo() {
-	      const wrapper = document.getElementById('landingVideoWrapper');
-	      if (wrapper && activeLandingYoutubeId) {
-	        wrapper.removeAttribute('onclick'); // prevent double play trigger
-	        wrapper.innerHTML = `
-	          <iframe 
-	            src="https://www.youtube.com/embed/${activeLandingYoutubeId}?autoplay=1&rel=0" 
-	            title="Video Landing Page" 
-	            frameborder="0" 
-	            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-	            allowfullscreen 
-	            class="w-full h-full absolute inset-0 rounded-lg sm:rounded-xl">
-	          </iframe>
-	        `;
-	      }
-	    }
-
-	    async function loadLandingSettings() {
-	      try {
-	        if (typeof api !== 'undefined' && typeof api.getSettings === 'function') {
-	          const result = await api.getSettings();
-	          if (result && result.success && result.data && result.data.landing_youtube_link) {
-	            const id = extractYouTubeId(result.data.landing_youtube_link);
-	            if (id) {
-	              activeLandingYoutubeId = id;
-	              console.log('[Landing Page] Custom YouTube Video ID loaded:', activeLandingYoutubeId);
-	              const img = document.getElementById('landingVideoThumbnail');
-	              if (img) {
-	                img.onerror = function() {
-	                  this.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-	                  this.onerror = null;
-	                };
-	                img.src = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
-	              }
-	            }
-	          }
-	        }
-	      } catch (e) {
-	        console.error('[Landing Page] Error loading settings:', e);
-	      }
-	    }
-
-	    // Load custom settings on init
-	    document.addEventListener('DOMContentLoaded', loadLandingSettings);
 	  </script>
 
 	  <!-- EXIT INTENT POPUP -->

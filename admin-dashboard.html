@@ -53,23 +53,15 @@
   <div class="fixed top-0 right-0 w-full max-w-[600px] h-[400px] ambient-glow-1 pointer-events-none z-0"></div>
   <div class="fixed bottom-0 left-0 w-full max-w-[500px] h-[300px] ambient-glow-2 pointer-events-none z-0 hidden sm:block"></div>
 
-  <!-- Sidebar Overlay for Mobile -->
-  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden lg:hidden"></div>
-
   <!-- Sidebar - same style as index.html -->
-  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-[#060f0a] border-r border-[#0e291b] z-50 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0">
-    <div class="p-4 sm:p-5 border-b border-[#0e291b] flex items-center justify-between">
+  <aside class="fixed left-0 top-0 bottom-0 w-56 sm:w-64 bg-[#060f0a] border-r border-[#0e291b] z-20 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-[#0e291b]">
       <div class="flex items-center gap-2">
         <span class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm tracking-widest shadow-emerald-glow shadow-md">
           AMB Media
         </span>
+        <span class="text-[10px] sm:text-xs font-mono text-[#10b981] bg-[#10b981]/10 px-2 sm:px-3 py-1 rounded-full border border-[#10b981]/30">ADMIN</span>
       </div>
-      <!-- Close button on mobile -->
-      <button onclick="toggleSidebar()" class="lg:hidden p-1.5 text-slate-400 hover:text-white hover:bg-[#0e291b] rounded-lg transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
     </div>
 
     <!-- Navigation Menu -->
@@ -92,36 +84,23 @@
 
     <!-- Admin Info & Logout -->
     <div class="p-4 sm:p-5 border-t border-[#0e291b]">
-      <div class="flex items-center justify-between gap-2">
-        <div class="text-[10px] sm:text-xs text-slate-400 font-mono truncate" id="adminEmail">Admin</div>
-        <button onclick="logout()" title="Logout" class="p-1.5 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-md transition-all duration-200 flex-shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" x2="9" y1="12" y2="12"/>
-          </svg>
-        </button>
-      </div>
+      <div class="text-[10px] sm:text-xs text-slate-500 mb-2 font-mono" id="adminEmail">Admin</div>
+      <button onclick="logout()" class="w-full px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-slate-400 hover:text-red-400 transition-colors flex items-center gap-2 rounded-lg hover:bg-[#0e291b]/30">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" x2="9" y1="12" y2="12"/>
+        </svg>
+        Logout
+      </button>
     </div>
   </aside>
 
   <!-- Main Content Area -->
-  <div class="lg:ml-64 transition-all duration-300 min-h-screen flex flex-col">
-
-    <!-- Mobile Top Bar Header -->
-    <header class="lg:hidden sticky top-0 z-30 bg-[#060f0a]/95 backdrop-blur-sm border-b border-[#0e291b] h-16 px-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <button onclick="toggleSidebar()" class="p-2 text-slate-400 hover:text-white hover:bg-[#0e291b] rounded-lg transition-colors focus:outline-none" aria-label="Toggle Menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-        <span class="text-sm font-bold text-white">Admin Dashboard</span>
-      </div>
-    </header>
+  <div class="ml-56 sm:ml-64">
 
     <!-- Main Content -->
-    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-1">
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
       <!-- ========== DASHBOARD TAB ========== -->
       <div id="tab-dashboard" class="tab-content">
@@ -225,7 +204,7 @@
                 <input type="text" id="searchOrders" placeholder="Cari nama, email, atau order ID..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all" oninput="filterOrders()">
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex gap-2">
               <select id="filterStatus" onchange="filterOrders()" class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
                 <option value="">Semua Status</option>
                 <option value="Pending">Pending</option>
@@ -237,14 +216,6 @@
                 <option value="weekly">Weekly</option>
                 <option value="monthly">Monthly</option>
               </select>
-              <button onclick="exportOrdersToCSV()" class="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#0e291b]/50 hover:bg-[#10b981]/10 border border-[#0e291b] hover:border-[#10b981]/50 text-[#10b981] font-medium text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center gap-1.5 sm:gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" x2="12" y1="15" y2="3"/>
-                </svg>
-                <span>Export CSV</span>
-              </button>
             </div>
           </div>
         </div>
@@ -261,7 +232,7 @@
                   <th class="text-left px-3 sm:px-4 py-2.5 sm:py-3 text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Amount</th>
                   <th class="text-left px-3 sm:px-4 py-2.5 sm:py-3 text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
                   <th class="text-left px-3 sm:px-4 py-2.5 sm:py-3 text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider hidden md:table-cell">Tanggal</th>
-                  <th class="text-right px-3 sm:px-4 py-2.5 sm:py-3 text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Action</th>
+                  <th class="text-left px-3 sm:px-4 py-2.5 sm:py-3 text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Action</th>
                 </tr>
               </thead>
               <tbody id="ordersTable"></tbody>
@@ -290,30 +261,13 @@
                 <input type="text" id="searchUsers" placeholder="Cari username atau email..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all" oninput="filterUsers()">
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex gap-2">
               <select id="filterUserStatus" onchange="filterUsers()" class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
                 <option value="">Semua Status</option>
                 <option value="active">Aktif</option>
                 <option value="expired">Expired</option>
                 <option value="no_hwid">Belum Bind HWID</option>
               </select>
-              <button onclick="exportUsersToCSV()" class="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#0e291b]/50 hover:bg-[#10b981]/10 border border-[#0e291b] hover:border-[#10b981]/50 text-[#10b981] font-medium text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center gap-1.5 sm:gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" x2="12" y1="15" y2="3"/>
-                </svg>
-                <span>Export CSV</span>
-              </button>
-              <button onclick="openAddUserModal()" class="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center gap-1.5 sm:gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <line x1="19" x2="19" y1="8" y2="14"/>
-                  <line x1="16" x2="22" y1="11" y2="11"/>
-                </svg>
-                Tambah User
-              </button>
             </div>
           </div>
         </div>
@@ -351,146 +305,61 @@
 
         <!-- General Settings -->
         <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
-          <details class="group cursor-pointer" open>
-            <summary class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30 flex items-center justify-between list-none select-none">
-              <div>
-                <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                  <span>⚙️</span> Pengaturan Umum
-                </h2>
-                <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Nomor WA, harga paket & voucher promo</p>
+          <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30">
+            <h2 class="text-sm sm:text-base font-bold text-white">Pengaturan Umum</h2>
+            <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Nomor WA & harga paket</p>
+          </div>
+          <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <div class="sm:w-40 sm:text-right flex-shrink-0">
+                <label class="block text-xs sm:text-sm font-medium text-white">Nomor WhatsApp</label>
+                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Notifikasi order</p>
               </div>
-              <span class="text-xs text-slate-500 transition-transform group-open:rotate-180">▼</span>
-            </summary>
-            <div class="p-4 sm:p-6 space-y-4 sm:space-y-6 cursor-default">
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 sm:text-right flex-shrink-0">
-                  <label class="block text-xs sm:text-sm font-medium text-white">Nomor WhatsApp</label>
-                  <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Notifikasi order</p>
-                </div>
-                <div class="flex-1 relative">
-                  <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">+</span>
-                  <input type="text" id="settingWA" placeholder="628xxxxxxxxx" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-7 sm:pl-8 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
-                </div>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 sm:text-right flex-shrink-0">
-                  <label class="block text-xs sm:text-sm font-medium text-white">Paket Weekly</label>
-                  <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Harga 7 hari</p>
-                </div>
-                <div class="flex-1 relative">
-                  <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">Rp</span>
-                  <input type="number" id="settingWeeklyPrice" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
-                </div>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 sm:text-right flex-shrink-0">
-                  <label class="block text-xs sm:text-sm font-medium text-white">Paket Monthly</label>
-                  <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Harga 30 hari</p>
-                </div>
-                <div class="flex-1 relative">
-                  <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">Rp</span>
-                  <input type="number" id="settingMonthlyPrice" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
-                </div>
-              </div>
-  
-              <!-- Voucher Settings Section -->
-              <div class="border-t border-[#0e291b]/30 pt-4 mt-4">
-                <h3 class="text-xs font-bold text-[#10b981] uppercase tracking-wider mb-4">🎟️ Pengaturan Voucher</h3>
-                
-                <div class="space-y-4 sm:space-y-6">
-                  <!-- Voucher Status Toggle -->
-                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <div class="sm:w-40 sm:text-right flex-shrink-0">
-                      <label class="block text-xs sm:text-sm font-medium text-white">Status Voucher</label>
-                      <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Aktifkan input voucher di form order</p>
-                    </div>
-                    <div class="flex-1 flex items-center">
-                      <label class="relative inline-flex items-center cursor-pointer select-none">
-                        <input type="checkbox" id="settingVoucherStatus" class="sr-only peer">
-                        <div class="w-11 h-6 bg-slate-800 rounded-full peer peer-focus:ring-0 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#10b981]"></div>
-                        <span id="voucherStatusText" class="ml-3 text-xs sm:text-sm text-slate-400 font-mono font-semibold">NONAKTIF</span>
-                      </label>
-                    </div>
-                  </div>
-  
-                  <!-- Voucher Code Name -->
-                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <div class="sm:w-40 sm:text-right flex-shrink-0">
-                      <label class="block text-xs sm:text-sm font-medium text-white">Kode Voucher</label>
-                      <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Nama kode promo</p>
-                    </div>
-                    <div class="flex-1">
-                      <input type="text" id="settingVoucherCode" placeholder="Contoh: PROMO30" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all font-mono uppercase">
-                    </div>
-                  </div>
-  
-                  <!-- Voucher Discount Value -->
-                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <div class="sm:w-40 sm:text-right flex-shrink-0">
-                      <label class="block text-xs sm:text-sm font-medium text-white">Nilai Potongan</label>
-                      <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Jumlah diskon (Rp)</p>
-                    </div>
-                    <div class="flex-1 relative">
-                      <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">Rp</span>
-                      <input type="number" id="settingVoucherDiscount" placeholder="0" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
-                    </div>
-                  </div>
-  
-                  <!-- Voucher Package Eligibility -->
-                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <div class="sm:w-40 sm:text-right flex-shrink-0">
-                      <label class="block text-xs sm:text-sm font-medium text-white">Berlaku Untuk</label>
-                      <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Pilihan paket</p>
-                    </div>
-                    <div class="flex-1">
-                      <select id="settingVoucherPackage" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
-                        <option value="all">Semua Paket (Weekly & Monthly)</option>
-                        <option value="weekly">Hanya Paket Weekly (7 Hari)</option>
-                        <option value="monthly">Hanya Paket Monthly (30 Hari)</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
+              <div class="flex-1 relative">
+                <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">+</span>
+                <input type="text" id="settingWA" placeholder="628xxxxxxxxx" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-7 sm:pl-8 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
               </div>
             </div>
-          </details>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <div class="sm:w-40 sm:text-right flex-shrink-0">
+                <label class="block text-xs sm:text-sm font-medium text-white">Paket Weekly</label>
+                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Harga 7 hari</p>
+              </div>
+              <div class="flex-1 relative">
+                <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">Rp</span>
+                <input type="number" id="settingWeeklyPrice" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <div class="sm:w-40 sm:text-right flex-shrink-0">
+                <label class="block text-xs sm:text-sm font-medium text-white">Paket Monthly</label>
+                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Harga 30 hari</p>
+              </div>
+              <div class="flex-1 relative">
+                <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm">Rp</span>
+                <input type="number" id="settingMonthlyPrice" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-8 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
+              </div>
+            </div>
+          </div>
         </div>
-  
+
         <!-- Download & Video Links -->
         <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
-          <details class="group cursor-pointer" open>
-            <summary class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30 flex items-center justify-between list-none select-none">
-              <div>
-                <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                  <span>🔗</span> Link Download & Video
-                </h2>
-                <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Google Drive, YouTube & PDF</p>
-              </div>
-              <span class="text-xs text-slate-500 transition-transform group-open:rotate-180">▼</span>
-            </summary>
-            <div class="p-4 sm:p-6 space-y-4 sm:space-y-6 cursor-default">
+          <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30">
+            <h2 class="text-sm sm:text-base font-bold text-white">Link Download & Video</h2>
+            <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Google Drive & YouTube</p>
+          </div>
+          <div class="p-4 sm:p-6 space-y-4 sm:space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
               <div class="sm:w-40 sm:text-right flex-shrink-0">
                 <label class="block text-xs sm:text-sm font-medium text-white">Download Software</label>
                 <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link Google Drive</p>
               </div>
               <div class="flex-1 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width-16 height="14" sm:height-16 viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
                   <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
                 </svg>
                 <input type="url" id="settingDriveLink" placeholder="https://drive.google.com/..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
-              </div>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <div class="sm:w-40 sm:text-right flex-shrink-0">
-                <label class="block text-xs sm:text-sm font-medium text-white">Update Software</label>
-                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link Update Software</p>
-              </div>
-              <div class="flex-1 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                </svg>
-                <input type="url" id="settingSoftwareUpdateLink" placeholder="https://drive.google.com/..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
               </div>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
@@ -506,249 +375,48 @@
                 <input type="url" id="settingYouTubeLink" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Landing YouTube Link -->
+        <!-- Spreadsheet Info -->
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
+          <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30">
+            <h2 class="text-sm sm:text-base font-bold text-white">Info Spreadsheet</h2>
+            <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">ID spreadsheet yang digunakan</p>
+          </div>
+          <div class="p-4 sm:p-6 space-y-3 sm:space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
               <div class="sm:w-40 sm:text-right flex-shrink-0">
-                <label class="block text-xs sm:text-sm font-medium text-white">Video Landing Page</label>
-                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link YouTube Landing</p>
+                <label class="block text-xs sm:text-sm font-medium text-white">Order Database</label>
               </div>
-              <div class="flex-1 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
-                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
-                </svg>
-                <input type="url" id="settingLandingYouTubeLink" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
+              <div class="flex-1">
+                <div class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5">
+                  <code class="text-[10px] sm:text-xs text-[#10b981] font-mono break-all" id="settingOrderSheet">1f3bC3KA2oZlLuHLOV56bWpyL3rjHezwcSa7Zjg-Qpko</code>
+                </div>
               </div>
             </div>
-
-            <!-- PDF Link -->
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
               <div class="sm:w-40 sm:text-right flex-shrink-0">
-                <label class="block text-xs sm:text-sm font-medium text-white">Dokumen PDF</label>
-                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link PDF (Drive)</p>
+                <label class="block text-xs sm:text-sm font-medium text-white">User Database</label>
               </div>
-              <div class="flex-1 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                  <polyline points="14 2 14 8 20 8"/>
-                  <line x1="16" x2="8" y1="13" y2="13"/>
-                  <line x1="16" x2="8" y1="17" y2="17"/>
-                  <line x1="10" x2="8" y1="9" y2="9"/>
-                </svg>
-                <input type="url" id="settingPdfLink" placeholder="https://drive.google.com/file/d/.../view" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
-              </div>
-            </div>
-
-            <!-- Download Extension Link -->
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <div class="sm:w-40 sm:text-right flex-shrink-0">
-                <label class="block text-xs sm:text-sm font-medium text-white">Download Extension</label>
-                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link Extension Chrome</p>
-              </div>
-              <div class="flex-1 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                  <line x1="12" y1="22.08" x2="12" y2="12"/>
-                </svg>
-                <input type="url" id="settingExtensionLink" placeholder="https://drive.google.com/... atau link extension" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
-              </div>
-            </div>
-
-            <!-- Update Extension Link -->
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <div class="sm:w-40 sm:text-right flex-shrink-0">
-                <label class="block text-xs sm:text-sm font-medium text-white">Update Extension</label>
-                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link Update Terbaru</p>
-              </div>
-              <div class="flex-1 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                </svg>
-                <input type="url" id="settingExtensionUpdateLink" placeholder="https://drive.google.com/..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
-              </div>
-            </div>
-
-            <!-- Link Grup Member -->
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <div class="sm:w-40 sm:text-right flex-shrink-0">
-                <label class="block text-xs sm:text-sm font-medium text-white">Link Grup Member</label>
-                <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Link Telegram Group/Channel</p>
-              </div>
-              <div class="flex-1 relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="#0088cc" stroke-width="2" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2">
-                  <path d="M21.13 2.87a2.08 2.08 0 0 0-2 .16L2.46 11.23a1 1 0 0 0 .11 1.77L7.4 14.7l1.72 5.51a1 1 0 0 0 1.73.29l2.76-3.32 4.43 3.32a1 1 0 0 0 1.58-.69l3.19-15.93a1 1 0 0 0-1.68-1.01z"/>
-                </svg>
-                <input type="url" id="settingTelegramGroupLink" placeholder="https://t.me/..." class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] transition-all">
+              <div class="flex-1">
+                <div class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5">
+                  <code class="text-[10px] sm:text-xs text-[#10b981] font-mono break-all" id="settingUserSheet">11osPFpiSIlstTj45euOyx_Md5mL2V3RS_zHq-gHyXRs</code>
+                </div>
               </div>
             </div>
           </div>
-        </details>
-      </div>
-
-      <!-- Telegram Bot Integration -->
-      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
-          <details class="group cursor-pointer" open>
-            <summary class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30 flex items-center justify-between list-none select-none">
-              <div>
-                <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5 sm:gap-2">
-                  <span>🤖</span> Integrasi Telegram Bot & Tutorial Instan
-                </h2>
-                <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">Notifikasi order otomatis langsung ke Chat/Grup Telegram Anda</p>
-              </div>
-              <div class="flex items-center gap-3">
-                <div id="telegramStatusBadge" class="px-2 sm:px-3 py-1 rounded-full border text-[10px] font-medium font-mono flex items-center gap-1.5 cursor-default" onclick="event.stopPropagation()">
-                  <span class="w-1.5 h-1.5 rounded-full animate-pulse bg-slate-400"></span>
-                  <span class="text-slate-400">MEMUAT...</span>
-                </div>
-                <span class="text-xs text-slate-500 transition-transform group-open:rotate-180">▼</span>
-              </div>
-            </summary>
-            <div class="p-4 sm:p-6 space-y-4 sm:space-y-6 cursor-default">
-              <!-- Token Field -->
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 sm:text-right flex-shrink-0">
-                  <label class="block text-xs sm:text-sm font-medium text-white">Bot Token Telegram</label>
-                  <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">Dari @BotFather</p>
-                </div>
-                <div class="flex-1 relative">
-                  <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-[#10b981] text-xs sm:text-sm">🔑</span>
-                  <input type="text" id="settingTelegramToken" oninput="updateTelegramStatusBadge()" placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#10b981] transition-all font-mono">
-                </div>
-              </div>
-  
-              <!-- Chat ID Field -->
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 sm:text-right flex-shrink-0">
-                  <label class="block text-xs sm:text-sm font-medium text-white">Telegram Chat ID</label>
-                  <p class="text-[10px] sm:text-xs text-slate-500 hidden sm:block">ID Chat / Grup</p>
-                </div>
-                <div class="flex-1 relative">
-                  <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-[#10b981] text-xs sm:text-sm">💬</span>
-                  <input type="text" id="settingTelegramChatId" oninput="updateTelegramStatusBadge()" placeholder="-100xxxxxxxxxx atau ID user" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl pl-9 sm:pl-11 pr-3 sm:pr-4 py-2 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#10b981] transition-all font-mono">
-                </div>
-              </div>
-  
-              <!-- Testing Button -->
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 flex-shrink-0"></div>
-                <div class="flex-1 flex flex-wrap gap-2">
-                  <button type="button" onclick="testTelegramConnection()" class="px-4 py-2 sm:py-2.5 bg-[#0e291b]/50 hover:bg-[#10b981]/10 border border-[#0e291b] hover:border-[#10b981]/50 text-[#10b981] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center gap-1.5 sm:gap-2">
-                    <span>⚡</span> Test Kirim Pesan
-                  </button>
-                  <button type="button" onclick="findTelegramChatId()" class="px-4 py-2 sm:py-2.5 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center gap-1.5 sm:gap-2">
-                    <span>🔍</span> Cari Chat ID Otomatis
-                  </button>
-                </div>
-              </div>
-  
-              <!-- Auto Chat ID List -->
-              <div id="telegramChatsContainer" class="hidden flex flex-col sm:flex-row gap-2 sm:gap-3">
-                <div class="sm:w-40 flex-shrink-0"></div>
-                <div class="flex-1 bg-[#010603] border border-[#0e291b] p-3 sm:p-4 rounded-lg sm:rounded-xl space-y-2">
-                  <p class="text-xs text-[#10b981] font-semibold flex items-center gap-1">
-                    <span>✅</span> Pilih Grup / Chat yang ditemukan:
-                  </p>
-                  <div id="telegramChatsList" class="space-y-1.5 max-h-40 overflow-y-auto">
-                    <!-- Dynamic items -->
-                  </div>
-                  <p class="text-[10px] text-slate-500 mt-1">💡 Tips: Jika grup Anda tidak muncul, pastikan bot Anda (@AMB_Media_Order_Bot) sudah dimasukkan ke grup, kirim pesan apa saja (misal: "tes") ke grup tersebut, lalu klik "Cari Chat ID Otomatis" lagi.</p>
-                </div>
-              </div>
-  
-              <!-- Instant Tutorial (Collapse-able) -->
-              <div class="border-t border-[#0e291b] pt-4 sm:pt-6">
-                <details class="group cursor-pointer">
-                  <summary class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#10b981] hover:text-emerald-400 transition-colors list-none">
-                    <div class="flex items-center gap-2">
-                      <span>📖</span> Tutorial Instan Pembuatan Bot & Pencarian Chat ID
-                    </div>
-                    <span class="text-xs text-slate-500 transition-transform group-open:rotate-180">▼</span>
-                  </summary>
-                  
-                  <div class="mt-4 text-xs sm:text-sm text-slate-300 space-y-4 cursor-default pl-2 sm:pl-6 border-l-2 border-[#10b981]/30">
-                    <div>
-                      <h4 class="font-bold text-white mb-1">1. Buat Bot Baru via @BotFather</h4>
-                      <p class="text-slate-400">Cari <a href="https://t.me/BotFather" target="_blank" class="text-[#10b981] hover:underline font-mono">@BotFather</a> di Telegram. Kirim pesan <code class="bg-[#010603] px-1.5 py-0.5 rounded font-mono text-emerald-400">/newbot</code>, masukkan nama bot Anda, lalu buat username bot (harus diakhiri kata 'bot', contoh: <code class="font-mono text-slate-400">AMBMediaOrderBot</code>). Salin string token token panjang yang diberikan (contoh: <code class="font-mono text-slate-400">123456789:ABC...</code>) dan tempel ke kolom **Bot Token Telegram** di atas.</p>
-                    </div>
-  
-                    <div>
-                      <h4 class="font-bold text-white mb-1">2. Buat Grup / Channel Telegram</h4>
-                      <p class="text-slate-400">Buat Grup baru di Telegram, lalu masukkan Bot yang barusan Anda buat ke dalam grup tersebut sebagai anggota. (Pastikan bot diberikan izin membaca pesan & admin).</p>
-                    </div>
-  
-                    <div>
-                      <h4 class="font-bold text-white mb-1">3. Cari Chat ID Grup Anda</h4>
-                      <p class="text-slate-400 mb-2">Gunakan tombol <span class="text-[#10b981] font-semibold">Cari Chat ID Otomatis</span> di atas setelah menaruh Bot Token Anda (pastikan bot sudah di dalam grup dan ada pesan baru di grup tersebut!).</p>
-                      <p class="text-slate-400">Atau secara manual:</p>
-                      <ul class="list-disc list-inside space-y-1 text-slate-400 pl-2">
-                        <li>Tambahkan bot pencari ID lain seperti <code class="font-mono text-emerald-400">@MyIdBot</code> atau <code class="font-mono text-emerald-400">@RawDataBot</code> ke grup Anda untuk mendapatkan ID instan.</li>
-                        <li>Atau kirim pesan apa saja ke grup yang ada bot Anda, lalu akses URL berikut di browser Anda: <code class="bg-[#010603] p-1 rounded font-mono text-[11px] block mt-1 overflow-x-auto break-all">https://api.telegram.org/bot&lt;TOKEN_ANDA&gt;/getUpdates</code> kemudian cari objek <code class="font-mono text-emerald-400">"chat":{"id": -xxxxxxxxx}</code>.</li>
-                        <li>Tempelkan angka ID tersebut (termasuk tanda minus <code class="font-mono">-</code> jika itu sebuah grup) ke kolom **Telegram Chat ID** di atas.</li>
-                      </ul>
-                    </div>
-  
-                    <div>
-                      <h4 class="font-bold text-white mb-1">4. Uji Koneksi</h4>
-                      <p class="text-slate-400">Setelah mengisi kedua kolom di atas, klik tombol <span class="text-[#10b981] font-semibold">Test Kirim Pesan</span>. Jika berhasil, bot Anda akan mengirimkan pesan notifikasi sukses ke dalam grup Telegram Anda seketika!</p>
-                    </div>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </details>
         </div>
-  
-        <!-- Spreadsheet Info -->
-        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden mb-4 sm:mb-6">
-          <details class="group cursor-pointer">
-            <summary class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0e291b] bg-[#0e291b]/30 flex items-center justify-between list-none select-none">
-              <div>
-                <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                  <span>📊</span> Info Spreadsheet
-                </h2>
-                <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1">ID spreadsheet yang digunakan</p>
-              </div>
-              <span class="text-xs text-slate-500 transition-transform group-open:rotate-180">▼</span>
-            </summary>
-            <div class="p-4 sm:p-6 space-y-3 sm:space-y-4 cursor-default">
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 sm:text-right flex-shrink-0">
-                  <label class="block text-xs sm:text-sm font-medium text-white">Order Database</label>
-                </div>
-                <div class="flex-1">
-                  <div class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5">
-                    <code class="text-[10px] sm:text-xs text-[#10b981] font-mono break-all" id="settingOrderSheet">1f3bC3KA2oZlLuHLOV56bWpyL3rjHezwcSa7Zjg-Qpko</code>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div class="sm:w-40 sm:text-right flex-shrink-0">
-                  <label class="block text-xs sm:text-sm font-medium text-white">User Database</label>
-                </div>
-                <div class="flex-1">
-                  <div class="bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-2.5">
-                    <code class="text-[10px] sm:text-xs text-[#10b981] font-mono break-all" id="settingUserSheet">11osPFpiSIlstTj45euOyx_Md5mL2V3RS_zHq-gHyXRs</code>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
-  
-        <!-- Spacer to prevent content overlapping with the fixed floating button -->
-        <div class="h-24"></div>
 
-        <!-- Floating Sticky Save Button -->
-        <div class="fixed bottom-6 right-6 z-40 md:bottom-8 md:right-8 transition-transform active:scale-95 duration-150">
-          <button onclick="saveSettings()" class="px-5 sm:px-7 py-3 sm:py-3.5 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-extrabold text-xs sm:text-sm rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] flex items-center gap-2 sm:gap-2.5 border border-[#10b981]/50 group">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" sm:width="18" height="16" sm:height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover:rotate-12 transition-transform">
+        <!-- Save Button -->
+        <div class="flex justify-end">
+          <button onclick="saveSettings()" class="px-5 sm:px-8 py-2.5 sm:py-3 sm:py-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-sm rounded-xl transition-all shadow-emerald-glow hover:shadow-emerald-glow-strong flex items-center gap-2 sm:gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width="20" height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
               <polyline points="17 21 17 13 7 13 7 21"/>
               <polyline points="7 3 7 8 15 8"/>
             </svg>
-            <span>Simpan Pengaturan</span>
+            Simpan Pengaturan
           </button>
         </div>
       </div>
@@ -766,43 +434,6 @@
         </button>
       </div>
       <div class="p-4 sm:p-6" id="orderModalContent"></div>
-    </div>
-  </div>
-
-  <!-- Add User Modal -->
-  <div id="addUserModal" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal('addUserModal')"></div>
-    <div class="absolute inset-4 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-full sm:max-w-md bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
-      <div class="sticky top-0 bg-[#060f0a] border-b border-[#0e291b] px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between z-10">
-        <h2 class="text-sm sm:text-base font-bold text-white">Tambah User Baru</h2>
-        <button onclick="closeModal('addUserModal')" class="text-slate-400 hover:text-white transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" sm:width="24" height="20" sm:height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="p-4 sm:p-6">
-        <form id="addUserForm" onsubmit="submitAddUser(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1">Username / Email</label>
-            <input type="email" id="addUserEmail" required placeholder="nama@email.com" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1">Password</label>
-            <input type="text" id="addUserPassword" required placeholder="Masukkan password" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1">Durasi Paket</label>
-            <select id="addUserPaket" class="w-full bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-[#10b981] transition-all">
-              <option value="weekly">Weekly (7 Hari)</option>
-              <option value="monthly" selected>Monthly (30 Hari)</option>
-              <option value="forever">Forever (Selamanya / No Expiry)</option>
-            </select>
-          </div>
-          <div class="flex gap-2 sm:gap-3 pt-2">
-            <button type="button" onclick="closeModal('addUserModal')" class="flex-1 py-2 sm:py-2.5 px-4 bg-[#010603] border border-[#0e291b] hover:border-[#10b981]/50 text-[#10b981] font-medium text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all">Batal</button>
-            <button type="submit" class="flex-1 py-2 sm:py-2.5 px-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all">Simpan User</button>
-          </div>
-        </form>
-      </div>
     </div>
   </div>
 
@@ -855,7 +486,7 @@
   </div>
 
   <!-- Script -->
-  <script src="js/api-client.js?v=20260629_jsonp_v2"></script>
+  <script src="js/api-client.js?v=20260629"></script>
   <script>
     // ============ CONFIG ============
     const CONFIG = {
@@ -929,55 +560,18 @@
         activeBtn.classList.add('bg-[#10b981]/10', 'text-[#10b981]');
         activeBtn.classList.remove('text-slate-400');
       }
-
-      // Close sidebar on mobile
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      if (sidebar && overlay && window.innerWidth < 1024) {
-        sidebar.classList.add('-translate-x-full');
-        overlay.classList.add('hidden');
-      }
-    }
-
-    // Toggle sidebar function
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      if (sidebar && overlay) {
-        const isOpen = !sidebar.classList.contains('-translate-x-full');
-        if (isOpen) {
-          sidebar.classList.add('-translate-x-full');
-          overlay.classList.add('hidden');
-        } else {
-          sidebar.classList.remove('-translate-x-full');
-          overlay.classList.remove('hidden');
-        }
-      }
     }
 
     // ============ API CALLS ============
-    let loadingCount = 0;
-    function showLoading() {
-      loadingCount++;
-      if (loadingCount === 1) {
-        document.getElementById('loadingOverlay').classList.remove('hidden');
-      }
-    }
-    function hideLoading() {
-      loadingCount--;
-      if (loadingCount <= 0) {
-        loadingCount = 0;
-        document.getElementById('loadingOverlay').classList.add('hidden');
-      }
-    }
+    function showLoading() { document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
 
-    async function fetchOrders(silent = false) {
-      if (!silent) showLoading();
+    async function fetchOrders() {
+      showLoading();
       try {
         const result = await api.getOrders();
         if (result.success) {
           orders = result.data || [];
-          localStorage.setItem('amb_cached_orders', JSON.stringify(orders));
           filteredOrders = [...orders];
           updateStats();
           renderOrders();
@@ -988,18 +582,16 @@
       } catch (e) {
         console.error('Error fetching orders:', e);
         showToast('Gagal mengambil data orders');
-      } finally {
-        if (!silent) hideLoading();
       }
+      hideLoading();
     }
 
-    async function fetchUsers(silent = false) {
-      if (!silent) showLoading();
+    async function fetchUsers() {
+      showLoading();
       try {
         const result = await api.getUsers();
         if (result.success) {
           users = result.data || [];
-          localStorage.setItem('amb_cached_users', JSON.stringify(users));
           filteredUsers = [...users];
           renderUsers();
         } else {
@@ -1008,9 +600,8 @@
       } catch (e) {
         console.error('Error fetching users:', e);
         showToast('Gagal mengambil data users');
-      } finally {
-        if (!silent) hideLoading();
       }
+      hideLoading();
     }
 
     // ============ RENDER ============
@@ -1056,21 +647,9 @@
             </span>
           </td>
           <td class="px-3 sm:px-4 py-2.5 sm:py-3 hidden md:table-cell"><span class="text-xs sm:text-sm text-slate-400">${formatDate(order.Timestamp)}</span></td>
-          <td class="px-3 sm:px-4 py-2.5 sm:py-3 text-right">
-            <div class="flex items-center gap-2 justify-end">
-              <button onclick="showOrderDetail('${order['Order ID']}')" class="text-[#10b981] hover:text-white text-xs sm:text-sm font-medium transition-colors">Detail</button>
-              <button onclick="confirmDeleteOrder('${order['Order ID']}')" class="text-rose-400 hover:text-rose-300 text-xs sm:text-sm font-medium transition-colors">Hapus</button>
-              ${(function() {
-                const matchedUser = users.find(u => u.username === order.Email);
-                const hasCompleteUser = matchedUser && matchedUser.user_id && matchedUser.expired_at;
-                if (!matchedUser) {
-                  return '<button onclick="generateLicense(\'' + order['Order ID'] + '\')" class="text-green-400 hover:text-[#10b981] text-xs sm:text-sm font-medium transition-colors">Generate</button>';
-                } else if (!hasCompleteUser) {
-                  return '<button onclick="generateLicense(\'' + order['Order ID'] + '\')" class="text-amber-400 hover:text-amber-300 text-xs sm:text-sm font-medium transition-colors">Complete Account</button>';
-                }
-                return '';
-              })()}
-            </div>
+          <td class="px-3 sm:px-4 py-2.5 sm:py-3">
+            <button onclick="showOrderDetail('${order['Order ID']}')" class="text-[#10b981] hover:text-white text-xs sm:text-sm font-medium transition-colors mr-1 sm:mr-2">Detail</button>
+            ${order['Status Bayar'] === 'Lunas' ? '<button onclick="generateLicense(\'' + order['Order ID'] + '\')" class="text-green-400 hover:text-white text-xs sm:text-sm font-medium transition-colors">Generate</button>' : ''}
           </td>
         </tr>
       `).join('');
@@ -1169,122 +748,69 @@
     }
 
     // ============ ORDER DETAIL ============
-    function safeGetWhatsApp(order) {
-      if (!order) return '';
-      const raw = order.WhatsApp || order.wa || '';
-      return String(raw).replace(/^62/, '').replace(/^\+62/, '');
-    }
-
     function showOrderDetail(orderId) {
-      try {
-        const order = orders.find(o => o['Order ID'] === orderId);
-        if (!order) return;
+      const order = orders.find(o => o['Order ID'] === orderId);
+      if (!order) return;
 
-        const matchedUser = (users || []).find(u => u && u.username && order.Email && String(u.username).trim().toLowerCase() === String(order.Email).trim().toLowerCase());
-        const hasCompleteUser = matchedUser && matchedUser.user_id && matchedUser.expired_at;
+      const hasUser = users.some(u => u.username === order.Email);
 
-        document.getElementById('orderModalContent').innerHTML = `
-          <div class="space-y-4 sm:space-y-6">
-            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
-              <div class="flex items-center justify-between mb-1 sm:mb-2">
-                <span class="text-[10px] sm:text-xs font-mono text-slate-400 uppercase">Order ID</span>
-                <span class="text-xs sm:text-sm font-mono text-[#10b981]">${order['Order ID']}</span>
-              </div>
-              <div class="text-[10px] sm:text-xs text-slate-500">${formatDate(order.Timestamp)}</div>
+      document.getElementById('orderModalContent').innerHTML = `
+        <div class="space-y-4 sm:space-y-6">
+          <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
+            <div class="flex items-center justify-between mb-1 sm:mb-2">
+              <span class="text-[10px] sm:text-xs font-mono text-slate-400 uppercase">Order ID</span>
+              <span class="text-xs sm:text-sm font-mono text-[#10b981]">${order['Order ID']}</span>
             </div>
+            <div class="text-[10px] sm:text-xs text-slate-500">${formatDate(order.Timestamp)}</div>
+          </div>
 
-            <div>
-              <div class="flex items-center justify-between mb-2 sm:mb-3">
-                <h3 class="text-xs sm:text-sm font-semibold text-white">Data Customer</h3>
-                <button onclick="saveCustomerData('${orderId}')" class="text-xs font-semibold text-[#10b981] hover:text-[#10b981]/80 transition-colors bg-[#10b981]/10 px-2.5 py-1 rounded-lg border border-[#10b981]/20">
-                  Simpan
-                </button>
-              </div>
-              <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 space-y-2.5">
-                <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
-                  <span class="text-slate-400 min-w-[70px]">Nama</span>
-                  <input type="text" id="editNama_${orderId}" value="${order.Nama || ''}" class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2.5 py-1 text-xs sm:text-sm text-white w-full text-right focus:border-[#10b981] focus:outline-none" />
-                </div>
-                <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
-                  <span class="text-slate-400 min-w-[70px]">Email</span>
-                  <input type="email" id="editEmail_${orderId}" value="${order.Email || ''}" class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2.5 py-1 text-xs sm:text-sm text-white w-full text-right focus:border-[#10b981] focus:outline-none" />
-                </div>
-                <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
-                  <span class="text-slate-400 min-w-[70px]">WhatsApp</span>
-                  <div class="flex items-center justify-end w-full">
-                    <span class="text-slate-500 mr-1 text-xs sm:text-sm font-mono">+62</span>
-                    <input type="text" id="editWhatsApp_${orderId}" value="${safeGetWhatsApp(order)}" class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2.5 py-1 text-xs sm:text-sm text-white w-full text-right focus:border-[#10b981] focus:outline-none" />
-                  </div>
-                </div>
-                <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
-                  <span class="text-slate-400 min-w-[70px]">Password</span>
-                  <input type="text" id="editPassword_${orderId}" value="${String(order['Password App'] || order.password || '')}" class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2.5 py-1 text-xs sm:text-sm text-white font-mono w-full text-right focus:border-[#10b981] focus:outline-none" />
-                </div>
-              </div>
+          <div>
+            <h3 class="text-xs sm:text-sm font-semibold text-white mb-2 sm:mb-3">Data Customer</h3>
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 space-y-2 sm:space-y-3">
+              <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">Nama</span><span class="text-white">${order.Nama || '-'}</span></div>
+              <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">Email</span><span class="text-white">${order.Email || '-'}</span></div>
+              <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">WhatsApp</span><span class="text-white">+62${order.WhatsApp || order.wa || '-'}</span></div>
+              <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">Password</span><span class="text-white font-mono text-[10px] sm:text-xs">${order['Password App'] || order.password || '-'}</span></div>
             </div>
+          </div>
 
-            <div>
-              <h3 class="text-xs sm:text-sm font-semibold text-white mb-2 sm:mb-3">Paket & Pembayaran</h3>
-              <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 space-y-2 sm:space-y-3">
-                <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">Paket</span><span class="text-white">${order.Paket === 'weekly' ? 'Weekly (7 Hari)' : 'Monthly (30 Hari)'}</span></div>
-                <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">Amount</span><span class="text-[#10b981] font-bold">Rp ${(parseInt(order.Amount) || 0).toLocaleString('id-ID')}</span></div>
-                <div class="flex justify-between items-center text-xs sm:text-sm"><span class="text-slate-400">Status Bayar</span>
-                  <select id="modalStatus_${orderId}" onchange="updateOrderStatus('${orderId}')" class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-white">
-                    <option value="Pending" ${order['Status Bayar'] === 'Pending' ? 'selected' : ''}>Pending</option>
-                    <option value="Proses" ${order['Status Bayar'] === 'Proses' ? 'selected' : ''}>Proses</option>
-                    <option value="Lunas" ${order['Status Bayar'] === 'Lunas' ? 'selected' : ''}>Lunas</option>
-                  </select>
-                </div>
-                ${(order['Tanggal Bayar'] || order['tanggal_bayar']) ? `
-                <div class="flex justify-between text-xs sm:text-sm">
-                  <span class="text-slate-400">Tanggal Bayar</span>
-                  <span class="text-white">${formatDate(order['Tanggal Bayar'] || order['tanggal_bayar'])}</span>
-                </div>
-                ` : ''}
-              </div>
-            </div>
-
-            <div>
-              <h3 class="text-xs sm:text-sm font-semibold text-white mb-2 sm:mb-3">License / User Account</h3>
-              <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 space-y-2 sm:space-y-3">
-                ${(function() {
-                  if (hasCompleteUser) {
-                    return `
-                      <div class="flex items-center gap-2 text-green-400 text-xs sm:text-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                        User account sudah dibuat (Aktif)
-                      </div>
-                    `;
-                  } else if (matchedUser) {
-                    return `
-                      <div class="text-xs sm:text-sm text-amber-400 mb-2 sm:mb-3 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        <span>Akun belum lengkap (ditulis manual)</span>
-                      </div>
-                      <button onclick="generateLicense('${orderId}')" class="w-full py-2.5 sm:py-3 px-4 bg-amber-500 hover:bg-amber-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center justify-center gap-2">
-                        Lengkapi User Account (Generate)
-                      </button>
-                    `;
-                  } else {
-                    return `
-                      <div class="text-xs sm:text-sm text-slate-400 mb-2 sm:mb-3">User account belum dibuat</div>
-                      <button onclick="generateLicense('${orderId}')" class="w-full py-2.5 sm:py-3 px-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-                        Generate User Account
-                      </button>
-                    `;
-                  }
-                })()}
+          <div>
+            <h3 class="text-xs sm:text-sm font-semibold text-white mb-2 sm:mb-3">Paket & Pembayaran</h3>
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 space-y-2 sm:space-y-3">
+              <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">Paket</span><span class="text-white">${order.Paket === 'weekly' ? 'Weekly (7 Hari)' : 'Monthly (30 Hari)'}</span></div>
+              <div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-400">Amount</span><span class="text-[#10b981] font-bold">Rp ${(parseInt(order.Amount) || 0).toLocaleString('id-ID')}</span></div>
+              <div class="flex justify-between items-center text-xs sm:text-sm"><span class="text-slate-400">Status Bayar</span>
+                <select id="modalStatus_${orderId}" onchange="updateOrderStatus('${orderId}')" class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm text-white">
+                  <option value="Pending" ${order['Status Bayar'] === 'Pending' ? 'selected' : ''}>Pending</option>
+                  <option value="Proses" ${order['Status Bayar'] === 'Proses' ? 'selected' : ''}>Proses</option>
+                  <option value="Lunas" ${order['Status Bayar'] === 'Lunas' ? 'selected' : ''}>Lunas</option>
+                </select>
               </div>
             </div>
           </div>
-        `;
 
-        document.getElementById('orderModal').classList.remove('hidden');
-      } catch (err) {
-        console.error('Error in showOrderDetail:', err);
-        showToast('Gagal memuat detail order: ' + err.message);
-      }
+          <div>
+            <h3 class="text-xs sm:text-sm font-semibold text-white mb-2 sm:mb-3">License / User Account</h3>
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 space-y-2 sm:space-y-3">
+              ${hasUser ? `
+                <div class="flex items-center gap-2 text-green-400 text-xs sm:text-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  User account sudah dibuat
+                </div>
+              ` : `
+                <div class="text-xs sm:text-sm text-slate-400 mb-2 sm:mb-3">User account belum dibuat</div>
+                <button onclick="generateLicense('${orderId}')" class="w-full py-2.5 sm:py-3 px-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center justify-center gap-2" ${order['Status Bayar'] !== 'Lunas' ? 'disabled' : ''}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                  Generate User Account
+                </button>
+                ${order['Status Bayar'] !== 'Lunas' ? '<p class="text-[10px] sm:text-xs text-yellow-400 mt-2">* Ubah status ke Lunas terlebih dahulu</p>' : ''}
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('orderModal').classList.remove('hidden');
     }
 
     // ============ USER DETAIL ============
@@ -1358,9 +884,6 @@
           filterOrders();
           showToast('Status berhasil diupdate!');
           showOrderDetail(orderId);
-          
-          // Silent background sync
-          fetchOrders(true);
         } else {
           showToast(result.message || 'Gagal update status');
         }
@@ -1375,10 +898,9 @@
       const order = orders.find(o => o['Order ID'] === orderId);
       if (!order) return;
 
-      const matchedUser = users.find(u => u.username === order.Email);
-      const hasCompleteUser = matchedUser && matchedUser.user_id && matchedUser.expired_at;
-      if (hasCompleteUser) {
-        showToast('User sudah ada dan aktif!');
+      const hasUser = users.some(u => u.username === order.Email);
+      if (hasUser) {
+        showToast('User sudah ada!');
         return;
       }
 
@@ -1386,12 +908,9 @@
       try {
         const result = await api.createUser(order.Email, order['Password App'] || order.password || 'defaultpass', order.Paket);
         if (result.success) {
-          showToast(matchedUser ? 'User account berhasil dilengkapi!' : 'User account berhasil dibuat!');
+          showToast('User account berhasil dibuat!');
           closeModal('orderModal');
-          
-          // Non-blocking background fetch so UI responds instantly
-          fetchOrders(true);
-          fetchUsers(true);
+          await Promise.all([fetchOrders(), fetchUsers()]);
         } else {
           showToast(result.message || 'Gagal generate user account');
         }
@@ -1415,26 +934,7 @@
         if (result.success) {
           showToast('Masa aktif berhasil di-extend!');
           closeModal('userModal');
-          
-          // Optimistically update local state immediately
-          const user = users.find(u => u.user_id === userId);
-          if (user) {
-            let currentExp = new Date();
-            if (user.expired_at && user.expired_at !== 'forever') {
-              const expDate = new Date(user.expired_at);
-              if (expDate > currentExp) {
-                currentExp = expDate;
-              }
-            }
-            currentExp.setDate(currentExp.getDate() + days);
-            user.expired_at = currentExp.toISOString();
-            
-            localStorage.setItem('amb_cached_users', JSON.stringify(users));
-            renderUsers();
-          }
-          
-          // Silent background sync
-          fetchUsers(true);
+          await fetchUsers();
         } else {
           showToast(result.message || 'Gagal extend masa aktif');
         }
@@ -1457,17 +957,7 @@
         if (result.success) {
           showToast('HWID berhasil di-reset!');
           closeModal('userModal');
-          
-          // Optimistically update local state immediately
-          const user = users.find(u => u.user_id === userId);
-          if (user) {
-            user.hwid = '';
-            localStorage.setItem('amb_cached_users', JSON.stringify(users));
-            renderUsers();
-          }
-          
-          // Silent background sync
-          fetchUsers(true);
+          await fetchUsers();
         } else {
           showToast(result.message || 'Gagal reset HWID');
         }
@@ -1492,15 +982,7 @@
         const result = await api.deleteUser(userId);
         if (result.success) {
           showToast('User berhasil dihapus!');
-          
-          // Optimistically remove user and render immediately
-          users = users.filter(u => u.user_id !== userId);
-          filteredUsers = filteredUsers.filter(u => u.user_id !== userId);
-          localStorage.setItem('amb_cached_users', JSON.stringify(users));
-          renderUsers();
-          
-          // Silent background sync
-          fetchUsers(true);
+          await fetchUsers();
         } else {
           showToast(result.message || 'Gagal hapus user');
         }
@@ -1511,127 +993,14 @@
       hideLoading();
     }
 
-    function confirmDeleteOrder(orderId) {
-      document.getElementById('confirmTitle').textContent = 'Hapus Order?';
-      document.getElementById('confirmMessage').textContent = 'Order dengan ID ' + orderId + ' akan dihapus permanen dari sistem.';
-      document.getElementById('confirmBtn').onclick = () => deleteOrder(orderId);
-      document.getElementById('confirmModal').classList.remove('hidden');
-    }
-
-    async function deleteOrder(orderId) {
-      closeModal('confirmModal');
-      showLoading();
-      try {
-        const result = await api.deleteOrder(orderId);
-        if (result.success) {
-          showToast('Order berhasil dihapus!');
-          
-          // Optimistically remove order and render immediately
-          orders = orders.filter(o => o['Order ID'] !== orderId);
-          filteredOrders = filteredOrders.filter(o => o['Order ID'] !== orderId);
-          localStorage.setItem('amb_cached_orders', JSON.stringify(orders));
-          updateStats();
-          renderOrders();
-          renderRecentOrders();
-          
-          // Silent background sync
-          fetchOrders(true);
-        } else {
-          showToast(result.message || 'Gagal hapus order');
-        }
-      } catch (e) {
-        console.error('Error deleting order:', e);
-        showToast('Gagal hapus order');
-      }
-      hideLoading();
-    }
-
-    async function saveCustomerData(orderId) {
-      const nama = document.getElementById(`editNama_${orderId}`).value.trim();
-      const email = document.getElementById(`editEmail_${orderId}`).value.trim();
-      let waRaw = document.getElementById(`editWhatsApp_${orderId}`).value.trim();
-      const password = document.getElementById(`editPassword_${orderId}`).value.trim();
-
-      if (!nama || !email || !waRaw || !password) {
-        showToast('Semua field data customer harus diisi!');
-        return;
-      }
-
-      // Clean wa format: if it starts with 0, replace with nothing (prefixed with 62 in sheets or keep digits)
-      let wa = waRaw.replace(/\D/g, '');
-      if (wa.startsWith('0')) {
-        wa = wa.slice(1);
-      } else if (wa.startsWith('62')) {
-        wa = wa.slice(2);
-      }
-
-      showLoading();
-      try {
-        const result = await api.updateOrderCustomer(orderId, { nama, email, wa, password });
-        if (result.success) {
-          showToast('Data customer berhasil disimpan!');
-          
-          // Optimistically update order and user locally so user sees immediate results
-          const order = orders.find(o => o['Order ID'] === orderId);
-          if (order) {
-            order.Nama = nama;
-            order.Email = email;
-            order.WhatsApp = wa;
-            order['Password App'] = password;
-            order.password = password;
-          }
-          const user = users.find(u => u.username === email || u.email === email);
-          if (user) {
-            user.name = nama;
-            user.email = email;
-            user.whatsapp = wa;
-            user.password = password;
-          }
-          
-          localStorage.setItem('amb_cached_orders', JSON.stringify(orders));
-          localStorage.setItem('amb_cached_users', JSON.stringify(users));
-          
-          updateStats();
-          renderOrders();
-          renderRecentOrders();
-          renderUsers();
-          
-          // Silent background sync
-          fetchOrders(true);
-          fetchUsers(true);
-          
-          // Refresh order detail modal to reflect updated local cache
-          showOrderDetail(orderId);
-        } else {
-          showToast(result.message || 'Gagal menyimpan data');
-        }
-      } catch (e) {
-        console.error('Error saving customer data:', e);
-        showToast('Gagal menyimpan data');
-      }
-      hideLoading();
-    }
-
     // ============ SETTINGS ============
     async function saveSettings() {
       const settings = {
         wa: document.getElementById('settingWA').value,
         drive_link: document.getElementById('settingDriveLink').value,
-        software_update_link: document.getElementById('settingSoftwareUpdateLink').value,
         youtube_link: document.getElementById('settingYouTubeLink').value,
-        landing_youtube_link: document.getElementById('settingLandingYouTubeLink').value,
-        pdf_link: document.getElementById('settingPdfLink').value,
-        extension_link: document.getElementById('settingExtensionLink').value,
-        extension_update_link: document.getElementById('settingExtensionUpdateLink').value,
-        telegram_group_link: document.getElementById('settingTelegramGroupLink').value,
         weekly_price: document.getElementById('settingWeeklyPrice').value,
-        monthly_price: document.getElementById('settingMonthlyPrice').value,
-        telegram_bot_token: document.getElementById('settingTelegramToken').value.trim(),
-        telegram_chat_id: document.getElementById('settingTelegramChatId').value.trim(),
-        voucher_status: document.getElementById('settingVoucherStatus').checked ? 'on' : 'off',
-        voucher_code: document.getElementById('settingVoucherCode').value.trim().toUpperCase(),
-        voucher_discount: document.getElementById('settingVoucherDiscount').value,
-        voucher_package: document.getElementById('settingVoucherPackage').value
+        monthly_price: document.getElementById('settingMonthlyPrice').value
       };
 
       showLoading();
@@ -1640,7 +1009,6 @@
 
         if (result.success) {
           showToast('Pengaturan berhasil disimpan!');
-          updateTelegramStatusBadge();
         } else {
           showToast('Gagal menyimpan pengaturan: ' + (result.message || ''));
         }
@@ -1658,130 +1026,13 @@
         if (result.success && result.data) {
           if (result.data.wa) document.getElementById('settingWA').value = result.data.wa;
           if (result.data.drive_link) document.getElementById('settingDriveLink').value = result.data.drive_link;
-          if (result.data.software_update_link) document.getElementById('settingSoftwareUpdateLink').value = result.data.software_update_link;
           if (result.data.youtube_link) document.getElementById('settingYouTubeLink').value = result.data.youtube_link;
-          if (result.data.landing_youtube_link) document.getElementById('settingLandingYouTubeLink').value = result.data.landing_youtube_link;
-          if (result.data.pdf_link) document.getElementById('settingPdfLink').value = result.data.pdf_link;
-          if (result.data.extension_link) document.getElementById('settingExtensionLink').value = result.data.extension_link;
-          if (result.data.extension_update_link) document.getElementById('settingExtensionUpdateLink').value = result.data.extension_update_link;
-          if (result.data.telegram_group_link) document.getElementById('settingTelegramGroupLink').value = result.data.telegram_group_link;
           if (result.data.weekly_price) document.getElementById('settingWeeklyPrice').value = result.data.weekly_price;
           if (result.data.monthly_price) document.getElementById('settingMonthlyPrice').value = result.data.monthly_price;
-          if (result.data.telegram_bot_token) document.getElementById('settingTelegramToken').value = result.data.telegram_bot_token;
-          if (result.data.telegram_chat_id) document.getElementById('settingTelegramChatId').value = result.data.telegram_chat_id;
-          
-          // Load voucher settings
-          if (result.data.voucher_status) {
-            const isChecked = result.data.voucher_status === 'on';
-            document.getElementById('settingVoucherStatus').checked = isChecked;
-            document.getElementById('voucherStatusText').textContent = isChecked ? 'AKTIF' : 'NONAKTIF';
-          }
-          if (result.data.voucher_code) document.getElementById('settingVoucherCode').value = result.data.voucher_code;
-          if (result.data.voucher_discount) document.getElementById('settingVoucherDiscount').value = result.data.voucher_discount;
-          if (result.data.voucher_package) document.getElementById('settingVoucherPackage').value = result.data.voucher_package;
-
-          updateTelegramStatusBadge();
         }
       } catch (e) {
         console.error('Load settings error:', e);
       }
-    }
-
-    function updateTelegramStatusBadge() {
-      const token = document.getElementById('settingTelegramToken').value.trim();
-      const chatId = document.getElementById('settingTelegramChatId').value.trim();
-      const badge = document.getElementById('telegramStatusBadge');
-      if (!badge) return;
-
-      if (token && chatId) {
-        badge.className = 'px-2 sm:px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-[10px] font-medium font-mono flex items-center gap-1.5 text-[#10b981]';
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse"></span>AKTIF';
-      } else {
-        badge.className = 'px-2 sm:px-3 py-1 rounded-full border border-slate-500/30 bg-slate-500/10 text-[10px] font-medium font-mono flex items-center gap-1.5 text-slate-400';
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>BELUM AKTIF';
-      }
-    }
-
-    async function testTelegramConnection() {
-      const token = document.getElementById('settingTelegramToken').value.trim();
-      const chatId = document.getElementById('settingTelegramChatId').value.trim();
-
-      if (!token || !chatId) {
-        showToast('Mohon isi Bot Token dan Chat ID terlebih dahulu!');
-        return;
-      }
-
-      showLoading();
-      try {
-        const result = await api.testTelegram(token, chatId);
-        if (result.success) {
-          showToast('🟢 Pesan tes sukses terkirim ke Telegram!');
-        } else {
-          showToast('❌ Gagal: ' + (result.message || 'Periksa token/ID Anda'));
-        }
-      } catch (err) {
-        console.error('Test telegram error:', err);
-        showToast('❌ Error mengirim pesan. Periksa token/ID Anda.');
-      }
-      hideLoading();
-    }
-
-    async function findTelegramChatId() {
-      const token = document.getElementById('settingTelegramToken').value.trim();
-      const container = document.getElementById('telegramChatsContainer');
-      const list = document.getElementById('telegramChatsList');
-
-      if (!token) {
-        showToast('Mohon masukkan Bot Token Telegram terlebih dahulu!');
-        return;
-      }
-
-      showLoading();
-      try {
-        const result = await api.getTelegramChats(token);
-        if (result.success && result.chats) {
-          if (result.chats.length === 0) {
-            container.classList.add('hidden');
-            showToast('⚠️ Belum ada aktivitas di bot Anda.');
-            alert('Belum ada riwayat pesan yang ditemukan untuk Bot Anda.\n\nLangkah-langkah:\n1. Masukkan bot Anda ke grup Telegram Anda.\n2. Kirim pesan sembarang (misal: "tes") di grup tersebut.\n3. Klik kembali tombol ini.');
-          } else {
-            container.classList.remove('hidden');
-            list.innerHTML = '';
-            result.chats.forEach(chat => {
-              const item = document.createElement('div');
-              item.className = 'flex items-center justify-between p-2.5 bg-[#060f0a] border border-[#0e291b] hover:border-[#10b981]/50 rounded-lg cursor-pointer transition-all';
-              item.onclick = () => selectTelegramChatId(chat.id, chat.title);
-              
-              let typeLabel = 'Grup';
-              if (chat.type === 'private') typeLabel = 'Private Chat';
-              if (chat.type === 'channel') typeLabel = 'Channel';
-              
-              item.innerHTML = `
-                <div class="flex flex-col text-left">
-                  <span class="text-xs font-bold text-white">${chat.title}</span>
-                  <span class="text-[10px] text-slate-500 font-mono">ID: ${chat.id} (${typeLabel})</span>
-                </div>
-                <button type="button" class="px-2.5 py-1 bg-[#10b981]/10 hover:bg-[#10b981] text-[#10b981] hover:text-[#010603] text-xs font-bold rounded transition-all">Pilih</button>
-              `;
-              list.appendChild(item);
-            });
-            showToast('Ditemukan ' + result.chats.length + ' chat/grup!');
-          }
-        } else {
-          showToast('❌ Gagal: ' + (result.message || 'Periksa token Anda'));
-        }
-      } catch (err) {
-        console.error('Find telegram chats error:', err);
-        showToast('❌ Error mencari Chat ID. Pastikan Bot Token valid.');
-      }
-      hideLoading();
-    }
-
-    function selectTelegramChatId(chatId, chatTitle) {
-      document.getElementById('settingTelegramChatId').value = chatId;
-      document.getElementById('telegramChatsContainer').classList.add('hidden');
-      updateTelegramStatusBadge();
-      showToast('Berhasil memilih grup: ' + chatTitle);
     }
 
     function refreshAllData() {
@@ -1790,132 +1041,6 @@
     }
 
     // ============ UTILS ============
-    function openAddUserModal() {
-      document.getElementById('addUserForm').reset();
-      document.getElementById('addUserModal').classList.remove('hidden');
-    }
-
-    async function submitAddUser(e) {
-      e.preventDefault();
-      const email = document.getElementById('addUserEmail').value.trim();
-      const password = document.getElementById('addUserPassword').value.trim();
-      const paket = document.getElementById('addUserPaket').value;
-
-      showLoading();
-      try {
-        const result = await api.createUser(email, password, paket);
-        if (result.success) {
-          showToast('User baru berhasil ditambahkan!');
-          closeModal('addUserModal');
-          
-          // Optimistically add new user so it appears instantly in the list
-          const newUser = {
-            user_id: result.userId || ('TEMP_' + Date.now()),
-            email: email,
-            username: email,
-            password: password,
-            expired_at: result.expiredAt || (paket === 'weekly' ? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()),
-            hwid: ''
-          };
-          users.push(newUser);
-          filteredUsers.push(newUser);
-          localStorage.setItem('amb_cached_users', JSON.stringify(users));
-          renderUsers();
-
-          // Non-blocking background fetch
-          fetchUsers(true);
-        } else {
-          showToast(result.message || 'Gagal menambahkan user');
-        }
-      } catch (err) {
-        console.error('Error adding user:', err);
-        showToast('Gagal menambahkan user');
-      }
-      hideLoading();
-    }
-
-    function exportOrdersToCSV() {
-      if (filteredOrders.length === 0) {
-        showToast('Tidak ada data order untuk diexport');
-        return;
-      }
-
-      const headers = ['Order ID', 'Nama', 'Email', 'WhatsApp', 'Password App', 'Paket', 'Amount', 'Status Bayar', 'Tanggal Bayar', 'Timestamp'];
-      const csvRows = [headers.join(',')];
-
-      for (const order of filteredOrders) {
-        const values = [
-          order['Order ID'] || '',
-          order.Nama || '',
-          order.Email || '',
-          order.WhatsApp || order.wa || '',
-          order['Password App'] || order.password || '',
-          order.Paket || '',
-          order.Amount || '',
-          order['Status Bayar'] || '',
-          order['Tanggal Bayar'] || order.tanggal_bayar || '',
-          order.Timestamp || ''
-        ];
-
-        const escapedValues = values.map(val => {
-          const escaped = ('' + val).replace(/"/g, '""');
-          return `"${escaped}"`;
-        });
-
-        csvRows.push(escapedValues.join(','));
-      }
-
-      const csvContent = csvRows.join("\r\n");
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.setAttribute("href", url);
-      link.setAttribute("download", `amb_orders_${new Date().toISOString().slice(0, 10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('Export CSV berhasil diunduh!');
-    }
-
-    function exportUsersToCSV() {
-      if (filteredUsers.length === 0) {
-        showToast('Tidak ada data user untuk diexport');
-        return;
-      }
-
-      const headers = ['User ID', 'Username', 'Created At', 'Expired At', 'HWID', 'Role'];
-      const csvRows = [headers.join(',')];
-
-      for (const user of filteredUsers) {
-        const values = [
-          user.user_id || '',
-          user.username || '',
-          user.created_at || '',
-          user.expired_at || '',
-          user.hwid || '',
-          user.role || ''
-        ];
-
-        const escapedValues = values.map(val => {
-          const escaped = ('' + val).replace(/"/g, '""');
-          return `"${escaped}"`;
-        });
-
-        csvRows.push(escapedValues.join(','));
-      }
-
-      const csvContent = csvRows.join("\r\n");
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.setAttribute("href", url);
-      link.setAttribute("download", `amb_users_${new Date().toISOString().slice(0, 10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('Export CSV berhasil diunduh!');
-    }
-
     function closeModal(modalId) {
       document.getElementById(modalId).classList.add('hidden');
     }
@@ -1928,9 +1053,8 @@
     }
 
     function formatDate(dateStr) {
-      if (!dateStr || String(dateStr).trim() === '' || String(dateStr).trim() === '-') return '-';
+      if (!dateStr) return '-';
       const date = new Date(dateStr);
-      if (isNaN(date.getTime())) return String(dateStr);
       return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
@@ -1946,73 +1070,29 @@
     // ============ INIT ============
     async function init() {
       loadSettings();
-      
-      // Load Cached Data first for instant UI loading response (SWR Pattern)
-      const cachedOrders = localStorage.getItem('amb_cached_orders');
-      const cachedUsers = localStorage.getItem('amb_cached_users');
-      let hasCache = false;
-
-      if (cachedOrders && cachedUsers) {
-        try {
-          orders = JSON.parse(cachedOrders);
-          users = JSON.parse(cachedUsers);
-          filteredOrders = [...orders];
-          filteredUsers = [...users];
-          updateStats();
-          renderOrders();
-          renderRecentOrders();
-          renderUsers();
-          hasCache = true;
-          console.log('[Init] Loaded instant view from cache!');
-        } catch (cacheErr) {
-          console.warn('[Init] Failed to parse cached data', cacheErr);
-        }
-      }
-
-      // If we don't have cache, show full-screen loader.
-      // If we have cache, we do a silent background sync so the user can interact immediately!
-      if (!hasCache) {
-        showLoading();
-      }
-
       try {
-        // Fetch concurrently in the background (Double Loading speed optimized)
-        await Promise.all([
-          fetchOrders(true),
-          fetchUsers(true)
-        ]);
-        console.log('[Init] Sync complete!');
+        await fetchOrders();
+        await fetchUsers();
       } catch (e) {
         console.error('Init error:', e);
-        showToast('Gagal menyinkronkan data terbaru');
-      } finally {
-        if (!hasCache) {
-          hideLoading();
-        }
+        showToast('Gagal memuat data');
       }
     }
 
     // Load API client and init
     (function() {
       const script = document.createElement('script');
-      script.src = 'js/api-client.js?v=20260629_jsonp_v2';
+      script.src = 'js/api-client.js?v=20260629';
       script.onload = init;
       document.body.appendChild(script);
     })();
 
     // Close modals on ESC
-    document.addEventListener('change', (e) => {
-      if (e.target && e.target.id === 'settingVoucherStatus') {
-        document.getElementById('voucherStatusText').textContent = e.target.checked ? 'AKTIF' : 'NONAKTIF';
-      }
-    });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeModal('orderModal');
         closeModal('userModal');
         closeModal('confirmModal');
-        closeModal('addUserModal');
       }
     });
   </script>

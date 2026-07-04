@@ -33,11 +33,6 @@
     ::-webkit-scrollbar-thumb { background: #0e291b; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #10b981; }
 
-    /* PDF Container custom scrollbar */
-    #pdfContainer::-webkit-scrollbar { width: 6px; }
-    #pdfContainer::-webkit-scrollbar-track { background: #0a0f0a; }
-    #pdfContainer::-webkit-scrollbar-thumb { background: #10b981; border-radius: 3px; }
-
     /* Ambient glow backgrounds */
     .ambient-glow-1 {
       background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(0,0,0,0) 70%);
@@ -58,23 +53,15 @@
   <div class="fixed top-0 right-0 w-full max-w-[600px] h-[400px] ambient-glow-1 pointer-events-none z-0"></div>
   <div class="fixed bottom-0 left-0 w-full max-w-[500px] h-[300px] ambient-glow-2 pointer-events-none z-0 hidden sm:block"></div>
 
-  <!-- Sidebar Overlay for Mobile -->
-  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden lg:hidden"></div>
-
   <!-- Sidebar - same style as index.html -->
-  <aside id="sidebar" class="fixed left-0 top-0 bottom-0 w-64 bg-[#060f0a] border-r border-[#0e291b] z-50 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0">
-    <div class="h-[72px] px-4 sm:px-5 border-b border-[#0e291b] flex items-center justify-between">
+  <aside class="fixed left-0 top-0 bottom-0 w-56 sm:w-64 bg-[#060f0a] border-r border-[#0e291b] z-20 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-[#0e291b]">
       <div class="flex items-center gap-2">
         <span class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm tracking-widest shadow-emerald-glow shadow-md">
           AMB Media
         </span>
+        <span class="text-[10px] sm:text-xs font-mono text-[#10b981] bg-[#10b981]/10 px-2 sm:px-3 py-1 rounded-full border border-[#10b981]/30">USER</span>
       </div>
-      <!-- Close button on mobile -->
-      <button onclick="toggleSidebar()" class="lg:hidden p-1.5 text-slate-400 hover:text-white hover:bg-[#0e291b] rounded-lg transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
     </div>
 
     <!-- Navigation Menu -->
@@ -83,66 +70,39 @@
         <button onclick="showTab('dashboard')" data-tab="dashboard" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 bg-[#10b981]/10 text-[#10b981] hover:bg-[#10b981]/10 hover:text-[#10b981] transition-all">
           <span>📊</span> Dashboard
         </button>
-        <button onclick="showTab('tutorial')" data-tab="tutorial" id="tutorialTab" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-slate-400" disabled>
+        <button onclick="showTab('tutorial')" data-tab="tutorial" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
           <span>🎬</span> Tutorial
         </button>
-        <button onclick="showTab('download')" data-tab="download" id="downloadTab" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-slate-400" disabled>
+        <button onclick="showTab('download')" data-tab="download" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
           <span>⬇️</span> Download
         </button>
-        <button onclick="showTab('masaaktif')" data-tab="masaaktif" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
-          <span>⏳</span> Masa Aktif
-        </button>
-        <button onclick="showTab('riwayat')" data-tab="riwayat" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
-          <span>📜</span> Riwayat Order
+        <button onclick="showTab('updates')" data-tab="updates" class="tab-btn w-full px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium rounded-lg text-left flex items-center gap-2 sm:gap-3 text-slate-400 hover:bg-[#0e291b]/50 hover:text-white transition-all">
+          <span>📝</span> Updates
         </button>
       </div>
     </nav>
 
     <!-- User Info & Logout -->
     <div class="p-4 sm:p-5 border-t border-[#0e291b]">
-      <div class="flex items-center justify-between gap-2">
-        <div class="text-[10px] sm:text-xs text-slate-400 font-mono truncate" id="userEmail">User</div>
-        <button onclick="logout()" title="Logout" class="p-1.5 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-md transition-all duration-200 flex-shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" x2="9" y1="12" y2="12"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Sidebar Masa Aktif Card -->
-      <div class="bg-[#010603] border border-[#10b981]/15 rounded-xl p-3 mt-3 relative overflow-hidden" id="sidebarMasaAktifCard">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[9px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Masa Aktif</span>
-          <span id="sidebarMasaAktifBadge" class="text-[8px] px-1.5 py-0.5 rounded-full border bg-green-500/10 text-[#10b981] border-[#10b981]/30 font-semibold">Aktif</span>
-        </div>
-        <div id="sidebarMasaAktifDays" class="text-xs font-black text-white">
-          -
-        </div>
-        <div class="mt-2">
-          <div class="w-full h-1.5 bg-[#060f0a] rounded-full overflow-hidden border border-[#0e291b]">
-            <div id="sidebarMasaAktifProgressBar" class="h-full bg-gradient-to-r from-[#10b981] to-[#047857] rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
+      <div class="text-[10px] sm:text-xs text-slate-500 mb-2 font-mono truncate" id="userEmail">User</div>
+      <button onclick="logout()" class="w-full px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-slate-400 hover:text-red-400 transition-colors flex items-center gap-2 rounded-lg hover:bg-[#0e291b]/30">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" x2="9" y1="12" y2="12"/>
+        </svg>
+        Logout
+      </button>
     </div>
   </aside>
 
   <!-- Main Content Area -->
-  <div class="lg:ml-64 min-h-screen flex flex-col transition-all duration-300">
+  <div class="ml-56 sm:ml-64 min-h-screen flex flex-col">
 
     <!-- Page Header -->
-    <div class="sticky top-0 z-30 bg-[#060f0a]/95 backdrop-blur-sm border-b border-[#0e291b] h-[72px] px-4 sm:px-6 flex items-center">
-      <div class="w-full flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-[#0e291b] rounded-lg transition-colors focus:outline-none" id="hamburgerBtn" aria-label="Toggle Menu">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
-          <h1 class="text-sm sm:text-base lg:text-lg font-bold text-white" id="pageTitle">Dashboard</h1>
-        </div>
+    <div class="bg-[#060f0a] border-b border-[#0e291b] px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-sm sm:text-base lg:text-lg font-bold text-white" id="pageTitle">Dashboard</h1>
         <div class="flex items-center gap-2 sm:gap-3">
           <span id="statusBadge" class="text-[10px] sm:text-xs text-[#10b981] bg-[#10b981]/10 px-2 sm:px-3 py-1 rounded-full border border-[#10b981]/30">Premium</span>
         </div>
@@ -155,47 +115,6 @@
       <!-- ========== DASHBOARD TAB ========== -->
       <div id="tab-dashboard" class="tab-content">
 
-        <!-- Welcome Banner -->
-        <div class="relative overflow-hidden bg-gradient-to-r from-[#061e12] to-[#010603] border border-[#10b981]/20 rounded-xl sm:rounded-2xl p-5 sm:p-6 mb-4 sm:mb-6">
-          <!-- Background glow -->
-          <div class="absolute -right-10 -top-10 w-40 h-40 bg-[#10b981]/10 rounded-full blur-3xl"></div>
-          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h2 class="text-lg sm:text-xl md:text-2xl font-black text-white mb-1.5 flex items-center gap-2">
-                Selamat Datang di AMB Media! 👋
-              </h2>
-              <p id="welcomeMessage" class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-                Terima kasih telah bergabung bersama kami. Akun Premium Anda sudah siap digunakan! Nikmati kemudahan optimasi konten, download tanpa watermark, dan fitur-fitur eksklusif lainnya untuk memaksimalkan produktivitas Anda.
-              </p>
-            </div>
-            <div class="flex-shrink-0" id="quickActionsSection">
-              <button onclick="handleDownloadClick()" id="btnMulaiDownload" class="px-4 py-2.5 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center gap-1.5 shadow-md">
-                <span>🚀</span> Mulai Download
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Telegram Group Card (Dashboard) -->
-        <div id="dashboardTelegramGroupSection" class="hidden bg-[#060f0a] border border-[#0088cc]/20 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6 relative overflow-hidden">
-          <div class="absolute -right-10 -top-10 w-32 h-32 bg-[#0088cc]/10 rounded-full blur-2xl"></div>
-          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div class="flex items-center gap-3 sm:gap-4 flex-1">
-              <div class="w-12 h-12 bg-[#0088cc]/10 rounded-2xl flex items-center justify-center text-[#0088cc] flex-shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21.13 2.87a2.08 2.08 0 0 0-2 .16L2.46 11.23a1 1 0 0 0 .11 1.77L7.4 14.7l1.72 5.51a1 1 0 0 0 1.73.29l2.76-3.32 4.43 3.32a1 1 0 0 0 1.58-.69l3.19-15.93a1 1 0 0 0-1.68-1.01z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-white font-bold text-sm sm:text-base">Grup Telegram Member Premium 👥</h3>
-                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Gabung grup diskusi sesama member, dapatkan update info eksklusif, dan sharing langsung bareng admin!</p>
-              </div>
-            </div>
-            <a href="#" id="btnJoinTelegram" target="_blank" class="w-full md:w-auto py-2.5 sm:py-3 px-5 sm:px-6 bg-[#0088cc] hover:bg-[#0099e6] text-white font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 whitespace-nowrap">
-              <span>💬</span> Join Grup Sekarang
-            </a>
-          </div>
-        </div>
         <!-- Account Status Card -->
         <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6" id="accountCard">
           <div class="flex items-start justify-between mb-4 sm:mb-6">
@@ -208,42 +127,50 @@
                 Akun Anda
               </h2>
             </div>
+            <span id="statusBadgeCard" class="inline-flex px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-semibold rounded-full border bg-green-500/10 text-green-400 border-green-500/30">
+              Aktif
+            </span>
           </div>
 
-          <div class="grid grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
               <div class="text-[10px] sm:text-xs text-slate-400 mb-1">Email</div>
-              <div class="text-[10px] sm:text-xs font-medium text-white truncate" id="detailEmail">-</div>
+              <div class="text-xs sm:text-sm font-medium text-white truncate" id="detailEmail">-</div>
             </div>
             <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
               <div class="text-[10px] sm:text-xs text-slate-400 mb-1">User ID</div>
               <div class="text-[10px] sm:text-xs font-mono text-[#10b981] truncate" id="detailUserId">-</div>
             </div>
             <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
-              <div class="text-[10px] sm:text-xs text-slate-400 mb-1 flex items-center gap-1">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#10b981]">
-                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                </svg>
-                Masa Aktif
-              </div>
-              <div class="text-[10px] sm:text-xs font-semibold text-white truncate" id="detailExpired">-</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mb-1">Expired Date</div>
+              <div class="text-xs sm:text-sm font-medium text-white" id="detailExpired">-</div>
+            </div>
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-xs text-slate-400 mb-1">Hardware ID (HWID)</div>
+              <div class="text-[10px] sm:text-xs font-mono text-[#10b981] truncate" id="detailHwid">-</div>
             </div>
           </div>
         </div>
 
         <!-- Expired Warning (Hidden by default) -->
         <div class="hidden bg-yellow-500/10 border border-yellow-500/30 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6" id="expiredWarning">
-          <div class="flex items-center gap-3">
+          <div class="flex items-start gap-3 sm:gap-4">
             <div class="w-10 h-10 sm:w-12 sm:h-12 bg-yellow-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" sm:width-24 height="20" sm:height="24" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
                 <line x1="12" x2="12" y1="9" y2="13"/>
                 <line x1="12" x2="12.01" y1="17" y2="17"/>
               </svg>
             </div>
-            <div>
-              <h3 class="text-sm sm:text-base font-bold text-yellow-400">Akun Expired!</h3>
-              <p class="text-[11px] sm:text-xs text-slate-400">Masa aktif akun Anda sudah habis. Perpanjang di menu Masa Aktif.</p>
+            <div class="flex-1">
+              <h3 class="text-base sm:text-lg font-bold text-yellow-400 mb-2">Akun Expired!</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mb-3 sm:mb-4">Masa aktif akun Anda sudah habis. Hubungi admin untuk perpanjangan.</p>
+              <a href="https://wa.me/6281227717763" target="_blank" id="waRenewLink" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-medium rounded-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" sm:width="18" height="16" sm:height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Hubungi Admin via WhatsApp
+              </a>
             </div>
           </div>
         </div>
@@ -258,8 +185,8 @@
             </svg>
             Menu Cepat
           </h2>
-          <div id="quickMenuGrid" class="grid grid-cols-2 gap-3 sm:gap-4">
-            <button onclick="showTab('download')" id="quickDownloadBtn" class="p-3 sm:p-4 bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl hover:border-[#10b981]/50 transition-all text-left">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <button onclick="showTab('download')" class="p-3 sm:p-4 bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl hover:border-[#10b981]/50 transition-all text-left">
               <div class="flex items-center gap-2 sm:gap-3">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 bg-[#10b981]/20 rounded-lg sm:rounded-xl flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
@@ -270,7 +197,7 @@
                 </div>
               </div>
             </button>
-            <button onclick="showTab('tutorial')" id="quickTutorialBtn" class="p-3 sm:p-4 bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl hover:border-[#10b981]/50 transition-all text-left">
+            <button onclick="showTab('tutorial')" class="p-3 sm:p-4 bg-[#010603] border border-[#0e291b] rounded-lg sm:rounded-xl hover:border-[#10b981]/50 transition-all text-left">
               <div class="flex items-center gap-2 sm:gap-3">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 bg-[#10b981]/20 rounded-lg sm:rounded-xl flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
@@ -312,39 +239,6 @@
           </div>
         </div>
 
-        <!-- PDF Document Section -->
-        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6" id="pdfSection">
-          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-3 sm:mb-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" x2="8" y1="13" y2="13"/>
-              <line x1="16" x2="8" y1="17" y2="17"/>
-              <line x1="10" x2="8" y1="9" y2="9"/>
-            </svg>
-            Dokumen Panduan
-          </h2>
-
-          <!-- PDF Container - Fixed height, scrollable -->
-          <div class="bg-[#010603] rounded-lg sm:rounded-xl overflow-hidden border border-[#0e291b]" id="pdfContainer" style="min-height: 400px; max-height: 600px;">
-            <div class="h-full flex items-center justify-center p-4" id="pdfPlaceholder">
-              <div class="text-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" class="mx-auto mb-3 opacity-50">
-                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                  <polyline points="14 2 14 8 20 8"/>
-                  <line x1="16" x2="8" y1="13" y2="13"/>
-                  <line x1="16" x2="8" y1="17" y2="17"/>
-                  <line x1="10" x2="8" y1="9" y2="9"/>
-                </svg>
-                <p class="text-slate-400 text-xs sm:text-sm">Dokumen belum tersedia</p>
-                <p class="text-slate-500 text-[10px] sm:text-xs mt-1">Hubungi admin untuk info lebih lanjut</p>
-              </div>
-            </div>
-            <!-- PDF iframe will be inserted here -->
-            <iframe id="pdfViewer" class="hidden w-full h-full" style="min-height: 400px;"></iframe>
-          </div>
-        </div>
-
       </div><!-- End Tutorial Tab -->
 
       <!-- ========== DOWNLOAD TAB ========== -->
@@ -361,10 +255,9 @@
             Download Software
           </h2>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Card Download Software -->
-            <div class="bg-[#010603] border border-[#10b981]/30 rounded-lg sm:rounded-xl p-4 sm:p-5 flex flex-col justify-between h-full transition-all duration-300">
-              <div class="mb-4">
+          <div class="bg-[#010603] border border-[#10b981]/30 rounded-lg sm:rounded-xl p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex-1">
                 <div class="flex items-center gap-3 mb-2 sm:mb-3">
                   <div class="w-10 h-10 sm:w-12 sm:h-12 bg-[#10b981]/20 rounded-xl flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" sm:width-24 height="20" sm:height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -382,105 +275,13 @@
                   <span>💻 Windows 10/11</span>
                 </div>
               </div>
-              <a href="#" id="downloadBtn" target="_blank" class="w-full py-2.5 px-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <a href="#" id="downloadBtn" target="_blank" class="w-full sm:w-auto py-2.5 sm:py-3 px-4 sm:px-6 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-emerald-glow hover:shadow-emerald-glow-strong">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
                   <line x1="12" x2="12" y1="15" y2="3"/>
                 </svg>
-                Download Software
-              </a>
-            </div>
-
-            <!-- Card Update Software (Hidden by default, shown if link configured) -->
-            <div id="softwareUpdateCard" class="hidden bg-[#010603] border border-[#10b981]/20 hover:border-[#10b981]/30 rounded-lg sm:rounded-xl p-4 sm:p-5 flex flex-col justify-between h-full transition-all duration-300">
-              <div class="mb-4">
-                <div class="flex items-center gap-3 mb-2.5">
-                  <div class="w-10 h-10 bg-[#10b981]/10 rounded-xl flex items-center justify-center text-[#10b981]">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 class="text-white font-bold text-sm sm:text-base">Update Software</h3>
-                    <p class="text-[10px] text-slate-400">Versi Terbaru & Perbaikan</p>
-                  </div>
-                </div>
-                <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">Dapatkan pembaruan sistem, fitur terbaru, dan patch perbaikan performa untuk software AMB Media Seedance Anda.</p>
-              </div>
-              <a href="#" id="softwareUpdateBtn" target="_blank" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                </svg>
-                Update Sekarang
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Extension Section (Hidden by default, shown if links configured) -->
-        <div id="extensionSection" class="hidden bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
-          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-3 sm:mb-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width="20" height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-              <line x1="12" y1="22.08" x2="12" y2="12"/>
-            </svg>
-            Extension Chrome
-          </h2>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Card Download Extension -->
-            <div id="extensionDownloadCard" class="hidden bg-[#010603] border border-yellow-500/20 hover:border-yellow-500/30 rounded-lg sm:rounded-xl p-4 sm:p-5 flex flex-col justify-between h-full transition-all duration-300">
-              <div class="mb-4">
-                <div class="flex items-center gap-3 mb-2.5">
-                  <div class="w-10 h-10 bg-yellow-500/10 rounded-xl flex items-center justify-center text-yellow-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                      <line x1="9" y1="3" x2="9" y2="21"/>
-                      <line x1="15" y1="3" x2="15" y2="21"/>
-                      <line x1="3" y1="9" x2="21" y2="9"/>
-                      <line x1="3" y1="15" x2="21" y2="15"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 class="text-white font-bold text-sm sm:text-base">Download Extension</h3>
-                    <p class="text-[10px] text-slate-400">Pasang di browser Google Chrome</p>
-                  </div>
-                </div>
-                <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">Extension ini dibutuhkan untuk sinkronisasi otomatis dan mempermudah proses integrasi Anda secara instan.</p>
-              </div>
-              <a href="#" id="extensionDownloadBtn" target="_blank" class="w-full py-2.5 px-4 bg-yellow-500 hover:bg-yellow-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" x2="12" y1="15" y2="3"/>
-                </svg>
-                Download Extension
-              </a>
-            </div>
-
-            <!-- Card Update Extension -->
-            <div id="extensionUpdateCard" class="hidden bg-[#010603] border border-blue-500/20 hover:border-blue-500/30 rounded-lg sm:rounded-xl p-4 sm:p-5 flex flex-col justify-between h-full transition-all duration-300">
-              <div class="mb-4">
-                <div class="flex items-center gap-3 mb-2.5">
-                  <div class="w-10 h-10 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 class="text-white font-bold text-sm sm:text-base">Update Extension</h3>
-                    <p class="text-[10px] text-slate-400">Versi terbaru & Perbaikan Bug</p>
-                  </div>
-                </div>
-                <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">Dapatkan pembaruan sistem berkala, perbaikan performa, dan kestabilan integrasi versi terbaru secara berkala.</p>
-              </div>
-              <a href="#" id="extensionUpdateBtn" target="_blank" class="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-1.5 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-                </svg>
-                Update Sekarang
+                Download
               </a>
             </div>
           </div>
@@ -488,148 +289,92 @@
 
       </div><!-- End Download Tab -->
 
-      <!-- ========== MASA AKTIF TAB ========== -->
-      <div id="tab-masaaktif" class="tab-content hidden">
-        <!-- Active Status Details -->
-        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
-          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-4 sm:mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-            </svg>
-            Status Masa Aktif Premium Anda
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3.5 sm:p-4 border border-[#0e291b]">
-              <div class="text-[10px] sm:text-xs text-slate-400 mb-1 font-mono uppercase tracking-wider">Status Akun</div>
-              <div id="masaaktifStatus" class="text-xs sm:text-sm font-bold text-slate-300 flex items-center gap-2 mt-1">
-                -
-              </div>
-            </div>
-            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3.5 sm:p-4 border border-[#0e291b]">
-              <div class="text-[10px] sm:text-xs text-slate-400 mb-1 font-mono uppercase tracking-wider">Tanggal Expired</div>
-              <div id="masaaktifExpiredDate" class="text-xs sm:text-sm font-bold text-white mt-1">-</div>
-            </div>
-            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3.5 sm:p-4 border border-[#0e291b]">
-              <div class="text-[10px] sm:text-xs text-slate-400 mb-1 font-mono uppercase tracking-wider">Sisa Waktu</div>
-              <div id="masaaktifRemaining" class="text-xs sm:text-sm font-bold text-slate-300 mt-1">-</div>
-            </div>
-          </div>
-        </div>
+      <!-- ========== UPDATES TAB ========== -->
+      <div id="tab-updates" class="tab-content hidden">
 
-        <!-- Renew / Order New Account -->
+        <!-- Changelog / Updates Section -->
         <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6">
-          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2 mb-3 sm:mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" x2="8" y1="13" y2="13"/>
+              <line x1="16" x2="8" y1="17" y2="17"/>
+              <line x1="10" x2="8" y1="9" y2="9"/>
             </svg>
-            Perpanjang / Order Baru
+            Update Terbaru
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">Pilih salah satu paket premium di bawah ini untuk memperpanjang masa aktif akun Anda saat ini atau mengorder paket baru.</p>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Weekly Package Card -->
-            <div class="bg-[#010603] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-between hover:border-[#10b981]/50 transition-all group duration-300">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest font-mono">Paket Mingguan</span>
-                  <span class="bg-[#10b981]/10 text-[#10b981] text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#10b981]/20">Hemat 30%</span>
-                </div>
-                <div class="flex items-baseline gap-1.5 mb-2.5">
-                  <span class="text-xl sm:text-2xl font-extrabold text-white">Rp 49.000</span>
-                  <span class="text-xs text-slate-500 line-through">Rp 69.000</span>
-                </div>
-                <p class="text-xs text-slate-400 mb-5 leading-relaxed">Akses premium penuh selama 7 hari, optimasi konten cepat, dan download tanpa watermark.</p>
+          <div class="space-y-3 sm:space-y-4" id="changelogList">
+            <!-- Update 1 -->
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 border-l-4 border-[#10b981]">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-[#10b981] text-[#010603] text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded">v1.2.0</span>
+                <span class="text-[10px] sm:text-xs text-slate-400">29 Juni 2026</span>
               </div>
-              <button onclick="orderRenewal('weekly')" class="w-full py-2.5 px-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-extrabold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md">
-                <span>⚡</span> Perpanjang Paket Mingguan
-              </button>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 ml-4">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Perbaikan bug login HWID
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Optimasi performa aplikasi
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  UI improvement
+                </li>
+              </ul>
             </div>
 
-            <!-- Monthly Package Card -->
-            <div class="bg-[#010603] border border-[#10b981]/20 rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-between hover:border-[#10b981]/50 transition-all relative overflow-hidden group duration-300">
-              <div class="absolute top-0 right-0 bg-[#10b981] text-[#010603] text-[9px] font-bold px-3 py-1 rounded-bl-xl font-mono uppercase tracking-wider">
-                Terpopuler
+            <!-- Update 2 -->
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 border-l-4 border-[#0e291b]">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-slate-600 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded">v1.1.0</span>
+                <span class="text-[10px] sm:text-xs text-slate-400">20 Juni 2026</span>
               </div>
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest font-mono">Paket Bulanan</span>
-                  <span class="bg-[#10b981]/10 text-[#10b981] text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#10b981]/20">Hemat 30%</span>
-                </div>
-                <div class="flex items-baseline gap-1.5 mb-2.5">
-                  <span class="text-xl sm:text-2xl font-extrabold text-white">Rp 149.000</span>
-                  <span class="text-xs text-slate-500 line-through">Rp 219.000</span>
-                </div>
-                <p class="text-xs text-slate-400 mb-5 leading-relaxed">Akses premium penuh selama 30 hari, gratis update tool, prioritas dukungan, dan fitur eksklusif.</p>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 ml-4">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Fitur baru: Auto-update
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Tambah support untuk resolusi 4K
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Bug fix minor
+                </li>
+              </ul>
+            </div>
+
+            <!-- Update 3 -->
+            <div class="bg-[#010603] rounded-lg sm:rounded-xl p-3 sm:p-4 border-l-4 border-slate-700">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-slate-700 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded">v1.0.0</span>
+                <span class="text-[10px] sm:text-xs text-slate-400">1 Juni 2026</span>
               </div>
-              <button onclick="orderRenewal('monthly')" class="w-full py-2.5 px-4 bg-gradient-to-r from-[#10b981] to-[#047857] hover:opacity-95 text-[#010603] font-extrabold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md">
-                <span>💎</span> Perpanjang Paket Bulanan
-              </button>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1 ml-4">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">🎉</span>
+                  Rilis pertama AMB Media Seedance
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  Download video TikTok tanpa watermark
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#10b981]">✓</span>
+                  HWID binding untuk keamanan
+                </li>
+              </ul>
             </div>
           </div>
         </div>
-      </div><!-- End Masa Aktif Tab -->
 
-      <!-- ========== RIWAYAT ORDER TAB ========== -->
-      <div id="tab-riwayat" class="tab-content hidden">
-        <!-- Order History List -->
-        <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
-          <div class="flex items-center justify-between mb-4 sm:mb-6">
-            <h2 class="text-sm sm:text-base lg:text-lg font-bold text-white flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width-20 height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-                <polyline points="10 9 9 9 8 9"/>
-              </svg>
-              Riwayat Pesanan Anda
-            </h2>
-            <button onclick="loadUserOrders()" class="text-xs text-[#10b981] hover:text-emerald-400 font-semibold transition-colors flex items-center gap-1">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-spin-hover"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-              Refresh Data
-            </button>
-          </div>
-          
-          <p class="text-xs text-slate-400 mb-5 leading-relaxed">Berikut adalah daftar riwayat pesanan perpanjangan atau pembelian paket premium Anda. Jika status pesanan masih "Pending", silakan lakukan pembayaran sesuai petunjuk dan hubungi Admin jika diperlukan.</p>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-[#0e291b] text-[10px] sm:text-xs text-slate-400 font-mono uppercase tracking-wider">
-                  <th class="py-3 px-3">Order ID</th>
-                  <th class="py-3 px-3">Paket</th>
-                  <th class="py-3 px-3">Jumlah</th>
-                  <th class="py-3 px-3">Tanggal</th>
-                  <th class="py-3 px-3">Status</th>
-                  <th class="py-3 px-3">Keterangan</th>
-                </tr>
-              </thead>
-              <tbody id="userOrdersTable" class="divide-y divide-[#0e291b]/40">
-                <!-- Will be loaded dynamically -->
-                <tr>
-                  <td colspan="6" class="py-8 text-center text-slate-500 text-xs sm:text-sm">
-                    Memuat riwayat pesanan...
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          
-          <!-- Empty State -->
-          <div id="emptyUserOrdersState" class="hidden flex flex-col items-center justify-center py-10 text-center">
-            <div class="w-16 h-16 bg-[#0e291b]/30 rounded-full flex items-center justify-center text-slate-400 mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <line x1="9" y1="9" x2="15" y2="9"/>
-                <line x1="9" y1="13" x2="15" y2="13"/>
-                <line x1="9" y1="17" x2="15" y2="17"/>
-              </svg>
-            </div>
-            <p class="text-slate-400 text-xs sm:text-sm font-medium">Belum ada riwayat pesanan</p>
-            <p class="text-slate-500 text-[10px] sm:text-xs mt-1">Silakan lakukan pemesanan di menu Masa Aktif</p>
-          </div>
-        </div>
-      </div><!-- End Riwayat Order Tab -->
+      </div><!-- End Updates Tab -->
 
     </div><!-- End Content Wrapper -->
 
@@ -659,30 +404,18 @@
   </div>
 
   <!-- Script -->
-  <script src="js/api-client.js?v=20260629_jsonp_v2"></script>
+  <script src="js/api-client.js?v=20260629"></script>
   <script>
     // Tab titles
     const TAB_TITLES = {
       dashboard: 'Dashboard',
       tutorial: 'Tutorial',
       download: 'Download',
-      updates: 'Updates',
-      masaaktif: 'Masa Aktif',
-      riwayat: 'Riwayat Order'
+      updates: 'Updates'
     };
 
     // Tab switching function
     function showTab(tabName) {
-      // Block access to download and tutorial tabs for expired users
-      if ((tabName === 'download' || tabName === 'tutorial') && currentUser) {
-        const isExpired = currentUser.expired_at && currentUser.expired_at !== 'forever' && new Date(currentUser.expired_at) < new Date();
-        if (isExpired) {
-          showToast('Akun Anda sudah expired. Perpanjang di menu Masa Aktif.');
-          showTab('masaaktif');
-          return;
-        }
-      }
-
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(el => {
         el.classList.remove('bg-[#10b981]/10', 'text-[#10b981]');
@@ -700,54 +433,6 @@
       if (TAB_TITLES[tabName]) {
         document.getElementById('pageTitle').textContent = TAB_TITLES[tabName];
       }
-
-      // Close sidebar on mobile
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      if (sidebar && overlay && window.innerWidth < 1024) {
-        sidebar.classList.add('-translate-x-full');
-        overlay.classList.add('hidden');
-      }
-
-      // Load data on switching to riwayat tab
-      if (tabName === 'riwayat') {
-        loadUserOrders();
-      }
-    }
-
-    // Toggle sidebar function
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebarOverlay');
-      if (sidebar && overlay) {
-        const isOpen = !sidebar.classList.contains('-translate-x-full');
-        if (isOpen) {
-          sidebar.classList.add('-translate-x-full');
-          overlay.classList.add('hidden');
-        } else {
-          sidebar.classList.remove('-translate-x-full');
-          overlay.classList.remove('hidden');
-        }
-      }
-    }
-
-    // Handle download button click - check if user is expired
-    function handleDownloadClick() {
-      if (!currentUser) {
-        showToast('Data user belum termuat');
-        return;
-      }
-
-      const isExpired = currentUser.expired_at && currentUser.expired_at !== 'forever' && new Date(currentUser.expired_at) < new Date();
-
-      if (isExpired) {
-        showToast('Akun Anda sudah expired. Perpanjang di menu Masa Aktif.');
-        showTab('masaaktif');
-        return;
-      }
-
-      // User is active, go to download tab
-      showTab('download');
     }
 
     // Check auth
@@ -763,238 +448,43 @@
     // Load user data
     let currentUser = null;
 
-    let loadingCount = 0;
-    function showLoading() {
-      loadingCount++;
-      if (loadingCount === 1) {
-        document.getElementById('loadingOverlay').classList.remove('hidden');
-      }
-    }
-    function hideLoading() {
-      loadingCount--;
-      if (loadingCount <= 0) {
-        loadingCount = 0;
-        document.getElementById('loadingOverlay').classList.add('hidden');
-      }
-    }
+    function showLoading() { document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
 
-    function renderUserData(user) {
-      if (!user) return;
-      // Update UI
-      document.getElementById('detailUserId').textContent = user.user_id || '-';
-
-      // Check expired
-      const isExpired = user.expired_at && user.expired_at !== 'forever' && new Date(user.expired_at) < new Date();
-      const isForever = !user.expired_at || user.expired_at === 'forever';
-
-      // Update status badge
-      const statusBadge = document.getElementById('statusBadge');
-
-      if (isExpired) {
-        statusBadge.className = 'px-2 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30';
-        statusBadge.textContent = 'Expired';
-      } else if (isForever) {
-        statusBadge.className = 'px-2 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-        statusBadge.textContent = 'Aktif';
-      } else {
-        statusBadge.className = 'px-2 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-        statusBadge.textContent = 'Aktif';
-      }
-
-      // Dom elements for Dashboard Card
-      const dashMasaAktifText = document.getElementById('dashboardMasaAktifText');
-      const dashMasaAktifSubtext = document.getElementById('dashboardMasaAktifSubtext');
-      const dashMasaAktifBadge = document.getElementById('dashboardMasaAktifBadge');
-      const dashMasaAktifPercentageText = document.getElementById('dashboardMasaAktifPercentageText');
-      const dashMasaAktifProgressBar = document.getElementById('dashboardMasaAktifProgressBar');
-
-      // Dom elements for Sidebar Card
-      const sidebarMasaAktifDays = document.getElementById('sidebarMasaAktifDays');
-      const sidebarMasaAktifBadge = document.getElementById('sidebarMasaAktifBadge');
-      const sidebarMasaAktifProgressBar = document.getElementById('sidebarMasaAktifProgressBar');
-
-      if (isExpired) {
-        // Disable tutorial and download tabs
-        const tutorialTab = document.getElementById('tutorialTab');
-        const downloadTab = document.getElementById('downloadTab');
-        if (tutorialTab) {
-          tutorialTab.disabled = true;
-          tutorialTab.classList.add('opacity-50', 'cursor-not-allowed');
-        }
-        if (downloadTab) {
-          downloadTab.disabled = true;
-          downloadTab.classList.add('opacity-50', 'cursor-not-allowed');
-        }
-
-        document.getElementById('accountCard').classList.add('hidden');
-        document.getElementById('expiredWarning').classList.remove('hidden');
-
-        // Update Dashboard Card for Expired state
-        if (dashMasaAktifText) dashMasaAktifText.textContent = 'Masa Aktif Habis';
-        if (dashMasaAktifSubtext) dashMasaAktifSubtext.textContent = `Expired pada: ${formatDate(user.expired_at)}`;
-        if (dashMasaAktifBadge) {
-          dashMasaAktifBadge.className = 'inline-flex px-2 py-0.5 text-[10px] font-semibold rounded-full border bg-red-500/10 text-red-400 border-red-500/30';
-          dashMasaAktifBadge.textContent = 'Expired';
-        }
-        if (dashMasaAktifPercentageText) dashMasaAktifPercentageText.textContent = '0 / 30 Hari';
-        if (dashMasaAktifProgressBar) {
-          dashMasaAktifProgressBar.style.width = '0%';
-          dashMasaAktifProgressBar.className = 'h-full bg-red-500 rounded-full transition-all duration-500';
-        }
-
-        // Update Sidebar Card for Expired state
-        if (sidebarMasaAktifDays) sidebarMasaAktifDays.textContent = 'Expired';
-        if (sidebarMasaAktifBadge) {
-          sidebarMasaAktifBadge.className = 'text-[8px] px-1.5 py-0.5 rounded-full border bg-red-500/10 text-red-400 border-red-500/30 font-semibold';
-          sidebarMasaAktifBadge.textContent = 'Expired';
-        }
-        if (sidebarMasaAktifProgressBar) {
-          sidebarMasaAktifProgressBar.style.width = '0%';
-          sidebarMasaAktifProgressBar.className = 'h-full bg-red-500 rounded-full transition-all duration-500';
-        }
-      } else {
-        document.getElementById('detailExpired').textContent = isForever ? 'Selamanya (Unlimited)' : formatDate(user.expired_at);
-
-        // Update Dashboard Card for Active state
-        if (!user.expired_at || user.expired_at === 'forever') {
-          if (dashMasaAktifText) dashMasaAktifText.textContent = 'Selamanya (Unlimited)';
-          if (dashMasaAktifSubtext) dashMasaAktifSubtext.textContent = 'Akses Premium Selamanya';
-          if (dashMasaAktifBadge) {
-            dashMasaAktifBadge.className = 'inline-flex px-2 py-0.5 text-[10px] font-semibold rounded-full border bg-green-500/10 text-[#10b981] border-[#10b981]/30';
-            dashMasaAktifBadge.textContent = 'Aktif';
-          }
-          if (dashMasaAktifPercentageText) dashMasaAktifPercentageText.textContent = '100%';
-          if (dashMasaAktifProgressBar) {
-            dashMasaAktifProgressBar.style.width = '100%';
-            dashMasaAktifProgressBar.className = 'h-full bg-gradient-to-r from-[#10b981] to-[#047857] rounded-full transition-all duration-500';
-          }
-
-          // Update Sidebar Card for Unlimited state
-          if (sidebarMasaAktifDays) sidebarMasaAktifDays.textContent = 'Forever';
-          if (sidebarMasaAktifBadge) {
-            sidebarMasaAktifBadge.className = 'text-[8px] px-1.5 py-0.5 rounded-full border bg-green-500/10 text-[#10b981] border-[#10b981]/30 font-semibold';
-            sidebarMasaAktifBadge.textContent = 'Aktif';
-          }
-          if (sidebarMasaAktifProgressBar) {
-            sidebarMasaAktifProgressBar.style.width = '100%';
-            sidebarMasaAktifProgressBar.className = 'h-full bg-gradient-to-r from-[#10b981] to-[#047857] rounded-full transition-all duration-500';
-          }
-        } else {
-          const diffMs = new Date(user.expired_at) - new Date();
-          const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-          const displayDays = diffDays > 0 ? diffDays : 0;
-          
-          if (dashMasaAktifText) {
-            dashMasaAktifText.innerHTML = `<span class="text-3xl font-black text-[#10b981]">${displayDays}</span> <span class="text-sm font-medium text-slate-300">Hari Tersisa</span>`;
-          }
-          if (dashMasaAktifSubtext) dashMasaAktifSubtext.textContent = `Expired pada: ${formatDate(user.expired_at)}`;
-          if (dashMasaAktifBadge) {
-            dashMasaAktifBadge.className = 'inline-flex px-2 py-0.5 text-[10px] font-semibold rounded-full border bg-green-500/10 text-[#10b981] border-[#10b981]/30';
-            dashMasaAktifBadge.textContent = 'Aktif';
-          }
-          
-          // Progress percentage: let's assume maximum is 30 days.
-          const pct = Math.min(100, Math.max(0, Math.round((displayDays / 30) * 100)));
-          if (dashMasaAktifPercentageText) dashMasaAktifPercentageText.textContent = `${displayDays} / 30 Hari`;
-          if (dashMasaAktifProgressBar) {
-            dashMasaAktifProgressBar.style.width = `${pct}%`;
-            // Change color to amber/yellow if less than 5 days
-            if (displayDays <= 5) {
-              dashMasaAktifProgressBar.className = 'h-full bg-gradient-to-r from-yellow-500 to-amber-600 rounded-full transition-all duration-500';
-            } else {
-              dashMasaAktifProgressBar.className = 'h-full bg-gradient-to-r from-[#10b981] to-[#047857] rounded-full transition-all duration-500';
-            }
-          }
-
-          // Update Sidebar Card for Active state
-          if (sidebarMasaAktifDays) {
-            sidebarMasaAktifDays.innerHTML = `<span class="text-sm font-black text-[#10b981]">${displayDays}</span> <span class="text-[9px] font-medium text-slate-400">Hari Tersisa</span>`;
-          }
-          if (sidebarMasaAktifBadge) {
-            sidebarMasaAktifBadge.className = 'text-[8px] px-1.5 py-0.5 rounded-full border bg-green-500/10 text-[#10b981] border-[#10b981]/30 font-semibold';
-            sidebarMasaAktifBadge.textContent = 'Aktif';
-          }
-          if (sidebarMasaAktifProgressBar) {
-            sidebarMasaAktifProgressBar.style.width = `${pct}%`;
-            if (displayDays <= 5) {
-              sidebarMasaAktifProgressBar.className = 'h-full bg-gradient-to-r from-yellow-500 to-amber-600 rounded-full transition-all duration-500';
-            } else {
-              sidebarMasaAktifProgressBar.className = 'h-full bg-gradient-to-r from-[#10b981] to-[#047857] rounded-full transition-all duration-500';
-            }
-          }
-        }
-      }
-
-      // Update Masa Aktif tab fields dynamically
-      const masaaktifStatus = document.getElementById('masaaktifStatus');
-      const masaaktifExpiredDate = document.getElementById('masaaktifExpiredDate');
-      const masaaktifRemaining = document.getElementById('masaaktifRemaining');
-      
-      if (masaaktifStatus && masaaktifExpiredDate && masaaktifRemaining) {
-        if (isExpired) {
-          masaaktifStatus.className = 'text-xs sm:text-sm font-bold text-red-400 flex items-center gap-1.5 mt-1';
-          masaaktifStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> Expired';
-          masaaktifExpiredDate.textContent = formatDate(user.expired_at);
-          masaaktifRemaining.className = 'text-xs sm:text-sm font-bold text-red-400 mt-1';
-          masaaktifRemaining.textContent = 'Masa Aktif Habis';
-        } else {
-          masaaktifStatus.className = 'text-xs sm:text-sm font-bold text-[#10b981] flex items-center gap-1.5 mt-1';
-          masaaktifStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span> Aktif';
-          masaaktifExpiredDate.textContent = formatDate(user.expired_at);
-          
-          if (!user.expired_at || user.expired_at === 'forever') {
-            masaaktifRemaining.className = 'text-xs sm:text-sm font-bold text-[#10b981] mt-1';
-            masaaktifRemaining.textContent = 'Selamanya';
-          } else {
-            const diffMs = new Date(user.expired_at) - new Date();
-            const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-            if (diffDays > 0) {
-              masaaktifRemaining.className = 'text-xs sm:text-sm font-bold text-yellow-400 mt-1';
-              masaaktifRemaining.textContent = `${diffDays} Hari Tersisa`;
-            } else {
-              masaaktifRemaining.className = 'text-xs sm:text-sm font-bold text-yellow-500 mt-1';
-              masaaktifRemaining.textContent = 'Hari Terakhir';
-            }
-          }
-        }
-      }
-    }
-
-    async function loadUserData(silent = false) {
-      if (!silent) showLoading();
+    async function loadUserData() {
+      showLoading();
       try {
         const result = await api.getUsers();
         if (result.success) {
           currentUser = result.data.find(u => u.username === userData.email);
-          console.log('[User Data] Found user:', currentUser);
 
           if (currentUser) {
-            localStorage.setItem('amb_cached_user_' + userData.email, JSON.stringify(currentUser));
-            renderUserData(currentUser);
+            // Update UI
+            document.getElementById('detailUserId').textContent = currentUser.user_id || '-';
+            document.getElementById('detailHwid').textContent = currentUser.hwid || 'Belum ter-bind';
+
+            // Check expired
+            const isExpired = currentUser.expired_at && currentUser.expired_at !== 'forever' && new Date(currentUser.expired_at) < new Date();
+
+            if (isExpired) {
+              document.getElementById('accountCard').classList.add('hidden');
+              document.getElementById('expiredWarning').classList.remove('hidden');
+              document.getElementById('statusBadge').className = 'text-[10px] sm:text-xs text-red-400 bg-red-500/10 px-2 sm:px-3 py-1 rounded-full border border-red-500/30';
+              document.getElementById('statusBadge').textContent = 'Expired';
+              document.getElementById('statusBadgeCard').className = 'inline-flex px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-semibold rounded-full border bg-red-500/10 text-red-400 border-red-500/30';
+              document.getElementById('statusBadgeCard').textContent = 'Expired';
+            } else {
+              document.getElementById('detailExpired').textContent = formatDate(currentUser.expired_at);
+            }
           } else {
-            if (!silent) showToast('Data user tidak ditemukan');
+            showToast('Data user tidak ditemukan');
           }
         }
       } catch (e) {
         console.error('Error:', e);
-        if (!silent) showToast('Gagal memuat data');
-      } finally {
-        if (!silent) hideLoading();
+        showToast('Gagal memuat data');
       }
-    }
-
-    function orderRenewal(paket) {
-      if (!currentUser) {
-        showToast('Data user belum termuat');
-        return;
-      }
-      const email = encodeURIComponent(currentUser.username || userData.email || '');
-      const nama = encodeURIComponent(currentUser.nama || '');
-      // WhatsApp in sheet is usually clean number (like 81227717763)
-      const wa = encodeURIComponent(currentUser.whatsapp || currentUser.wa || '');
-      
-      // Redirect to order-form with query parameters
-      window.location.href = `order-form.html?paket=${paket}&email=${email}&nama=${nama}&wa=${wa}&from=dashboard`;
+      hideLoading();
     }
 
     function formatDate(dateStr) {
@@ -1015,465 +505,101 @@
       window.location.href = 'user-login.html';
     }
 
-    function renderUserOrders(userOrders) {
-      const ordersContainer = document.getElementById('userOrdersTable');
-      const emptyState = document.getElementById('emptyUserOrdersState');
-      if (!ordersContainer) return;
-
-      if (userOrders.length === 0) {
-        ordersContainer.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      ordersContainer.innerHTML = userOrders.map(order => {
-        const status = order['Status Bayar'] || 'Pending';
-        let statusBadgeClass = '';
-        if (status === 'Lunas') {
-          statusBadgeClass = 'bg-green-500/10 text-[#10b981] border-[#10b981]/30';
-        } else if (status === 'Pending') {
-          statusBadgeClass = 'bg-yellow-500/10 text-yellow-500 border-yellow-500/30';
-        } else {
-          statusBadgeClass = 'bg-red-500/10 text-red-400 border-red-500/30';
-        }
-        
-        const amt = parseInt(order.Amount) || 0;
-        const formattedAmount = 'Rp ' + amt.toLocaleString('id-ID');
-        const dateStr = formatDate(order.Timestamp);
-        const orderId = order['Order ID'] || '-';
-        const notes = order.Notes || '-';
-        const adminNotes = order['Admin Notes'] || '';
-
-        return `
-          <tr class="border-b border-[#0e291b]/50 hover:bg-[#0e291b]/20 transition-colors">
-            <td class="py-3 px-3 text-xs sm:text-sm font-mono font-medium text-white">${orderId}</td>
-            <td class="py-3 px-3 text-xs sm:text-sm font-medium text-white capitalize">${order.Paket === 'weekly' ? 'Weekly' : 'Monthly'}</td>
-            <td class="py-3 px-3 text-xs sm:text-sm font-medium text-[#10b981]">${formattedAmount}</td>
-            <td class="py-3 px-3 text-xs sm:text-sm text-slate-400">${dateStr}</td>
-            <td class="py-3 px-3">
-              <span class="inline-flex px-2 py-0.5 text-[10px] font-semibold rounded-full border ${statusBadgeClass}">
-                ${status}
-              </span>
-            </td>
-            <td class="py-3 px-3 text-xs sm:text-sm text-slate-400">
-              <div class="max-w-[200px] truncate" title="${adminNotes || notes}">
-                ${adminNotes ? `<span class="text-xs text-[#10b981] font-semibold">[Admin]</span> ${adminNotes}` : notes}
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // Load User Orders for Riwayat Order Tab
-    async function loadUserOrders(silent = false) {
-      const ordersContainer = document.getElementById('userOrdersTable');
-      if (!ordersContainer) return;
-
-      if (!silent) showLoading();
-      try {
-        const result = await api.getOrders();
-        if (result.success) {
-          const allOrders = result.data || [];
-          
-          // Filter by user email (case-insensitive)
-          const userEmail = userData?.email?.toLowerCase() || '';
-          const userOrders = allOrders.filter(o => o.Email && o.Email.toLowerCase() === userEmail);
-          
-          // Sort by Timestamp descending (newest first)
-          userOrders.sort((a, b) => {
-            return new Date(b.Timestamp || 0) - new Date(a.Timestamp || 0);
-          });
-
-          localStorage.setItem('amb_cached_user_orders_' + userData.email, JSON.stringify(userOrders));
-          renderUserOrders(userOrders);
-        } else {
-          ordersContainer.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-red-400 text-xs sm:text-sm">Gagal memuat data: ${result.message || ''}</td></tr>`;
-        }
-      } catch (err) {
-        console.error('Error loading user orders:', err);
-        ordersContainer.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-red-400 text-xs sm:text-sm">Gagal memuat data</td></tr>`;
-      } finally {
-        if (!silent) hideLoading();
-      }
-    }
-
-    function renderSettings(settings) {
-      console.log('[Settings] Data:', JSON.stringify(settings, null, 2));
-
-      // Update download link
-      if (settings.drive_link) {
-        console.log('[Settings] Setting drive_link:', settings.drive_link);
-        const downloadBtn = document.getElementById('downloadBtn');
-        if (downloadBtn) {
-          downloadBtn.href = settings.drive_link;
-        }
-      }
-
-      if (settings.software_update_link && String(settings.software_update_link).trim()) {
-        console.log('[Settings] Setting software_update_link:', settings.software_update_link);
-        const softwareUpdateCard = document.getElementById('softwareUpdateCard');
-        const softwareUpdateBtn = document.getElementById('softwareUpdateBtn');
-        if (softwareUpdateCard && softwareUpdateBtn) {
-          softwareUpdateCard.classList.remove('hidden');
-          softwareUpdateBtn.href = String(settings.software_update_link).trim();
-        }
-      }
-
-      // Check if user is expired - use currentUser data from API
-      const isExpiredUser = currentUser && currentUser.expired_at && currentUser.expired_at !== 'forever' && new Date(currentUser.expired_at) < new Date();
-
-      // Handle expired user UI - HIDE elements
-      if (isExpiredUser) {
-        // Hide quick actions button (Download)
-        const quickActionsSection = document.getElementById('quickActionsSection');
-        if (quickActionsSection) quickActionsSection.classList.add('hidden');
-
-        // Update welcome message
-        const welcomeMessage = document.getElementById('welcomeMessage');
-        if (welcomeMessage) {
-          welcomeMessage.textContent = 'Akun Anda sudah expired. Perpanjang masa aktif untuk kembali menikmati semua fitur Premium.';
-        }
-
-        // Hide quick menu buttons for expired users
-        const quickDownloadBtn = document.getElementById('quickDownloadBtn');
-        const quickTutorialBtn = document.getElementById('quickTutorialBtn');
-        const btnMulaiDownload = document.getElementById('btnMulaiDownload');
-        const btnJoinTelegram = document.getElementById('btnJoinTelegram');
-        if (quickDownloadBtn) quickDownloadBtn.classList.add('hidden');
-        if (quickTutorialBtn) quickTutorialBtn.classList.add('hidden');
-        if (btnMulaiDownload) btnMulaiDownload.classList.add('hidden');
-        if (btnJoinTelegram) btnJoinTelegram.classList.add('hidden');
-      } else {
-        // User is ACTIVE - SHOW download and tutorial elements
-        // Quick menu buttons should be visible for active users
-        const quickDownloadBtn = document.getElementById('quickDownloadBtn');
-        const quickTutorialBtn = document.getElementById('quickTutorialBtn');
-        const quickActionsSection = document.getElementById('quickActionsSection');
-        if (quickDownloadBtn) quickDownloadBtn.classList.remove('hidden');
-        if (quickTutorialBtn) quickTutorialBtn.classList.remove('hidden');
-        if (quickActionsSection) quickActionsSection.classList.remove('hidden');
-
-        // Enable sidebar tabs for active users
-        const tutorialTab = document.getElementById('tutorialTab');
-        const downloadTab = document.getElementById('downloadTab');
-        if (tutorialTab) {
-          tutorialTab.disabled = false;
-          tutorialTab.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
-        if (downloadTab) {
-          downloadTab.disabled = false;
-          downloadTab.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
-
-        // Update welcome message for active users
-        const welcomeMessage = document.getElementById('welcomeMessage');
-        if (welcomeMessage) {
-          welcomeMessage.textContent = 'Terima kasih telah bergabung bersama kami. Akun Premium Anda sudah siap digunakan! Nikmati kemudahan optimasi konten, download tanpa watermark, dan fitur-fitur eksklusif lainnya untuk memaksimalkan produktivitas Anda.';
-        }
-      }
-
-      if (settings.telegram_group_link && String(settings.telegram_group_link).trim()) {
-        console.log('[Settings] Setting telegram_group_link:', settings.telegram_group_link);
-
-        const telegramLink = String(settings.telegram_group_link).trim();
-
-        // Only show telegram group for non-expired users
-        const dashboardTelegramGroupSection = document.getElementById('dashboardTelegramGroupSection');
-        const btnJoinTelegram = document.getElementById('btnJoinTelegram');
-
-        if (dashboardTelegramGroupSection && !isExpiredUser) {
-          dashboardTelegramGroupSection.classList.remove('hidden');
-          // Set the href for the join button
-          if (btnJoinTelegram) {
-            btnJoinTelegram.href = telegramLink;
-          }
-        }
-      }
-
-      // Load YouTube video
-      console.log('[Settings] Checking youtube_link:', settings.youtube_link);
-      if (settings.youtube_link && String(settings.youtube_link).trim()) {
-        const videoId = extractYouTubeId(String(settings.youtube_link));
-        console.log('[Settings] Video ID:', videoId);
-
-        const container = document.getElementById('youtubeContainer');
-        const placeholder = document.getElementById('youtubePlaceholder');
-        console.log('[Settings] container element:', container);
-        console.log('[Settings] placeholder element:', placeholder);
-
-        if (videoId) {
-          console.log('[Settings] Creating YouTube iframe with ID:', videoId);
-          // Create iframe with YouTube embed
-          const iframe = document.createElement('iframe');
-          iframe.id = 'youtubeEmbed';
-          iframe.className = 'aspect-video w-full rounded-lg sm:rounded-xl';
-          iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
-          iframe.frameBorder = '0';
-          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-          iframe.allowFullscreen = true;
-          iframe.loading = 'lazy';
-
-          // Replace container content with iframe
-          if (container) {
-            container.innerHTML = '';
-            container.appendChild(iframe);
-            console.log('[Settings] YouTube iframe created and added to container');
-          } else {
-            console.error('[Settings] container element not found!');
-          }
-        } else if (placeholder) {
-          // Video ID extraction failed - show link to YouTube
-          console.log('[Settings] Video ID extraction failed, showing fallback');
-          placeholder.innerHTML = `
-            <a href="${settings.youtube_link}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-4 hover:opacity-80 transition-opacity">
-              <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mb-3 shadow-lg">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-              </div>
-              <p class="text-slate-400 text-xs sm:text-sm">Klik untuk menonton di YouTube</p>
-            </a>
-          `;
-        }
-      } else {
-        console.log('[Settings] No youtube_link found, showing placeholder');
-        // No YouTube link - show message
-        const placeholder = document.getElementById('youtubePlaceholder');
-        if (placeholder) {
-          placeholder.innerHTML = `
-            <div class="text-center p-4">
-              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="mx-auto mb-3 opacity-50">
-                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
-                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
-              </svg>
-              <p class="text-slate-400 text-xs sm:text-sm">Video tutorial belum tersedia</p>
-              <p class="text-slate-500 text-[10px] sm:text-xs mt-1">Hubungi admin untuk info lebih lanjut</p>
-            </div>
-          `;
-        }
-      }
-
-      // Load PDF Document
-      console.log('[Settings] Checking pdf_link:', settings.pdf_link);
-      if (settings.pdf_link && String(settings.pdf_link).trim()) {
-        const pdfContainer = document.getElementById('pdfContainer');
-        const pdfPlaceholder = document.getElementById('pdfPlaceholder');
-        const pdfViewer = document.getElementById('pdfViewer');
-        console.log('[Settings] pdfContainer:', pdfContainer);
-        console.log('[Settings] pdfPlaceholder:', pdfPlaceholder);
-        console.log('[Settings] pdfViewer:', pdfViewer);
-
-        if (pdfContainer && pdfViewer && pdfPlaceholder) {
-          // Convert Google Drive share link to direct PDF URL
-          const pdfUrl = convertDriveToPdfUrl(String(settings.pdf_link));
-          console.log('[Settings] PDF URL:', pdfUrl);
-
-          if (pdfUrl) {
-            // Show iframe with PDF
-            pdfPlaceholder.classList.add('hidden');
-            pdfViewer.classList.remove('hidden');
-            pdfViewer.src = pdfUrl;
-            console.log('[Settings] PDF viewer loaded successfully');
-          } else {
-            // Failed to convert URL - show fallback link
-            console.log('[Settings] PDF URL conversion failed, showing fallback');
-            pdfPlaceholder.innerHTML = `
-              <a href="${settings.pdf_link}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-4 hover:opacity-80 transition-opacity">
-                <div class="w-14 h-14 bg-red-600/20 rounded-xl flex items-center justify-center mb-3">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
-                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                    <polyline points="14 2 14 8 20 8"/>
-                  </svg>
-                </div>
-                <p class="text-slate-400 text-xs sm:text-sm">Klik untuk buka dokumen PDF</p>
-              </a>
-            `;
-          }
-        }
-      } else {
-        console.log('[Settings] No pdf_link found');
-      }
-
-      // Load Extension Chrome
-      const extLink = settings.extension_link;
-      const extUpdateLink = settings.extension_update_link;
-      
-      if ((extLink && String(extLink).trim()) || (extUpdateLink && String(extUpdateLink).trim())) {
-        const extensionSection = document.getElementById('extensionSection');
-        if (extensionSection) {
-          extensionSection.classList.remove('hidden');
-          
-          if (extLink && String(extLink).trim()) {
-            const downloadCard = document.getElementById('extensionDownloadCard');
-            const downloadBtn = document.getElementById('extensionDownloadBtn');
-            if (downloadCard && downloadBtn) {
-              downloadCard.classList.remove('hidden');
-              downloadBtn.href = String(extLink).trim();
-            }
-          }
-          
-          if (extUpdateLink && String(extUpdateLink).trim()) {
-            const updateCard = document.getElementById('extensionUpdateCard');
-            const updateBtn = document.getElementById('extensionUpdateBtn');
-            if (updateCard && updateBtn) {
-              updateCard.classList.remove('hidden');
-              updateBtn.href = String(extUpdateLink).trim();
-            }
-          }
-        }
-      }
-    }
-
     // Load settings and download link from server
-    async function loadSettings(silent = false) {
+    async function loadSettings() {
       try {
         console.log('[Settings] Loading settings...');
         const result = await api.getSettings();
-        console.log('[Settings] Response:', JSON.stringify(result, null, 2));
+        console.log('[Settings] Response:', result);
 
-        // Debug: Show success/fail di console
-        if (!result) {
-          console.error('[Settings] GAGAL: result is null/undefined');
-          if (!silent) alert('Gagal koneksi ke server. Cek console (F12) untuk detail.');
-          return;
-        }
-
-        if (!result.success) {
-          console.error('[Settings] GAGAL load settings:', result.message);
-          if (!silent) alert('Gagal load settings: ' + result.message);
-          return;
-        }
-
-        console.log('[Settings] BERHASIL load settings');
-
-        if (result.data) {
+        if (result.success && result.data) {
           const settings = result.data;
-          localStorage.setItem('amb_cached_settings', JSON.stringify(settings));
-          renderSettings(settings);
+
+          // Update download link
+          if (settings.drive_link) {
+            const downloadBtn = document.getElementById('downloadBtn');
+            if (downloadBtn) {
+              downloadBtn.href = settings.drive_link;
+            }
+          }
+
+          // Load YouTube video
+          console.log('[Settings] Checking youtube_link in settings:', settings.youtube_link);
+          if (settings.youtube_link) {
+            const videoId = extractYouTubeId(settings.youtube_link);
+            console.log('[Settings] Extracted video ID:', videoId);
+
+            const container = document.getElementById('youtubeContainer');
+            const placeholder = document.getElementById('youtubePlaceholder');
+
+            if (videoId && container) {
+              // Create iframe with YouTube embed
+              const iframe = document.createElement('iframe');
+              iframe.id = 'youtubeEmbed';
+              iframe.className = 'aspect-video w-full rounded-lg sm:rounded-xl';
+              iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`;
+              iframe.frameBorder = '0';
+              iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+              iframe.allowFullscreen = true;
+              iframe.loading = 'lazy';
+
+              // Replace placeholder with iframe
+              container.innerHTML = '';
+              container.appendChild(iframe);
+              console.log('[Settings] YouTube iframe created successfully');
+            } else if (placeholder) {
+              // Video ID extraction failed - show thumbnail with play button
+              placeholder.innerHTML = `
+                <a href="${settings.youtube_link}" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-4 hover:opacity-80 transition-opacity">
+                  <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mb-3 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                  </div>
+                  <p class="text-slate-400 text-xs sm:text-sm">Klik untuk menonton di YouTube</p>
+                </a>
+              `;
+            }
+          } else {
+            // No YouTube link - show message
+            const placeholder = document.getElementById('youtubePlaceholder');
+            if (placeholder) {
+              placeholder.innerHTML = `
+                <div class="text-center p-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="mx-auto mb-3 opacity-50">
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+                  </svg>
+                  <p class="text-slate-400 text-xs sm:text-sm">Video tutorial belum tersedia</p>
+                  <p class="text-slate-500 text-[10px] sm:text-xs mt-1">Hubungi admin untuk info lebih lanjut</p>
+                </div>
+              `;
+            }
+          }
         }
       } catch (e) {
         console.error('[Settings] Error loading settings:', e);
-        if (!silent) alert('Error: ' + e.message);
       }
     }
 
     // Update WhatsApp link with email and load settings
-    document.addEventListener('DOMContentLoaded', async () => {
+    document.addEventListener('DOMContentLoaded', () => {
       // Update WhatsApp link
       const waLink = document.getElementById('waRenewLink');
       if (waLink && userData?.email) {
         waLink.href = `https://wa.me/6281227717763?text=Halo%20admin,%20saya%20ingin%20perpanjang%20akun%20Seedance.%20Email:%20${encodeURIComponent(userData.email)}`;
       }
 
-      // Check for SWR (Cached instant UI loading response)
-      const cachedUser = localStorage.getItem('amb_cached_user_' + userData.email);
-      const cachedSettings = localStorage.getItem('amb_cached_settings');
-      const cachedOrders = localStorage.getItem('amb_cached_user_orders_' + userData.email);
-      let hasCache = false;
-
-      if (cachedUser && cachedSettings) {
-        try {
-          currentUser = JSON.parse(cachedUser);
-          const settings = JSON.parse(cachedSettings);
-          
-          renderUserData(currentUser);
-          renderSettings(settings);
-
-          if (cachedOrders) {
-            const userOrders = JSON.parse(cachedOrders);
-            renderUserOrders(userOrders);
-          }
-          hasCache = true;
-          console.log('[Init] User Dashboard loaded instantly from cache!');
-        } catch (cacheErr) {
-          console.warn('[Init] Failed to parse cached user dashboard data', cacheErr);
-        }
-      }
-
-      // If we don't have cache, show full-screen loader
-      // If we have cache, we do a silent background sync so the user can interact immediately!
-      if (!hasCache) {
-        showLoading();
-      }
-
-      try {
-        // Fetch user data first, then settings (settings needs currentUser)
-        await loadUserData(true);
-
-        // Only render settings after user data is loaded
-        await loadSettings(true);
-
-        // Orders can load in parallel
-        loadUserOrders(true);
-        console.log('[Init] Sync complete!');
-      } catch (e) {
-        console.error('Init error:', e);
-        if (!hasCache) {
-          showToast('Gagal menyinkronkan data terbaru');
-        }
-      } finally {
-        if (!hasCache) {
-          hideLoading();
-        }
-      }
+      // Load settings from server
+      loadSettings();
+      loadUserData();
     });
 
     // Extract YouTube video ID from URL
     function extractYouTubeId(url) {
-      if (!url) return null;
-      url = String(url).trim();
-      
-      // Try shorts format
-      const shortsMatch = url.match(/\/shorts\/([a-zA-Z0-9_-]{11})/);
-      if (shortsMatch) return shortsMatch[1];
-      
-      // Try embed format
-      const embedMatch = url.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
-      if (embedMatch) return embedMatch[1];
-      
-      // Try standard watch?v= format
-      const vMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
-      if (vMatch) return vMatch[1];
-      
-      // Try youtu.be/ format
-      const shortUrlMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
-      if (shortUrlMatch) return shortUrlMatch[1];
-      
-      // Fallback regex match
       const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
       const match = url.match(regex);
       return match ? match[1] : null;
-    }
-
-    // Convert Google Drive share link to direct PDF viewer URL
-    function convertDriveToPdfUrl(driveUrl) {
-      if (!driveUrl) return null;
-
-      // Pattern 1: https://drive.google.com/file/d/FILE_ID/view
-      let match = driveUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (match) {
-        return `https://drive.google.com/file/d/${match[1]}/preview`;
-      }
-
-      // Pattern 2: https://drive.google.com/open?id=FILE_ID
-      match = driveUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (match) {
-        return `https://drive.google.com/file/d/${match[1]}/preview`;
-      }
-
-      // Pattern 3: https://drive.google.com/drive/folders/FOLDER_ID (not a file)
-      if (driveUrl.includes('/drive/folders/')) {
-        return null;
-      }
-
-      // Pattern 4: Already a preview URL
-      if (driveUrl.includes('/preview')) {
-        return driveUrl;
-      }
-
-      return null;
     }
   </script>
 </body>

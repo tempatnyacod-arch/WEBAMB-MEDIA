@@ -46,10 +46,10 @@
   <!-- Header -->
   <header class="relative z-10 bg-[#010603]/95 backdrop-blur-md border-b border-[#0e291b]">
     <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a id="headerLogoLink" href="index.html" class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-3 py-1.5 rounded-lg text-sm tracking-widest">
+      <a href="index.html" class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-3 py-1.5 rounded-lg text-sm tracking-widest">
         AMB Media
       </a>
-      <a id="headerBackLink" href="index.html" class="text-slate-400 hover:text-white text-sm transition-colors flex items-center gap-2">
+      <a href="index.html" class="text-slate-400 hover:text-white text-sm transition-colors flex items-center gap-2">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         Kembali
       </a>
@@ -188,38 +188,6 @@
           </div>
         </div>
 
-        <!-- Voucher Input Column (Controlled dynamically) -->
-        <div id="voucherContainer" class="hidden bg-[#010603] border border-[#0e291b] rounded-xl p-4 space-y-2">
-          <label for="voucherCode" class="block text-xs sm:text-sm font-semibold text-white">
-            Kode Voucher
-          </label>
-          <div class="flex gap-2">
-            <div class="flex-1 relative">
-              <input
-                type="text"
-                id="voucherCode"
-                name="voucherCode"
-                placeholder="Masukkan kode voucher"
-                class="w-full bg-[#010603] border border-[#0e291b] rounded-lg px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] focus:ring-1 focus:ring-[#10b981] transition-all font-mono uppercase"
-              >
-              <!-- Small check / validation indicator -->
-              <span id="voucherCheckIcon" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#10b981] text-xs sm:text-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="inline-block"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-            </div>
-            <button
-              type="button"
-              onclick="validateVoucher()"
-              id="btnApplyVoucher"
-              class="px-4 py-2 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg transition-all flex items-center justify-center whitespace-nowrap"
-            >
-              Terapkan
-            </button>
-          </div>
-          <!-- Info messages -->
-          <p id="voucherFeedback" class="text-[10px] sm:text-xs font-semibold hidden"></p>
-        </div>
-
         <!-- Metode Pembayaran - QRIS Only -->
         <div>
           <label class="block text-sm font-semibold text-white mb-3">
@@ -242,7 +210,7 @@
                 <span class="text-lg font-bold text-[#10b981]" id="qrisAmount">Rp 49.000</span>
               </div>
               <div>
-                <img id="qrisImage" src="/assets/QRIS-49000.png" alt="Scan QRIS untuk pembayaran" class="w-64 h-64 sm:w-72 sm:h-72 object-contain mx-auto rounded-xl">
+                <img id="qrisImage" src="QRIS-49000.png" alt="Scan QRIS untuk pembayaran" class="w-64 h-64 sm:w-72 sm:h-72 object-contain mx-auto rounded-xl">
               </div>
               <p class="text-[10px] text-slate-500 mt-2">Scan QR code di atas</p>
             </div>
@@ -384,7 +352,7 @@
   </footer>
 
   <!-- API Client -->
-  <script src="js/api-client.js?v=20260629_jsonp_v2"></script>
+  <script src="js/api-client.js?v=20260629"></script>
 
   <!-- Form Handler -->
   <script>
@@ -402,7 +370,7 @@
         price: 'Rp 49.000',
         original: 'Rp 69.000',
         period: 'Berlaku 7 hari',
-        qrisImage: '/assets/QRIS-49000.png',
+        qrisImage: 'QRIS-49000.png',
         qrisAmount: 'Rp 49.000'
       },
       monthly: {
@@ -410,202 +378,32 @@
         price: 'Rp 149.000',
         original: 'Rp 219.000',
         period: 'Berlaku 30 hari',
-        qrisImage: '/assets/QRIS-149000.png',
+        qrisImage: 'QRIS-149000.png',
         qrisAmount: 'Rp 149.000'
       }
     };
 
-    // Global state for voucher and custom pricing
-    let voucherSettings = null;
-    let appliedVoucher = null;
-
-    function getBasePrice(p) {
-      if (p === 'weekly') {
-        return (voucherSettings && voucherSettings.weeklyPrice) ? voucherSettings.weeklyPrice : 49000;
-      } else {
-        return (voucherSettings && voucherSettings.monthlyPrice) ? voucherSettings.monthlyPrice : 149000;
-      }
-    }
-
-    function isVoucherEligibleForPackage(voucher, p) {
-      if (!voucher) return false;
-      const vPack = (voucher.package || 'all').trim().toLowerCase();
-      if (vPack === 'all') return true;
-      return vPack === p.trim().toLowerCase();
-    }
-
-    function updatePriceDisplay(p) {
-      const baseAmt = getBasePrice(p);
-      
-      // Update packageData dynamically with correct base price
-      packageData[p].price = 'Rp ' + baseAmt.toLocaleString('id-ID');
-      packageData[p].qrisAmount = 'Rp ' + baseAmt.toLocaleString('id-ID');
-
-      const feedback = document.getElementById('voucherFeedback');
-      const checkIcon = document.getElementById('voucherCheckIcon');
-
-      // Check if voucher is applied and eligible for this package
-      if (appliedVoucher && isVoucherEligibleForPackage(appliedVoucher, p)) {
-        const discount = appliedVoucher.discount;
-        let finalAmt = baseAmt - discount;
-        if (finalAmt < 0) finalAmt = 0;
-
-        document.getElementById('summaryLabel').textContent = packageData[p].label;
-        document.getElementById('summaryPrice').innerHTML = `Rp ${finalAmt.toLocaleString('id-ID')} <span class="text-xs text-[#10b981] bg-[#10b981]/10 border border-[#10b981]/30 px-2 py-0.5 rounded-full inline-block ml-2 font-mono font-bold">PROMO AKTIF</span>`;
-        document.getElementById('summaryOriginal').textContent = 'Rp ' + baseAmt.toLocaleString('id-ID');
-        document.getElementById('summaryPeriod').textContent = packageData[p].period;
-        document.getElementById('qrisAmount').textContent = 'Rp ' + finalAmt.toLocaleString('id-ID');
-        document.getElementById('qrisImage').src = '/assets/voucher.png'; // Show voucher.png as QRIS as requested!
-        
-        feedback.textContent = `Voucher BERHASIL diterapkan! Anda mendapatkan potongan Rp ${appliedVoucher.discount.toLocaleString('id-ID')}`;
-        feedback.className = 'text-xs mt-1.5 font-semibold text-[#10b981] block';
-        checkIcon.classList.remove('hidden');
-      } else if (appliedVoucher) {
-        // Voucher is applied but is not eligible for this package
-        const reqPackage = (appliedVoucher.package === 'weekly' || appliedVoucher.package === 'mingguan') ? 'Weekly' : 'Monthly';
-        feedback.textContent = `Kode voucher ini hanya berlaku untuk paket ${reqPackage}!`;
-        feedback.className = 'text-xs mt-1.5 font-semibold text-yellow-500 block';
-        checkIcon.classList.remove('hidden');
-
-        document.getElementById('summaryLabel').textContent = packageData[p].label;
-        document.getElementById('summaryPrice').textContent = packageData[p].price;
-        document.getElementById('summaryOriginal').textContent = packageData[p].original;
-        document.getElementById('summaryPeriod').textContent = packageData[p].period;
-        document.getElementById('qrisAmount').textContent = packageData[p].qrisAmount;
-        document.getElementById('qrisImage').src = packageData[p].qrisImage;
-      } else {
-        // No voucher applied
-        feedback.className = 'hidden';
-        checkIcon.classList.add('hidden');
-
-        document.getElementById('summaryLabel').textContent = packageData[p].label;
-        document.getElementById('summaryPrice').textContent = packageData[p].price;
-        document.getElementById('summaryOriginal').textContent = packageData[p].original;
-        document.getElementById('summaryPeriod').textContent = packageData[p].period;
-        document.getElementById('qrisAmount').textContent = packageData[p].qrisAmount;
-        document.getElementById('qrisImage').src = packageData[p].qrisImage;
-      }
-    }
-
-    function validateVoucher() {
-      const codeInput = document.getElementById('voucherCode').value.trim().toUpperCase();
-      const feedback = document.getElementById('voucherFeedback');
-      const checkIcon = document.getElementById('voucherCheckIcon');
-      
-      if (!codeInput) {
-        feedback.textContent = 'Silakan masukkan kode voucher terlebih dahulu!';
-        feedback.className = 'text-xs mt-1.5 font-semibold text-yellow-500 block';
-        checkIcon.classList.add('hidden');
-        appliedVoucher = null;
-        const currentSelected = document.querySelector('input[name="paket"]:checked').value;
-        updatePriceDisplay(currentSelected);
-        return;
-      }
-
-      if (!voucherSettings || voucherSettings.status !== 'on') {
-        feedback.textContent = 'Fitur voucher sedang tidak aktif!';
-        feedback.className = 'text-xs mt-1.5 font-semibold text-red-400 block';
-        checkIcon.classList.add('hidden');
-        appliedVoucher = null;
-        const currentSelected = document.querySelector('input[name="paket"]:checked').value;
-        updatePriceDisplay(currentSelected);
-        return;
-      }
-
-      if (codeInput !== voucherSettings.code) {
-        feedback.textContent = 'Kode voucher salah / tidak terdaftar!';
-        feedback.className = 'text-xs mt-1.5 font-semibold text-red-400 block';
-        checkIcon.classList.add('hidden');
-        appliedVoucher = null;
-        const currentSelected = document.querySelector('input[name="paket"]:checked').value;
-        updatePriceDisplay(currentSelected);
-        return;
-      }
-
-      // Valid code matching, set appliedVoucher
-      appliedVoucher = voucherSettings;
-      const currentSelected = document.querySelector('input[name="paket"]:checked').value;
-      updatePriceDisplay(currentSelected);
-    }
-
-    async function loadSettingsAndPrices() {
-      try {
-        const result = await api.getSettings();
-        if (result.success && result.data) {
-          if (result.data.wa) {
-            window._adminWA = result.data.wa;
-          }
-          
-          const weeklyPriceVal = parseInt(result.data.weekly_price) || 49000;
-          const monthlyPriceVal = parseInt(result.data.monthly_price) || 149000;
-
-          voucherSettings = {
-            status: result.data.voucher_status || 'off',
-            code: (result.data.voucher_code || '').toUpperCase(),
-            discount: parseInt(result.data.voucher_discount) || 0,
-            package: result.data.voucher_package || 'all',
-            weeklyPrice: weeklyPriceVal,
-            monthlyPrice: monthlyPriceVal
-          };
-
-          // Update initial package display prices
-          packageData.weekly.price = 'Rp ' + weeklyPriceVal.toLocaleString('id-ID');
-          packageData.weekly.qrisAmount = 'Rp ' + weeklyPriceVal.toLocaleString('id-ID');
-          packageData.monthly.price = 'Rp ' + monthlyPriceVal.toLocaleString('id-ID');
-          packageData.monthly.qrisAmount = 'Rp ' + monthlyPriceVal.toLocaleString('id-ID');
-
-          // Render prices based on settings
-          updatePriceDisplay(paket);
-
-          // Control voucher field visibility
-          if (voucherSettings.status === 'on' && voucherSettings.code) {
-            document.getElementById('voucherContainer').classList.remove('hidden');
-          }
-        }
-      } catch (e) {
-        console.error('Failed to load settings:', e);
-      }
-    }
-
     // Set initial state
-    updatePriceDisplay(paket);
-
-    // Load dynamic parameters from sheet
-    loadSettingsAndPrices();
+    document.getElementById('summaryLabel').textContent = packageData[paket].label;
+    document.getElementById('summaryPrice').textContent = packageData[paket].price;
+    document.getElementById('summaryOriginal').textContent = packageData[paket].original;
+    document.getElementById('summaryPeriod').textContent = packageData[paket].period;
+    document.getElementById('qrisAmount').textContent = packageData[paket].qrisAmount;
+    document.getElementById('qrisImage').src = packageData[paket].qrisImage;
 
     // Check the right radio
     document.querySelector(`input[name="paket"][value="${paket}"]`).checked = true;
-
-    // Prefill form from URL params if available
-    const emailParam = urlParams.get('email');
-    if (emailParam) {
-      document.getElementById('email').value = emailParam;
-    }
-    const namaParam = urlParams.get('nama');
-    if (namaParam) {
-      document.getElementById('nama').value = namaParam;
-    }
-    const waParam = urlParams.get('wa');
-    if (waParam) {
-      let cleanWa = waParam.replace(/^62/, '').replace(/^\+62/, '');
-      document.getElementById('wa').value = cleanWa;
-    }
-
-    // Handle dynamic back-to-dashboard or back-to-landing behavior
-    const fromParam = urlParams.get('from');
-    if (fromParam === 'dashboard' || emailParam) {
-      const backUrl = 'user-dashboard.html';
-      const logoLink = document.getElementById('headerLogoLink');
-      const backLink = document.getElementById('headerBackLink');
-      if (logoLink) logoLink.href = backUrl;
-      if (backLink) backLink.href = backUrl;
-    }
 
     // Handle package change
     document.querySelectorAll('input[name="paket"]').forEach(radio => {
       radio.addEventListener('change', (e) => {
         const p = e.target.value;
-        updatePriceDisplay(p);
+        document.getElementById('summaryLabel').textContent = packageData[p].label;
+        document.getElementById('summaryPrice').textContent = packageData[p].price;
+        document.getElementById('summaryOriginal').textContent = packageData[p].original;
+        document.getElementById('summaryPeriod').textContent = packageData[p].period;
+        document.getElementById('qrisAmount').textContent = packageData[p].qrisAmount;
+        document.getElementById('qrisImage').src = packageData[p].qrisImage;
       });
     });
 
@@ -620,16 +418,7 @@
       const password = document.getElementById('password').value;
       const paketTerpilih = document.querySelector('input[name="paket"]:checked').value;
       const catatan = document.getElementById('catatan').value;
-      
-      const baseAmt = getBasePrice(paketTerpilih);
-      let amount = baseAmt;
-      let voucherCodeParam = '';
-
-      if (appliedVoucher && isVoucherEligibleForPackage(appliedVoucher, paketTerpilih)) {
-        amount = baseAmt - appliedVoucher.discount;
-        if (amount < 0) amount = 0;
-        voucherCodeParam = appliedVoucher.code;
-      }
+      const amount = paketTerpilih === 'weekly' ? 49000 : 149000;
 
       // Show loading state
       const submitBtn = document.querySelector('button[type="submit"]');
@@ -647,8 +436,7 @@
           password: password,
           paket: paketTerpilih,
           amount: amount,
-          notes: catatan,
-          voucherCode: voucherCodeParam
+          notes: catatan
         });
         if (result && result.orderId) {
           orderId = result.orderId;
@@ -686,9 +474,6 @@
       msg += "----------------------------\n";
       msg += "Order ID: " + orderId + "\n";
       msg += "Paket: " + paketNama + "\n";
-      if (voucherCodeParam) {
-        msg += "Voucher: " + voucherCodeParam + " (Diskon Rp " + appliedVoucher.discount.toLocaleString('id-ID') + ")\n";
-      }
       msg += "Nominal: " + qrisAmount + "\n";
       msg += "Pembayaran: QRIS\n";
       msg += "----------------------------\n\n";
