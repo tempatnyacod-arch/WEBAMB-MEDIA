@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMB Media — Form Pemesanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #010603;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0e291b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+    .ambient-glow {
+      background: radial-gradient(circle at top right, rgba(16,185,129,0.08) 0%, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-[#010603] text-[#f8fafc] font-sans antialiased min-h-screen">
+
+  <!-- Ambient Background -->
+  <div class="fixed inset-0 ambient-glow pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 bg-[#010603]/95 backdrop-blur-md border-b border-[#0e291b]">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a id="headerLogoLink" href="index.html" class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-3 py-1.5 rounded-lg text-sm tracking-widest">
+        AMB Media
+      </a>
+      <a id="headerBackLink" href="index.html" class="text-slate-400 hover:text-white text-sm transition-colors flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Kembali
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 py-8 md:py-12">
+
+    <!-- Order Header -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#10b981]/10 border border-[#10b981]/30 text-xs font-semibold text-[#10b981] mb-4">
+        <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+        Promo 30% — Harga Spesial
+      </div>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Lengkapi Data Pemesanan</h1>
+      <p class="text-sm text-slate-400">Isi form di bawah untuk melanjutkan ke pembayaran</p>
+    </div>
+
+    <!-- Order Form Card -->
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 md:p-8">
+
+      <!-- Selected Package Summary -->
+      <div id="packageSummary" class="bg-[#010603] border border-[#10b981]/30 rounded-xl p-4 mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-mono text-[#10b981] uppercase tracking-wider" id="summaryLabel">Paket Mingguan</span>
+          <span class="bg-[#10b981]/20 text-[#10b981] text-[10px] font-bold px-2 py-0.5 rounded-full">HEMAT 30%</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-white" id="summaryPrice">Rp 49.000</span>
+          <span class="text-slate-400 text-sm line-through" id="summaryOriginal">Rp 69.000</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1" id="summaryPeriod">Berlaku 7 hari</div>
+      </div>
+
+      <!-- Form -->
+      <form id="orderForm" class="space-y-5">
+
+        <!-- Nama Lengkap -->
+        <div>
+          <label for="nama" class="block text-sm font-semibold text-white mb-2">
+            Nama Lengkap <span class="text-red-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            required
+            placeholder="Masukkan nama lengkap kamu"
+            class="w-full bg-[#010603] border border-[#0e291b] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] focus:ring-1 focus:ring-[#10b981] transition-all"
+          >
+        </div>
+
+        <!-- Nomor WhatsApp -->
+        <div>
+          <label for="wa" class="block text-sm font-semibold text-white mb-2">
+            Nomor WhatsApp <span class="text-red-400">*</span>
+          </label>
+          <div class="flex">
+            <span class="inline-flex items-center px-4 py-3 bg-[#0e291b] border border-r-0 border-[#0e291b] rounded-l-xl text-sm text-slate-400 font-mono">+62</span>
+            <input
+              type="tel"
+              id="wa"
+              name="wa"
+              required
+              placeholder="8123456789"
+              class="flex-1 bg-[#010603] border border-[#0e291b] rounded-r-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] focus:ring-1 focus:ring-[#10b981] transition-all"
+            >
+          </div>
+          <p class="text-[10px] text-slate-500 mt-1"> Contoh: 8123456789 (tanpa angka 0 di depan)</p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-semibold text-white mb-2">
+            Email <span class="text-red-400">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="emailkamu@gmail.com"
+            class="w-full bg-[#010603] border border-[#0e291b] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] focus:ring-1 focus:ring-[#10b981] transition-all"
+          >
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-sm font-semibold text-white mb-2">
+            Password <span class="text-red-400">*</span>
+          </label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            placeholder="Password untuk aplikasi"
+            class="w-full bg-[#010603] border border-[#0e291b] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] focus:ring-1 focus:ring-[#10b981] transition-all"
+          >
+        </div>
+
+        <!-- Paket Selection -->
+        <div>
+          <label class="block text-sm font-semibold text-white mb-3">
+            Pilih Paket <span class="text-red-400">*</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Weekly -->
+            <label class="relative cursor-pointer">
+              <input type="radio" name="paket" value="weekly" class="peer sr-only" checked>
+              <div class="bg-[#010603] border-2 border-[#0e291b] rounded-xl p-4 peer-checked:border-[#10b981] peer-checked:bg-[#10b981]/5 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono text-[#10b981] uppercase">Weekly</span>
+                  <span class="bg-[#10b981]/20 text-[#10b981] text-[9px] font-bold px-1.5 py-0.5 rounded">30% OFF</span>
+                </div>
+                <div class="text-xl font-bold text-white mb-1">Rp 49.000</div>
+                <div class="text-[10px] text-slate-500 line-through">Rp 69.000</div>
+                <div class="text-[10px] text-slate-400 mt-1">7 hari akses</div>
+              </div>
+            </label>
+            <!-- Monthly -->
+            <label class="relative cursor-pointer">
+              <input type="radio" name="paket" value="monthly" class="peer sr-only">
+              <div class="bg-[#010603] border-2 border-[#0e291b] rounded-xl p-4 peer-checked:border-[#10b981] peer-checked:bg-[#10b981]/5 transition-all relative">
+                <div class="absolute -top-2 right-3 bg-[#10b981] text-[#010603] text-[9px] font-bold px-2 py-0.5 rounded-full">TERLARIS</div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono text-[#10b981] uppercase">Monthly</span>
+                  <span class="bg-[#10b981]/20 text-[#10b981] text-[9px] font-bold px-1.5 py-0.5 rounded">32% OFF</span>
+                </div>
+                <div class="text-xl font-bold text-white mb-1">Rp 149.000</div>
+                <div class="text-[10px] text-slate-500 line-through">Rp 219.000</div>
+                <div class="text-[10px] text-slate-400 mt-1">30 hari akses</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Voucher Input Column (Controlled dynamically) -->
+        <div id="voucherContainer" class="hidden bg-[#010603] border border-[#0e291b] rounded-xl p-4 space-y-2">
+          <label for="voucherCode" class="block text-xs sm:text-sm font-semibold text-white">
+            Kode Voucher
+          </label>
+          <div class="flex gap-2">
+            <div class="flex-1 relative">
+              <input
+                type="text"
+                id="voucherCode"
+                name="voucherCode"
+                placeholder="Masukkan kode voucher"
+                class="w-full bg-[#010603] border border-[#0e291b] rounded-lg px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] focus:ring-1 focus:ring-[#10b981] transition-all font-mono uppercase"
+              >
+              <!-- Small check / validation indicator -->
+              <span id="voucherCheckIcon" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#10b981] text-xs sm:text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="inline-block"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <button
+              type="button"
+              onclick="validateVoucher()"
+              id="btnApplyVoucher"
+              class="px-4 py-2 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-xs sm:text-sm rounded-lg transition-all flex items-center justify-center whitespace-nowrap"
+            >
+              Terapkan
+            </button>
+          </div>
+          <!-- Info messages -->
+          <p id="voucherFeedback" class="text-[10px] sm:text-xs font-semibold hidden"></p>
+        </div>
+
+        <!-- Metode Pembayaran - QRIS Only -->
+        <div>
+          <label class="block text-sm font-semibold text-white mb-3">
+            Metode Pembayaran
+          </label>
+          <div class="bg-[#010603] border border-[#10b981]/30 rounded-xl p-4 text-center">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                <span class="text-xs font-bold text-black">QRIS</span>
+              </div>
+              <div class="text-left flex-1">
+                <div class="text-sm font-bold text-white">QRIS (Semua E-Wallet)</div>
+                <div class="text-[10px] text-slate-400">DANA, GoPay, OVO, BCA, Mandiri, BRI, BNI, ShopeePay, dll</div>
+              </div>
+            </div>
+            <!-- QRIS Image - Dynamic -->
+            <div class="mt-4 text-center">
+              <p class="text-xs text-slate-400 mb-2">Total yang harus dibayar:</p>
+              <div class="bg-[#10b981]/10 border border-[#10b981]/30 rounded-lg px-4 py-2 inline-block mb-4">
+                <span class="text-lg font-bold text-[#10b981]" id="qrisAmount">Rp 49.000</span>
+              </div>
+              <div>
+                <img id="qrisImage" src="/assets/QRIS-49000.png" alt="Scan QRIS untuk pembayaran" class="w-64 h-64 sm:w-72 sm:h-72 object-contain mx-auto rounded-xl">
+              </div>
+              <p class="text-[10px] text-slate-500 mt-2">Scan QR code di atas</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catatan -->
+        <div>
+          <label for="catatan" class="block text-sm font-semibold text-white mb-2">
+            Catatan <span class="text-slate-500 font-normal">(opsional)</span>
+          </label>
+          <textarea
+            id="catatan"
+            name="catatan"
+            rows="2"
+            placeholder="Ada pertanyaan atau request khusus?"
+            class="w-full bg-[#010603] border border-[#0e291b] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981] focus:ring-1 focus:ring-[#10b981] transition-all resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Terms -->
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="terms" required class="mt-0.5 w-4 h-4 rounded border-[#0e291b] bg-[#010603] text-[#10b981] focus:ring-[#10b981]">
+          <label for="terms" class="text-xs text-slate-400">
+            Saya menyetujui <a href="#" class="text-[#10b981] hover:underline">Syarat & Ketentuan</a> dan <a href="#" class="text-[#10b981] hover:underline">Kebijakan Privasi</a> AMB Media
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full py-4 px-6 bg-[#10b981] hover:bg-[#059669] text-[#010603] font-bold text-sm sm:text-base rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-lg shadow-green-500/30 active:scale-[0.98]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+          Pesan Sekarang
+        </button>
+
+      </form>
+
+      <!-- Trust Badges -->
+      <div class="mt-6 pt-6 border-t border-[#0e291b]">
+        <div class="flex flex-wrap items-center justify-center gap-4 text-[10px] text-slate-500">
+          <span class="flex items-center gap-1.5">🔒 Pembayaran Aman</span>
+          <span class="flex items-center gap-1.5">⚡ Aktivasi Instan</span>
+          <span class="flex items-center gap-1.5">🛡️ Garansi 3 Hari</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-8">
+      <h3 class="text-sm font-semibold text-white mb-4 text-center">Pertanyaan Umum</h3>
+      <div class="space-y-3">
+        <details class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden group">
+          <summary class="px-4 py-3 text-sm font-medium text-white cursor-pointer hover:text-[#10b981] transition-colors list-none flex items-center justify-between">
+            Bagaimana cara pembayarannya?
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-4 pb-3 text-xs text-slate-400">
+            Setelah submit, kamu akan diarahkan ke WhatsApp untuk konfirmasi. Selanjutnya akan receive nomor rekening untuk transfer. Setelah transfer, lisensi diaktifkan dalam 1-5 menit.
+          </div>
+        </details>
+        <details class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden group">
+          <summary class="px-4 py-3 text-sm font-medium text-white cursor-pointer hover:text-[#10b981] transition-colors list-none flex items-center justify-between">
+            Apakah bisa refund jika tidak puas?
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-4 pb-3 text-xs text-slate-400">
+            Ya! Kami memberikan garansi uang kembali 3 hari (72 jam) sejak pembelian jika software tidak berjalan sesuai deskripsi.
+          </div>
+        </details>
+        <details class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden group">
+          <summary class="px-4 py-3 text-sm font-medium text-white cursor-pointer hover:text-[#10b981] transition-colors list-none flex items-center justify-between">
+            Kapan lisensi diaktifkan?
+            <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-4 pb-3 text-xs text-slate-400">
+            Setelah pembayaran terkonfirmasi, lisensi dikirim otomatis dalam 1-5 menit via WhatsApp yang kamu daftarkan.
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- Success Modal -->
+  <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <!-- Modal Card -->
+    <div class="relative w-full max-w-md bg-[#060f0a] border border-[#10b981]/40 rounded-2xl p-8 shadow-2xl shadow-green-500/10 text-center">
+      <!-- Icon -->
+      <div class="w-20 h-20 bg-[#10b981]/10 rounded-full flex items-center justify-center mx-auto mb-5 border-2 border-[#10b981]/30">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <!-- Title -->
+      <h2 class="text-2xl font-extrabold text-white mb-2">Pesanan Diterima! 🎉</h2>
+      <p class="text-slate-400 text-sm mb-5">Terima kasih, pesanan kamu sudah masuk ke sistem kami.</p>
+      <!-- Order Info -->
+      <div class="bg-[#010603] border border-[#0e291b] rounded-xl p-4 mb-6 text-left space-y-2">
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-400">Order ID</span>
+          <span class="text-[#10b981] font-mono font-bold" id="modalOrderId">-</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-400">Paket</span>
+          <span class="text-white font-medium" id="modalPaket">-</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-400">Total</span>
+          <span class="text-white font-bold" id="modalAmount">-</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-400">Status</span>
+          <span class="text-yellow-400 font-medium">⏳ Menunggu Konfirmasi</span>
+        </div>
+      </div>
+      <!-- WA Button -->
+      <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+        class="flex items-center justify-center gap-3 w-full py-4 px-6 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold text-base rounded-xl transition-all duration-200 shadow-lg shadow-green-500/20 mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Konfirmasi Pesanan via WhatsApp
+      </a>
+      <p class="text-[11px] text-slate-500">Klik tombol di atas untuk mengirim konfirmasi pembayaran ke admin</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 bg-[#060f0a] border-t border-[#0e291b] py-6 mt-12">
+    <div class="max-w-4xl mx-auto px-4 text-center text-[11px] text-slate-500">
+      © 2026 AMB Media. Dibuat dengan ❤️ untuk kreator Indonesia.
+    </div>
+  </footer>
+
+  <!-- API Client -->
+  <script src="js/api-client.js?v=20260629_jsonp_v2"></script>
+
+  <!-- Form Handler -->
+  <script>
+    // Get URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const paket = urlParams.get('paket') || 'weekly';
+
+    // Nomor WA admin — update manual jika berubah
+    window._adminWA = '6281227717763';
+
+    // Package data with QRIS
+    const packageData = {
+      weekly: {
+        label: 'Paket Mingguan',
+        price: 'Rp 49.000',
+        original: 'Rp 69.000',
+        period: 'Berlaku 7 hari',
+        qrisImage: '/assets/QRIS-49000.png',
+        qrisAmount: 'Rp 49.000'
+      },
+      monthly: {
+        label: 'Paket Bulanan',
+        price: 'Rp 149.000',
+        original: 'Rp 219.000',
+        period: 'Berlaku 30 hari',
+        qrisImage: '/assets/QRIS-149000.png',
+        qrisAmount: 'Rp 149.000'
+      }
+    };
+
+    // Global state for voucher and custom pricing
+    let voucherSettings = null;
+    let appliedVoucher = null;
+
+    function getBasePrice(p) {
+      if (p === 'weekly') {
+        return (voucherSettings && voucherSettings.weeklyPrice) ? voucherSettings.weeklyPrice : 49000;
+      } else {
+        return (voucherSettings && voucherSettings.monthlyPrice) ? voucherSettings.monthlyPrice : 149000;
+      }
+    }
+
+    function isVoucherEligibleForPackage(voucher, p) {
+      if (!voucher) return false;
+      const vPack = (voucher.package || 'all').trim().toLowerCase();
+      if (vPack === 'all') return true;
+      return vPack === p.trim().toLowerCase();
+    }
+
+    function updatePriceDisplay(p) {
+      const baseAmt = getBasePrice(p);
+      
+      // Update packageData dynamically with correct base price
+      packageData[p].price = 'Rp ' + baseAmt.toLocaleString('id-ID');
+      packageData[p].qrisAmount = 'Rp ' + baseAmt.toLocaleString('id-ID');
+
+      const feedback = document.getElementById('voucherFeedback');
+      const checkIcon = document.getElementById('voucherCheckIcon');
+
+      // Check if voucher is applied and eligible for this package
+      if (appliedVoucher && isVoucherEligibleForPackage(appliedVoucher, p)) {
+        const discount = appliedVoucher.discount;
+        let finalAmt = baseAmt - discount;
+        if (finalAmt < 0) finalAmt = 0;
+
+        document.getElementById('summaryLabel').textContent = packageData[p].label;
+        document.getElementById('summaryPrice').innerHTML = `Rp ${finalAmt.toLocaleString('id-ID')} <span class="text-xs text-[#10b981] bg-[#10b981]/10 border border-[#10b981]/30 px-2 py-0.5 rounded-full inline-block ml-2 font-mono font-bold">PROMO AKTIF</span>`;
+        document.getElementById('summaryOriginal').textContent = 'Rp ' + baseAmt.toLocaleString('id-ID');
+        document.getElementById('summaryPeriod').textContent = packageData[p].period;
+        document.getElementById('qrisAmount').textContent = 'Rp ' + finalAmt.toLocaleString('id-ID');
+        document.getElementById('qrisImage').src = '/assets/voucher.png'; // Show voucher.png as QRIS as requested!
+        
+        feedback.textContent = `Voucher BERHASIL diterapkan! Anda mendapatkan potongan Rp ${appliedVoucher.discount.toLocaleString('id-ID')}`;
+        feedback.className = 'text-xs mt-1.5 font-semibold text-[#10b981] block';
+        checkIcon.classList.remove('hidden');
+      } else if (appliedVoucher) {
+        // Voucher is applied but is not eligible for this package
+        const reqPackage = (appliedVoucher.package === 'weekly' || appliedVoucher.package === 'mingguan') ? 'Weekly' : 'Monthly';
+        feedback.textContent = `Kode voucher ini hanya berlaku untuk paket ${reqPackage}!`;
+        feedback.className = 'text-xs mt-1.5 font-semibold text-yellow-500 block';
+        checkIcon.classList.remove('hidden');
+
+        document.getElementById('summaryLabel').textContent = packageData[p].label;
+        document.getElementById('summaryPrice').textContent = packageData[p].price;
+        document.getElementById('summaryOriginal').textContent = packageData[p].original;
+        document.getElementById('summaryPeriod').textContent = packageData[p].period;
+        document.getElementById('qrisAmount').textContent = packageData[p].qrisAmount;
+        document.getElementById('qrisImage').src = packageData[p].qrisImage;
+      } else {
+        // No voucher applied
+        feedback.className = 'hidden';
+        checkIcon.classList.add('hidden');
+
+        document.getElementById('summaryLabel').textContent = packageData[p].label;
+        document.getElementById('summaryPrice').textContent = packageData[p].price;
+        document.getElementById('summaryOriginal').textContent = packageData[p].original;
+        document.getElementById('summaryPeriod').textContent = packageData[p].period;
+        document.getElementById('qrisAmount').textContent = packageData[p].qrisAmount;
+        document.getElementById('qrisImage').src = packageData[p].qrisImage;
+      }
+    }
+
+    function validateVoucher() {
+      const codeInput = document.getElementById('voucherCode').value.trim().toUpperCase();
+      const feedback = document.getElementById('voucherFeedback');
+      const checkIcon = document.getElementById('voucherCheckIcon');
+      
+      if (!codeInput) {
+        feedback.textContent = 'Silakan masukkan kode voucher terlebih dahulu!';
+        feedback.className = 'text-xs mt-1.5 font-semibold text-yellow-500 block';
+        checkIcon.classList.add('hidden');
+        appliedVoucher = null;
+        const currentSelected = document.querySelector('input[name="paket"]:checked').value;
+        updatePriceDisplay(currentSelected);
+        return;
+      }
+
+      if (!voucherSettings || voucherSettings.status !== 'on') {
+        feedback.textContent = 'Fitur voucher sedang tidak aktif!';
+        feedback.className = 'text-xs mt-1.5 font-semibold text-red-400 block';
+        checkIcon.classList.add('hidden');
+        appliedVoucher = null;
+        const currentSelected = document.querySelector('input[name="paket"]:checked').value;
+        updatePriceDisplay(currentSelected);
+        return;
+      }
+
+      if (codeInput !== voucherSettings.code) {
+        feedback.textContent = 'Kode voucher salah / tidak terdaftar!';
+        feedback.className = 'text-xs mt-1.5 font-semibold text-red-400 block';
+        checkIcon.classList.add('hidden');
+        appliedVoucher = null;
+        const currentSelected = document.querySelector('input[name="paket"]:checked').value;
+        updatePriceDisplay(currentSelected);
+        return;
+      }
+
+      // Valid code matching, set appliedVoucher
+      appliedVoucher = voucherSettings;
+      const currentSelected = document.querySelector('input[name="paket"]:checked').value;
+      updatePriceDisplay(currentSelected);
+    }
+
+    async function loadSettingsAndPrices() {
+      try {
+        const result = await api.getSettings();
+        if (result.success && result.data) {
+          if (result.data.wa) {
+            window._adminWA = result.data.wa;
+          }
+          
+          const weeklyPriceVal = parseInt(result.data.weekly_price) || 49000;
+          const monthlyPriceVal = parseInt(result.data.monthly_price) || 149000;
+
+          voucherSettings = {
+            status: result.data.voucher_status || 'off',
+            code: (result.data.voucher_code || '').toUpperCase(),
+            discount: parseInt(result.data.voucher_discount) || 0,
+            package: result.data.voucher_package || 'all',
+            weeklyPrice: weeklyPriceVal,
+            monthlyPrice: monthlyPriceVal
+          };
+
+          // Update initial package display prices
+          packageData.weekly.price = 'Rp ' + weeklyPriceVal.toLocaleString('id-ID');
+          packageData.weekly.qrisAmount = 'Rp ' + weeklyPriceVal.toLocaleString('id-ID');
+          packageData.monthly.price = 'Rp ' + monthlyPriceVal.toLocaleString('id-ID');
+          packageData.monthly.qrisAmount = 'Rp ' + monthlyPriceVal.toLocaleString('id-ID');
+
+          // Render prices based on settings
+          updatePriceDisplay(paket);
+
+          // Control voucher field visibility
+          if (voucherSettings.status === 'on' && voucherSettings.code) {
+            document.getElementById('voucherContainer').classList.remove('hidden');
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load settings:', e);
+      }
+    }
+
+    // Set initial state
+    updatePriceDisplay(paket);
+
+    // Load dynamic parameters from sheet
+    loadSettingsAndPrices();
+
+    // Check the right radio
+    document.querySelector(`input[name="paket"][value="${paket}"]`).checked = true;
+
+    // Prefill form from URL params if available
+    const emailParam = urlParams.get('email');
+    if (emailParam) {
+      document.getElementById('email').value = emailParam;
+    }
+    const namaParam = urlParams.get('nama');
+    if (namaParam) {
+      document.getElementById('nama').value = namaParam;
+    }
+    const waParam = urlParams.get('wa');
+    if (waParam) {
+      let cleanWa = waParam.replace(/^62/, '').replace(/^\+62/, '');
+      document.getElementById('wa').value = cleanWa;
+    }
+
+    // Handle dynamic back-to-dashboard or back-to-landing behavior
+    const fromParam = urlParams.get('from');
+    if (fromParam === 'dashboard' || emailParam) {
+      const backUrl = 'user-dashboard.html';
+      const logoLink = document.getElementById('headerLogoLink');
+      const backLink = document.getElementById('headerBackLink');
+      if (logoLink) logoLink.href = backUrl;
+      if (backLink) backLink.href = backUrl;
+    }
+
+    // Handle package change
+    document.querySelectorAll('input[name="paket"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const p = e.target.value;
+        updatePriceDisplay(p);
+      });
+    });
+
+    // Handle form submit
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Get form values
+      const nama = document.getElementById('nama').value;
+      const email = document.getElementById('email').value;
+      const wa = document.getElementById('wa').value;
+      const password = document.getElementById('password').value;
+      const paketTerpilih = document.querySelector('input[name="paket"]:checked').value;
+      const catatan = document.getElementById('catatan').value;
+      
+      const baseAmt = getBasePrice(paketTerpilih);
+      let amount = baseAmt;
+      let voucherCodeParam = '';
+
+      if (appliedVoucher && isVoucherEligibleForPackage(appliedVoucher, paketTerpilih)) {
+        amount = baseAmt - appliedVoucher.discount;
+        if (amount < 0) amount = 0;
+        voucherCodeParam = appliedVoucher.code;
+      }
+
+      // Show loading state
+      const submitBtn = document.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="animate-spin inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full"></span> Memproses...';
+
+      // Kirim order ke server
+      let orderId = 'ORD-' + Date.now().toString().slice(-6);
+      try {
+        const result = await api.createOrder({
+          nama: nama,
+          email: email,
+          wa: wa,
+          password: password,
+          paket: paketTerpilih,
+          amount: amount,
+          notes: catatan,
+          voucherCode: voucherCodeParam
+        });
+        if (result && result.orderId) {
+          orderId = result.orderId;
+        }
+      } catch (apiErr) {
+        console.warn('API error, pakai fallback orderId:', apiErr);
+      }
+
+      // Save to localStorage sebagai backup
+      const orderData = {
+        orderId: orderId,
+        timestamp: new Date().toISOString(),
+        nama: nama,
+        email: email,
+        wa: wa,
+        password: password,
+        paket: paketTerpilih,
+        amount: amount,
+        statusBayar: 'Pending',
+        statusLicense: '-',
+        licenseKey: '-',
+        expiredDate: '-'
+      };
+      const orders = JSON.parse(localStorage.getItem('amb_orders') || '[]');
+      orders.unshift(orderData);
+      localStorage.setItem('amb_orders', JSON.stringify(orders));
+
+      // Format pesan WA
+      const paketNama = packageData[paketTerpilih].label;
+      const qrisAmount = packageData[paketTerpilih].qrisAmount;
+      const adminWA = window._adminWA || '6281227717763';
+
+      let msg = "Halo AMB Media!\n\n";
+      msg += "Saya telah melakukan pembayaran:\n";
+      msg += "----------------------------\n";
+      msg += "Order ID: " + orderId + "\n";
+      msg += "Paket: " + paketNama + "\n";
+      if (voucherCodeParam) {
+        msg += "Voucher: " + voucherCodeParam + " (Diskon Rp " + appliedVoucher.discount.toLocaleString('id-ID') + ")\n";
+      }
+      msg += "Nominal: " + qrisAmount + "\n";
+      msg += "Pembayaran: QRIS\n";
+      msg += "----------------------------\n\n";
+      msg += "Data Pemesan:\n";
+      msg += "- Nama: " + nama + "\n";
+      msg += "- No. WhatsApp: +62" + wa + "\n";
+      msg += "- Email: " + email + "\n";
+      msg += "- Password: " + password + "\n";
+      if (catatan) {
+        msg += "\nCatatan: " + catatan + "\n";
+      }
+      msg += "\nMohon bantu dicek pembayarannya. Terima kasih!";
+
+      const waUrl = "https://wa.me/" + adminWA + "?text=" + encodeURIComponent(msg);
+
+      // Tampilkan success modal
+      document.getElementById('modalOrderId').textContent = orderId;
+      document.getElementById('modalPaket').textContent = paketNama;
+      document.getElementById('modalAmount').textContent = qrisAmount;
+      document.getElementById('modalWaBtn').href = waUrl;
+
+      const modal = document.getElementById('successModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Scroll ke atas biar modal keliatan
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Reset button
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+    });
+</script>
+</body>
+</html>

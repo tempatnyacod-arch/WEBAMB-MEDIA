@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMB Media — Buat Video AI Viral dalam Hitungan Detik</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'emerald-glow': '0 0 20px rgba(16, 185, 129, 0.15)',
+            'emerald-glow-strong': '0 0 35px rgba(16, 185, 129, 0.3)',
+            'cyan-glow': '0 0 20px rgba(6, 182, 212, 0.15)',
+            'purple-glow': '0 0 20px rgba(168, 85, 247, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #010603;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0e291b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    /* Smooth transitions */
+    .transition-theme {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Prevent overflow */
+    * {
+      max-width: 100vw;
+    }
+
+    /* Ambient glow backgrounds */
+    .ambient-glow-1 {
+      background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(0,0,0,0) 70%);
+    }
+    .ambient-glow-2 {
+      background: radial-gradient(circle, rgba(4,120,87,0.06) 0%, rgba(0,0,0,0) 70%);
+    }
+  </style>
+</head>
+<body id="preview-body" class="bg-[#010603] text-[#f8fafc] font-sans antialiased overflow-x-hidden transition-theme">
+
+
+
+
+  <!-- ================= TOP AMBIENT NEON BACKGROUNDS ================= -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] ambient-glow-1 pointer-events-none z-0"></div>
+  <div class="absolute top-[800px] left-1/4 w-full max-w-[800px] h-[400px] ambient-glow-2 pointer-events-none z-0 hidden sm:block"></div>
+
+
+  <!-- ================= GLOBAL TOAST NOTIFICATION SENDER = -->
+  <div id="toastContainer" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 space-y-3 pointer-events-none w-[calc(100vw-32px)] sm:w-96 max-w-sm"></div>
+
+
+  <!-- ================= HEADER / NAVBAR SECTION ================= -->
+  <header class="sticky top-0 z-40 w-full bg-[#010603]/95 backdrop-blur-md border-b border-[#0e291b] transition-theme" id="navbar-section"><div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-24 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="#" class="bg-gradient-to-tr from-[#10b981] to-[#047857] text-[#010603] font-mono font-black px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm tracking-widest shadow-emerald-glow shadow-md">
+        AMB Media
+      </a>
+    </div>
+
+    <!-- Navigation links -->
+    <nav class="hidden lg:flex items-center gap-6 lg:gap-8 text-xs sm:text-sm">
+      <a href="#fitur-section" class="text-slate-400 hover:text-white transition-colors duration-200 font-medium">Kenapa Pilih Kami</a>
+      <a href="#keamanan-section" class="text-slate-400 hover:text-white transition-colors duration-200 font-medium">Cara Kerja</a>
+      <a href="#pricing-section" class="text-slate-400 hover:text-white transition-colors duration-200 font-medium">Harga</a>
+    </nav>
+
+    <!-- Header CTA -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="login.html" class="hidden lg:inline-block px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg border border-[#10b981]/50 bg-[#010603] text-xs sm:text-sm font-semibold text-[#10b981] hover:bg-[#10b981]/10 transition-all duration-300 shadow-emerald-glow text-center">
+        Masuk
+      </a>
+      <a href="#pricing-section" class="hidden lg:inline-block px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg border border-[#10b981] bg-[#010603] text-xs sm:text-sm font-semibold text-[#10b981] hover:bg-[#10b981]/10 transition-all duration-300 shadow-emerald-glow text-center">
+        Mulai Sekarang
+      </a>
+      <!-- Mobile hamburger -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-[#0e291b] text-slate-400 hover:text-white hover:border-[#10b981] transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" sm:width="20" height="18" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div></header>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobileMenu" class="hidden relative z-40 bg-[#060f0a] border-b border-[#0e291b] px-4 sm:px-6 py-4 lg:hidden">
+    <nav class="flex flex-col gap-3 text-sm mb-4">
+      <a href="#fitur-section" onclick="closeMobileMenu()" class="text-slate-400 hover:text-white py-2 border-b border-[#0e291b] transition-colors">Fitur Utama</a>
+      <a href="#keamanan-section" onclick="closeMobileMenu()" class="text-slate-400 hover:text-white py-2 border-b border-[#0e291b] transition-colors">Cara Kerja</a>
+      <a href="#pricing-section" onclick="closeMobileMenu()" class="text-slate-400 hover:text-white py-2 border-b border-[#0e291b] transition-colors">Harga Paket</a>
+      <a href="#faq-section" onclick="closeMobileMenu()" class="text-slate-400 hover:text-white py-2 border-b border-[#0e291b] transition-colors">FAQ</a>
+    </nav>
+    <a href="login.html" onclick="closeMobileMenu()" class="block w-full py-3 text-center rounded-xl border border-[#10b981] text-[#10b981] font-bold text-sm mb-2">Masuk</a>
+    <a href="#pricing-section" onclick="closeMobileMenu()" class="block w-full py-3 text-center rounded-xl bg-[#10b981] text-[#010603] font-bold text-sm">Beli Lisensi Sekarang</a>
+  </div>
+
+
+  <!-- ================= PROMO COUNTDOWN BANNER ================= -->
+  <div class="relative z-10 bg-gradient-to-r from-red-900/40 via-[#047857]/20 to-red-900/40 border-b border-red-500/30 py-3 px-4 text-center overflow-hidden">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-4 text-xs sm:text-sm">
+      <span class="text-red-400 font-bold font-mono animate-pulse whitespace-nowrap">⚠️ PROMO TERBATAS</span>
+      <span class="text-white font-semibold hidden sm:inline">Diskon 30% · Hanya <span class="text-[#10b981] font-bold">17 pembeli pertama</span></span>
+      <div class="flex items-center gap-1 font-mono font-bold">
+        <div class="bg-[#010603] border border-red-500 rounded px-2 py-0.5 text-red-400 text-sm min-w-[36px] sm:min-w-[48px] text-center" id="countdown-hours">00</div>
+        <span class="text-red-400">:</span>
+        <div class="bg-[#010603] border border-red-500 rounded px-2 py-0.5 text-red-400 text-sm min-w-[36px] sm:min-w-[48px] text-center" id="countdown-mins">00</div>
+        <span class="text-red-400">:</span>
+        <div class="bg-[#010603] border border-red-500 rounded px-2 py-0.5 text-red-400 text-sm min-w-[36px] sm:min-w-[48px] text-center" id="countdown-secs">00</div>
+      </div>
+      <a href="#pricing-section" class="bg-red-500 hover:bg-red-400 text-white font-bold px-3 py-1 rounded-lg text-[10px] sm:text-xs transition-all animate-pulse whitespace-nowrap">Klaim →</a>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-16 sm:pb-24 text-center">
+    <!-- Glow Badge -->
+    <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#060f0a] border border-[#10b981] text-[10px] sm:text-xs font-semibold text-[#10b981] mb-6 sm:mb-8 shadow-emerald-glow transition-theme">
+      <span class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+      ✨ Digunakan Kreator Indonesia — Akses Terbatas
+    </div>
+
+    <!-- Main Headline -->
+    <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 sm:mb-6 leading-tight max-w-4xl mx-auto transition-theme">
+      Buat Video & Gambar AI Berkualitas Sinema — Dalam Hitungan Detik
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-xs sm:text-base text-slate-400 mb-8 sm:mb-10 max-w-3xl mx-auto leading-relaxed">
+      Hasilkan konten visual AI premium untuk YouTube, TikTok, dan Instagram tanpa skill editing, tanpa langganan mahal.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-10">
+      <a href="#pricing-section" class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-sm sm:text-base rounded-xl shadow-emerald-glow hover:shadow-emerald-glow-strong transition-all duration-300 text-center">
+        Mulai Sekarang →
+      </a>
+      <a href="#demo-section" class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-[#010603] border border-[#0e291b] hover:border-slate-500 text-white font-semibold text-sm sm:text-base rounded-xl transition-all duration-300 text-center">
+        Lihat Cara Kerja
+      </a>
+    </div>
+
+    <!-- Security tag -->
+    <div class="inline-flex items-center gap-2 text-[10px] sm:text-xs font-medium text-[#10b981] font-mono tracking-wider">
+      🔒 Aman · Aktivasi instan · Akun terlindungi
+    </div>
+  </section>
+
+
+  <!-- ================= SOCIAL PROOF NUMBERS ================= -->
+  <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-5 sm:p-8 md:p-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center">
+        <div>
+          <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#10b981] font-mono mb-1">⚡</div>
+          <div class="text-[10px] sm:text-xs text-slate-400 font-medium">Setup Otomatis</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#10b981] font-mono mb-1">🎬</div>
+          <div class="text-[10px] sm:text-xs text-slate-400 font-medium">Tanpa Skill Editing</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#10b981] font-mono mb-1">📱</div>
+          <div class="text-[10px] sm:text-xs text-slate-400 font-medium">Siap Upload Langsung</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#10b981] font-mono mb-1">🔒</div>
+          <div class="text-[10px] sm:text-xs text-slate-400 font-medium">Privasi Terjamin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= AI DEMO / SHOWCASE RESULTS ================= -->
+  <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 border-t border-[#0e291b]" id="demo-section">
+    <div class="text-center mb-8 sm:mb-12">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">HASIL NYATA</span>
+      <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2">Lihat Hasil Video AI</h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">Ketik prompt — dalam hitungan detik, video berkualitas sinema langsung jadi.</p>
+    </div>
+
+    <!-- Demo Video -->
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-3 sm:p-6 max-w-4xl mx-auto mb-6 sm:mb-10">
+      <div id="landingVideoWrapper" onclick="playLandingVideo()" class="relative bg-[#010603] rounded-lg sm:rounded-xl overflow-hidden aspect-video flex items-center justify-center group cursor-pointer">
+        <!-- Thumbnail Image -->
+        <img id="landingVideoThumbnail" src="https://img.youtube.com/vi/v6_rLWeR2U8/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/v6_rLWeR2U8/hqdefault.jpg'; this.onerror=null;" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" referrerPolicy="no-referrer">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#10b981]/10 via-transparent to-[#047857]/10"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#10b981]/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" sm:width="40" height="28" sm:height="40" viewBox="0 0 24 24" fill="#10b981"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+        <div class="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4">
+          <div class="bg-[#010603]/90 backdrop-blur-sm rounded-lg px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between">
+            <div>
+              <div class="text-xs sm:text-sm font-semibold text-white">Contoh: Cyberpunk City</div>
+              <div class="text-[9px] sm:text-[10px] text-slate-400">Generated 12 detik · Seedance 2.0</div>
+            </div>
+            <span class="bg-[#10b981]/20 text-[#10b981] text-[9px] font-bold px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full">HD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+
+
+  <!-- ================= USE CASE GALLERY ================= -->
+  <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 border-t border-[#0e291b]">
+    <div class="text-center mb-8 sm:mb-12">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">COCOK UNTUK SEMUA PLATFORM</span>
+      <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2">
+        Buat Konten untuk Platform Favorit
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+      <!-- TikTok -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 hover:border-pink-500/50 transition-all group">
+        <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-lg sm:text-xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform">📱</div>
+        <h3 class="text-xs sm:text-base font-bold text-white mb-1 sm:mb-2">TikTok & Reels</h3>
+        <p class="text-[9px] sm:text-xs text-slate-400 leading-relaxed hidden sm:block">Video pendek viral dengan efek sinematik. Format 9:16 otomatis.</p>
+      </div>
+
+      <!-- YouTube -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 hover:border-red-500/50 transition-all group">
+        <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center text-lg sm:text-xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform">🎬</div>
+        <h3 class="text-xs sm:text-base font-bold text-white mb-1 sm:mb-2">YouTube Content</h3>
+        <p class="text-[9px] sm:text-xs text-slate-400 leading-relaxed hidden sm:block">Intro sinematik, B-roll otomatis, thumbnail AI menarik.</p>
+      </div>
+
+      <!-- Instagram -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 hover:border-purple-500/50 transition-all group">
+        <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-lg sm:text-xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform">📸</div>
+        <h3 class="text-xs sm:text-base font-bold text-white mb-1 sm:mb-2">Instagram Feed</h3>
+        <p class="text-[9px] sm:text-xs text-slate-400 leading-relaxed hidden sm:block">Gambar AI berkualitas studio untuk feed & carousel.</p>
+      </div>
+
+      <!-- Online Business -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 hover:border-amber-500/50 transition-all group">
+        <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center text-lg sm:text-xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform">🛒</div>
+        <h3 class="text-xs sm:text-base font-bold text-white mb-1 sm:mb-2">Bisnis Online</h3>
+        <p class="text-[9px] sm:text-xs text-slate-400 leading-relaxed hidden sm:block">Produk showcase, banner ads, video promo — tanpa designer.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PRICING COMPARISON ================= -->
+  <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-[#0e291b]">
+    <div class="text-center mb-8 sm:mb-12">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">PERBANDINGAN HARGA</span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-4">
+        Lebih Hemat dari Tools Luar Negeri
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400">Bandingkan sendiri — mana yang lebih worth it?</p>
+    </div>
+
+    <!-- Mobile-friendly comparison: stacked cards -->
+    <div class="space-y-3 md:hidden">
+      <!-- AMB Media Card -->
+      <div class="bg-[#10b981]/10 border-2 border-[#10b981] rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-bold text-[#10b981]">✅ AMB Media</span>
+          <span class="text-lg font-extrabold text-white">Rp 149.000</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[10px]">
+          <div class="flex items-center gap-1"><span class="text-[#10b981]">✓</span> Bahasa Indonesia</div>
+          <div class="flex items-center gap-1"><span class="text-[#10b981]">✓</span> Server Fast</div>
+          <div class="flex items-center gap-1"><span class="text-[#10b981]">✓</span> CS 24/7</div>
+          <div class="flex items-center gap-1"><span class="text-[#10b981]">✓</span> Aktivasi Instan</div>
+        </div>
+      </div>
+      <!-- Runway Card -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl p-4 opacity-70">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-semibold text-slate-400">Runway ML</span>
+          <span class="text-sm text-slate-500 line-through">$15 (~Rp 240k)</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500">
+          <div class="flex items-center gap-1"><span>✗</span> Bahasa Inggris</div>
+          <div class="flex items-center gap-1"><span>✗</span> Server Slow</div>
+          <div class="flex items-center gap-1"><span>✗</span> No CS ID</div>
+          <div class="flex items-center gap-1"><span>✗</span> Butuh VPN</div>
+        </div>
+      </div>
+      <!-- Pika Labs Card -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl p-4 opacity-70">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-semibold text-slate-400">Pika Labs</span>
+          <span class="text-sm text-slate-500 line-through">$8 (~Rp 128k)</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500">
+          <div class="flex items-center gap-1"><span>✗</span> Bahasa Inggris</div>
+          <div class="flex items-center gap-1"><span>✗</span> Server Slow</div>
+          <div class="flex items-center gap-1"><span>✗</span> No CS ID</div>
+          <div class="flex items-center gap-1"><span>✗</span> Butuh VPN</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop table -->
+    <div class="hidden md:block bg-[#060f0a] border border-[#0e291b] rounded-2xl overflow-hidden">
+      <!-- Table Header -->
+      <div class="grid grid-cols-4 gap-4 p-4 bg-[#010603] border-b border-[#0e291b] text-xs font-bold">
+        <div class="text-slate-400">Tools</div>
+        <div class="text-[#10b981] text-center">AMB Media</div>
+        <div class="text-slate-400 text-center">Runway</div>
+        <div class="text-slate-400 text-center">Pika Labs</div>
+      </div>
+      <!-- Row 1 -->
+      <div class="grid grid-cols-4 gap-4 p-4 border-b border-[#0e291b]/50 items-center text-xs">
+        <div class="text-white font-semibold">Harga/Bulan</div>
+        <div class="text-center"><span class="bg-[#10b981]/20 text-[#10b981] px-3 py-1 rounded-full font-bold">Rp 149.000</span></div>
+        <div class="text-center text-slate-400 line-through">$15 (~Rp 240k)</div>
+        <div class="text-center text-slate-400 line-through">$8 (~Rp 128k)</div>
+      </div>
+      <!-- Row 2 -->
+      <div class="grid grid-cols-4 gap-4 p-4 border-b border-[#0e291b]/50 items-center text-xs">
+        <div class="text-white font-semibold">Bahasa Indonesia</div>
+        <div class="text-center"><span class="text-[#10b981]">✅</span></div>
+        <div class="text-center text-slate-400">❌</div>
+        <div class="text-center text-slate-400">❌</div>
+      </div>
+      <!-- Row 3 -->
+      <div class="grid grid-cols-4 gap-4 p-4 border-b border-[#0e291b]/50 items-center text-xs">
+        <div class="text-white font-semibold">Server Indonesia</div>
+        <div class="text-center"><span class="text-[#10b981]">✅ Fast</span></div>
+        <div class="text-center text-slate-400">❌ Slow</div>
+        <div class="text-center text-slate-400">❌ Slow</div>
+      </div>
+      <!-- Row 4 -->
+      <div class="grid grid-cols-4 gap-4 p-4 border-b border-[#0e291b]/50 items-center text-xs">
+        <div class="text-white font-semibold">CS Bahasa Indonesia</div>
+        <div class="text-center"><span class="text-[#10b981]">✅ 24/7</span></div>
+        <div class="text-center text-slate-400">❌</div>
+        <div class="text-center text-slate-400">❌</div>
+      </div>
+      <!-- Row 5 -->
+      <div class="grid grid-cols-4 gap-4 p-4 items-center text-xs">
+        <div class="text-white font-semibold">Aktivasi Instan</div>
+        <div class="text-center"><span class="text-[#10b981]">✅</span></div>
+        <div class="text-center text-slate-400">Butuh VPN</div>
+        <div class="text-center text-slate-400">Butuh VPN</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-6 sm:mt-8">
+      <div class="inline-flex items-center gap-3 bg-[#10b981]/10 border border-[#10b981]/30 rounded-xl px-4 sm:px-6 py-3 sm:py-4">
+        <span class="text-xl sm:text-2xl">💰</span>
+        <div class="text-left">
+          <div class="text-xs sm:text-sm font-bold text-white">Hemat hingga <span class="text-[#10b981]">Rp 100.000+/bulan</span></div>
+          <div class="text-[9px] sm:text-[10px] text-slate-400">Tanpa VPN, tanpa kartu kredit, tanpa ribet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= WORTH IT CALCULATOR ================= -->
+  <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 border-t border-[#0e291b]">
+    <!-- Custom styling for range input thumbs -->
+    <style>
+      .premium-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+      }
+      .premium-slider::-webkit-slider-runnable-track {
+        background: #0e291b;
+        height: 6px;
+        border-radius: 9999px;
+      }
+      .premium-slider::-moz-range-track {
+        background: #0e291b;
+        height: 6px;
+        border-radius: 9999px;
+      }
+      .premium-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #10b981;
+        cursor: pointer;
+        margin-top: -6px; /* center it on the track */
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+        transition: all 0.15s ease;
+        border: 2px solid #060f0a;
+      }
+      .premium-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+        background: #34d399;
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.9);
+      }
+      .premium-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #10b981;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+        transition: all 0.15s ease;
+        border: 2px solid #060f0a;
+      }
+      .premium-slider::-moz-range-thumb:hover {
+        transform: scale(1.2);
+        background: #34d399;
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.9);
+      }
+    </style>
+
+    <div class="bg-[#060f0a] border border-[#10b981]/30 rounded-3xl p-6 sm:p-8 md:p-10 relative overflow-hidden shadow-[0_0_40px_rgba(16,185,129,0.05)]">
+      <!-- Glow background effect -->
+      <div class="absolute top-0 right-0 w-full max-w-[300px] h-[300px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);"></div>
+      <div class="absolute bottom-0 left-0 w-full max-w-[250px] h-[250px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(16,185,129,0.04) 0%, transparent 70%);"></div>
+
+      <div class="relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-8 sm:mb-12">
+          <span class="text-[10px] sm:text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">INTELLIGENT ROI CALCULATOR</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">Kalkulator Penghematan AMB Media</h2>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">Geser slider di bawah untuk melihat seberapa besar biaya dan waktu yang bisa kamu pangkas setiap bulan dibanding jasa editor konvensional.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Inputs (Col 7) -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-6 bg-[#010603]/60 border border-[#0e291b] p-6 sm:p-8 rounded-2xl">
+            <!-- Slider 1 -->
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <label class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
+                  <span class="text-[#10b981] text-sm">📹</span> Jumlah Konten Video / Bulan
+                </label>
+                <span id="videoCountBadge" class="bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 font-mono font-bold text-xs px-2.5 py-1 rounded-md">20 Video</span>
+              </div>
+              <div class="relative flex items-center py-2">
+                <input type="range" id="calcVideos" min="4" max="100" step="1" value="20" class="w-full premium-slider cursor-pointer focus:outline-none">
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>4 Video</span>
+                <span>50 Video</span>
+                <span>100 Video</span>
+              </div>
+            </div>
+
+            <!-- Slider 2 -->
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <label class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
+                  <span class="text-[#10b981] text-sm">💸</span> Estimasi Biaya Editor / Video
+                </label>
+                <span id="costPerVideoBadge" class="bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 font-mono font-bold text-xs px-2.5 py-1 rounded-md">Rp 100.000</span>
+              </div>
+              <div class="relative flex items-center py-2">
+                <input type="range" id="calcCost" min="25000" max="500000" step="25000" value="100000" class="w-full premium-slider cursor-pointer focus:outline-none">
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                <span>Rp 25rb</span>
+                <span>Rp 250rb</span>
+                <span>Rp 500rb</span>
+              </div>
+            </div>
+
+            <!-- Select Level of Editing Complexity -->
+            <div class="space-y-3">
+              <label class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
+                <span class="text-[#10b981] text-sm">⏳</span> Kompleksitas & Waktu Edit Manual
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setComplexity('simple', 1.5, this)" class="complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#060f0a] border-[#0e291b] text-slate-400 hover:text-white">
+                  Sederhana
+                  <span class="block text-[8px] sm:text-[9px] font-normal text-slate-500 mt-0.5">~1.5 Jam / video</span>
+                </button>
+                <button type="button" onclick="setComplexity('medium', 3.0, this)" class="complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#10b981]/10 border-[#10b981] text-white">
+                  Menengah
+                  <span class="block text-[8px] sm:text-[9px] font-normal text-[#10b981] mt-0.5">~3 Jam / video</span>
+                </button>
+                <button type="button" onclick="setComplexity('hard', 7.0, this)" class="complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#060f0a] border-[#0e291b] text-slate-400 hover:text-white">
+                  Kompleks
+                  <span class="block text-[8px] sm:text-[9px] font-normal text-slate-500 mt-0.5">~7 Jam / video</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Notice Info -->
+            <div class="bg-[#060f0a] border border-[#0e291b] p-4 rounded-2xl flex items-start gap-3">
+              <span class="text-base shrink-0">💡</span>
+              <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+                Rata-rata kreator Indonesia menghabiskan <strong class="text-white">3-4 jam</strong> hanya untuk mengedit 1 video pendek. Dengan AMB Media, AI kami memprosesnya dalam <strong class="text-[#10b981]">kurang dari 5 menit</strong> tanpa PC berspesifikasi dewa!
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Visualized Results (Col 5) -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-gradient-to-b from-[#060f0a] to-[#010603] border border-[#10b981] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-[0_0_30px_rgba(16,185,129,0.1)]">
+            <!-- Subtle diagonal grid pattern -->
+            <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+            <div class="space-y-6 relative z-10">
+              <!-- Expense breakdown -->
+              <div class="space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-400">Biaya Tradisional:</span>
+                  <span id="costTraditionalLabel" class="text-slate-400 font-mono line-through">Rp 2.000.000</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-400">Langganan AMB Media:</span>
+                  <span class="bg-[#10b981]/25 text-[#10b981] px-2.5 py-0.5 rounded font-mono font-bold">Rp 149.000</span>
+                </div>
+                <div class="h-[1px] bg-[#0e291b]"></div>
+              </div>
+
+              <!-- Grand Savings Result -->
+              <div class="text-center py-2">
+                <span class="text-[10px] sm:text-xs text-slate-400 tracking-wider uppercase block mb-1">TOTAL PENGHEMATAN KAMU / BULAN</span>
+                
+                <!-- Flex layout to prevent breaking/wrapping into 2 lines on any viewport -->
+                <div class="flex items-center justify-center gap-1.5 text-[#10b981] font-mono drop-shadow-[0_0_15px_rgba(16,185,129,0.35)]">
+                  <span class="text-xl sm:text-2xl font-bold opacity-80 self-center">Rp</span>
+                  <span id="costSavingsResult" class="text-2xl sm:text-4xl lg:text-3xl xl:text-4xl font-extrabold tracking-tight whitespace-nowrap">1.851.000</span>
+                </div>
+
+                <div class="mt-2.5">
+                  <span id="multiplierResult" class="inline-block bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 text-[10px] font-mono font-bold px-3 py-1 rounded-full whitespace-nowrap">
+                    🔥 13.4x Lebih Hemat!
+                  </span>
+                </div>
+              </div>
+
+              <!-- Time savings results -->
+              <div class="bg-[#010603]/80 border border-[#0e291b] rounded-xl p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-[#10b981]/10 flex items-center justify-center text-xl shrink-0">
+                  ⏳
+                </div>
+                <div>
+                  <div id="timeSavingsResult" class="text-base sm:text-lg font-extrabold text-white font-mono">60 Jam Dihemat</div>
+                  <div class="text-[9px] sm:text-[10px] text-slate-400 leading-tight">Waktu terbebas untuk riset ide, marketing, atau kumpul keluarga.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button inside results card -->
+            <div class="mt-8 relative z-10">
+              <a href="#pricing-section" class="block w-full py-3.5 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-extrabold text-center text-sm rounded-xl shadow-emerald-glow hover:shadow-emerald-glow-strong transition-all duration-300">
+                Pilih Paket & Mulai Berhemat Sekarang →
+              </a>
+              <div class="text-center mt-3">
+                <span class="text-[9px] text-slate-500 font-mono">🔒 Garansi uang kembali 3 hari · Aktivasi Instan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Calculator Logic -->
+    <script>
+      let complexityHoursMultiplier = 3.0; // default medium
+
+      function setComplexity(level, hours, btnElement) {
+        complexityHoursMultiplier = hours;
+        
+        // Reset all buttons styling
+        document.querySelectorAll('.complexity-btn').forEach(btn => {
+          btn.className = "complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#060f0a] border-[#0e291b] text-slate-400 hover:text-white";
+          // reset sub-text colors
+          const subText = btn.querySelector('span');
+          if (subText) subText.className = "block text-[8px] sm:text-[9px] font-normal text-slate-500 mt-0.5";
+        });
+
+        // Set active styling on clicked button
+        btnElement.className = "complexity-btn py-2.5 px-2 rounded-xl text-[10px] sm:text-xs font-bold text-center border transition-all duration-200 bg-[#10b981]/10 border-[#10b981] text-white";
+        const subText = btnElement.querySelector('span');
+        if (subText) subText.className = "block text-[8px] sm:text-[9px] font-normal text-[#10b981] mt-0.5";
+
+        // Recalculate
+        calculateSavings();
+      }
+
+      function calculateSavings() {
+        const videos = parseInt(document.getElementById('calcVideos').value);
+        const costPerVideo = parseInt(document.getElementById('calcCost').value);
+        
+        // Format labels
+        document.getElementById('videoCountBadge').innerText = videos + " Video";
+        document.getElementById('costPerVideoBadge').innerText = formatIDR(costPerVideo);
+
+        // Compute money
+        const costTraditional = videos * costPerVideo;
+        const costAMB = 149000;
+        const moneySaved = Math.max(0, costTraditional - costAMB);
+        const multiplier = costTraditional / costAMB;
+
+        // Compute time
+        const timeSavedHours = Math.round(videos * complexityHoursMultiplier);
+
+        // Update elements
+        document.getElementById('costTraditionalLabel').innerText = formatIDR(costTraditional);
+        document.getElementById('costSavingsResult').innerText = formatNumber(moneySaved);
+        
+        if (multiplier > 1) {
+          document.getElementById('multiplierResult').innerText = "🔥 " + multiplier.toFixed(1) + "x Lebih Hemat!";
+          document.getElementById('multiplierResult').classList.remove('hidden');
+        } else {
+          document.getElementById('multiplierResult').classList.add('hidden');
+        }
+
+        document.getElementById('timeSavingsResult').innerText = timeSavedHours + " Jam Dihemat";
+      }
+
+      function formatIDR(val) {
+        return "Rp " + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function formatNumber(val) {
+        return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      // Add listeners
+      document.addEventListener('DOMContentLoaded', () => {
+        const sliderVideos = document.getElementById('calcVideos');
+        const sliderCost = document.getElementById('calcCost');
+        
+        if (sliderVideos && sliderCost) {
+          sliderVideos.addEventListener('input', calculateSavings);
+          sliderCost.addEventListener('input', calculateSavings);
+          
+          // Initial calculation
+          calculateSavings();
+        }
+      });
+    </script>
+  </section>
+
+
+  <!-- ================= TRUST BADGES & SECURITY ================= -->
+  <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-[#0e291b]">
+    <div class="text-center mb-6 sm:mb-8">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">AMAN & TERPERCAYA</span>
+    </div>
+
+    <!-- Payment methods - horizontal scroll on mobile -->
+    <div class="text-center mb-6">
+      <div class="text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-3">Pembayaran</div>
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold min-w-[44px] text-center">BCA</div>
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold min-w-[44px] text-center">Mandiri</div>
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold min-w-[44px] text-center">BRI</div>
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold min-w-[44px] text-center">BNI</div>
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold min-w-[44px] text-center">QRIS</div>
+        <div class="bg-[#060f0a] border border-[#0e291b] rounded-lg px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold min-w-[44px] text-center">DANA</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[10px] sm:text-xs text-slate-400">
+      <div class="flex items-center gap-1.5">
+        <span class="w-4 sm:w-5 h-4 sm:h-5 rounded-full bg-[#10b981]/20 flex items-center justify-center text-[#10b981] text-[8px] sm:text-[10px]">✓</span>
+        SSL Secure
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-4 sm:w-5 h-4 sm:h-5 rounded-full bg-[#10b981]/20 flex items-center justify-center text-[#10b981] text-[8px] sm:text-[10px]">✓</span>
+        Garansi 3 Hari
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-4 sm:w-5 h-4 sm:h-5 rounded-full bg-[#10b981]/20 flex items-center justify-center text-[#10b981] text-[8px] sm:text-[10px]">✓</span>
+        Verified
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-4 sm:w-5 h-4 sm:h-5 rounded-full bg-[#10b981]/20 flex items-center justify-center text-[#10b981] text-[8px] sm:text-[10px]">✓</span>
+        CS 24/7
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= SCARCITY / LIMITED SLOTS ================= -->
+  <section class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <div class="bg-gradient-to-r from-[#10b981]/10 via-[#10b981]/5 to-[#10b981]/10 border border-[#10b981]/30 rounded-2xl p-5 sm:p-6 md:p-8 text-center">
+      <div class="flex items-center justify-center gap-2 mb-2 sm:mb-3">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        <span class="text-[10px] sm:text-xs font-mono text-red-400 font-bold uppercase tracking-wider">Stok Terbatas</span>
+      </div>
+      <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white mb-2">Hanya <span class="text-[#10b981]">17 Lisensi</span> Tersisa</h3>
+      <p class="text-[11px] sm:text-sm text-slate-400 mb-4">Promo 30% hanya untuk 17 pembeli pertama.</p>
+      <!-- Progress bar -->
+      <div class="max-w-xs mx-auto">
+        <div class="flex justify-between text-[10px] text-slate-500 mb-1">
+          <span>Terjual: 13</span>
+          <span>Sisa: 17</span>
+        </div>
+        <div class="h-2 bg-[#0e291b] rounded-full overflow-hidden">
+          <div class="h-full bg-[#10b981] rounded-full" style="width: 43%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= LIVE SOCIAL PROOF NOTIFICATIONS ================= -->
+  <div id="socialProofNotification" class="fixed bottom-6 left-6 z-50 transform translate-x-[-120%] transition-transform duration-500">
+    <div class="bg-[#060f0a] border border-[#10b981] rounded-xl px-4 py-3 shadow-lg shadow-emerald-glow/20 flex items-center gap-3 max-w-sm">
+      <div class="w-8 h-8 rounded-full bg-[#10b981]/20 flex items-center justify-center text-sm">👤</div>
+      <div>
+        <div class="text-xs text-white font-semibold"><span id="notificationName">Rizky A.</span> baru beli paket <span id="notificationPlan" class="text-[#10b981]">Bulanan</span></div>
+        <div class="text-[10px] text-slate-400 font-mono" id="notificationTime">Baru saja</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AI MODEL SECTION ================= -->
+  <section class="relative z-10 max-w-5xl mx-auto px-6 pb-20">
+    <div class="text-center mb-8">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase">Ditenagai Model AI Terdepan</span>
+      <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Teknologi yang Menggerakkan Kontenmu</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <!-- Seedance 2.0 -->
+      <div class="bg-[#060f0a] border border-[#0e291b] hover:border-[#10b981]/60 rounded-2xl p-6 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">🎬</div>
+          <div>
+            <div class="text-sm font-bold text-white">Seedance 2.0</div>
+            <div class="text-[10px] font-mono text-[#10b981]">Video Generation Engine</div>
+          </div>
+          <span class="ml-auto flex items-center gap-1.5 text-[9px] font-mono font-bold text-[#10b981] bg-[#10b981]/10 border border-[#10b981]/30 px-2 py-1 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse inline-block"></span>AKTIF
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">Model video AI generasi terbaru dengan kemampuan rendering sinematik. Menghasilkan gerakan yang halus, natural, dan berkualitas tinggi hanya dari teks prompt.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Resolusi</div>
+            <div class="text-white font-semibold">Hingga 4K HD</div>
+          </div>
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Durasi</div>
+            <div class="text-white font-semibold">Hingga 15 Detik</div>
+          </div>
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Aspek Rasio</div>
+            <div class="text-white font-semibold">16:9 · 9:16 · 1:1</div>
+          </div>
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Kecepatan</div>
+            <div class="text-white font-semibold">3–7 Menit / Video</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kling Motion Control -->
+      <div class="bg-[#060f0a] border border-[#0e291b] hover:border-[#10b981]/60 rounded-2xl p-6 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">🎮</div>
+          <div>
+            <div class="text-sm font-bold text-white">Kling Motion Control</div>
+            <div class="text-[10px] font-mono text-[#10b981]">Advanced Camera & Motion Engine</div>
+          </div>
+          <span class="ml-auto flex items-center gap-1.5 text-[9px] font-mono font-bold text-[#10b981] bg-[#10b981]/10 border border-[#10b981]/30 px-2 py-1 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse inline-block"></span>AKTIF
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">Model AI yang mampu mengikuti gerakan video referensi secara akurat — gambar bergerak mengikuti pola motion dari video yang kamu upload. Hasil konten terasa natural dan presisi tanpa perlu animasi manual.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Kontrol Kamera</div>
+            <div class="text-white font-semibold">Zoom · Pan · Dolly</div>
+          </div>
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Physics</div>
+            <div class="text-white font-semibold">Natural & Realistis</div>
+          </div>
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Efek</div>
+            <div class="text-white font-semibold">Sinematik Pro</div>
+          </div>
+          <div class="bg-[#010603] rounded-lg px-3 py-2 text-[10px] font-mono">
+            <div class="text-slate-500 mb-0.5">Motion Presisi</div>
+            <div class="text-white font-semibold">Frame-Perfect</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ================= KEY FEATURES SECTION ================= -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 py-24 border-t border-[#0e291b]" id="fitur-section">
+    <div class="mb-16">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">KENAPA KREATOR PILIH KAMI</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight id-features-title">
+        Semua yang Kamu Butuhkan untuk Produksi Konten Lebih Cepat
+      </h2>
+      <p class="text-sm text-slate-400 mt-3 max-w-2xl">Tidak perlu keahlian teknis. Tidak perlu bayar mahal ke luar negeri. Fokus saja pada kreativitasmu.</p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Feature 1 -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/50 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="w-10 h-10 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-[#10b981] mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Video AI Siap dalam Hitungan Detik</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Ketik ide kontenmu, klik generate — video berkualitas sinema langsung jadi. Tidak perlu edit manual, tidak perlu tunggu berjam-jam.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/50 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="w-10 h-10 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-[#10b981] mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Hemat Biaya, Hasil Setara Studio</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Mulai dari Rp 49.000/minggu — jauh lebih hemat dibanding langganan tools luar negeri yang bisa ratusan ribu per bulan. Kualitas tetap premium.
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/50 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="w-10 h-10 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-[#10b981] mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Tidak Pernah Macet atau Down</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Sistem secara otomatis berpindah ke server cadangan jika satu server penuh. Kontenmu tetap diproduksi tanpa gangguan, 24 jam sehari.
+        </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/50 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="w-10 h-10 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-[#10b981] mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Semua Riwayat Konten Tersimpan Otomatis</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Setiap video dan gambar yang kamu generate tersimpan rapi dan bisa diakses kapan saja. Tidak ada hasil yang hilang, semua aman di cloud.
+        </p>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/50 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="w-10 h-10 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-[#10b981] mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Ringan, Cepat, Langsung di Laptopmu</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Aplikasi diinstall langsung di laptopmu — tidak butuh spesifikasi tinggi. Buka, generate, dan download. Sesimpel itu.
+        </p>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/50 transition-all duration-300 hover:shadow-emerald-glow group">
+        <div class="w-10 h-10 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-[#10b981] mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Akun Pribadi, Konten Milikmu Sendiri</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Setiap akun terisolasi penuh — riwayat dan hasil generate kamu tidak bisa dilihat oleh pengguna lain. Privasi total terjamin.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= HOW IT WORKS / SECURITY IMPLEMENTATION ================= -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 py-20 border-t border-[#0e291b]" id="keamanan-section">
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-3xl p-8 md:p-12 shadow-emerald-glow flex flex-col lg:flex-row items-center justify-between gap-10">
+      <div class="max-w-xl">
+        <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">CARA KERJA — SEMUDAH INI</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight mb-4 id-howitworks-title">
+          Dari Install ke Konten Pertama: Kurang dari 5 Menit
+        </h2>
+        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+          Install sekali di laptop, langsung bisa dipakai. Tidak ada setup rumit, tidak ada konfigurasi teknis yang bikin pusing. Desain untuk kreator, bukan programmer.
+        </p>
+        
+        <div class="flex items-center gap-3">
+          <div class="flex -space-x-2">
+            <span class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-[10px] text-[#010603] border border-[#010603]">W7</span>
+            <span class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-[10px] text-[#010603] border border-[#010603]">W10</span>
+            <span class="w-8 h-8 rounded-full bg-emerald-700 flex items-center justify-center font-bold text-[10px] text-[#010603] border border-[#010603]">W11</span>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Tersedia untuk semua versi Windows</span>
+        </div>
+      </div>
+
+      <!-- 4 Stepper grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:max-w-xl">
+        <div class="bg-[#010603] border border-[#0e291b] rounded-xl p-5 hover:border-[#10b981]/30 transition-all">
+          <div class="text-base font-bold font-mono text-[#10b981] mb-2">01</div>
+          <div class="text-xs font-bold text-white mb-1">Beli & Aktifkan Lisensi</div>
+          <div class="text-[10px] text-slate-400 leading-relaxed">Bayar, terima kode aktivasi via WA/email dalam hitungan menit.</div>
+        </div>
+        <div class="bg-[#010603] border border-[#0e291b] rounded-xl p-5 hover:border-[#10b981]/30 transition-all">
+          <div class="text-base font-bold font-mono text-[#10b981] mb-2">02</div>
+          <div class="text-xs font-bold text-white mb-1">Install di Laptopmu</div>
+          <div class="text-[10px] text-slate-400 leading-relaxed">Download installer EXE/DMG, install seperti biasa, selesai.</div>
+        </div>
+        <div class="bg-[#010603] border border-[#0e291b] rounded-xl p-5 hover:border-[#10b981]/30 transition-all">
+          <div class="text-base font-bold font-mono text-[#10b981] mb-2">03</div>
+          <div class="text-xs font-bold text-white mb-1">Ketik Prompt Kontenmu</div>
+          <div class="text-[10px] text-slate-400 leading-relaxed">Deskripsikan video atau gambar yang kamu mau — dalam bahasa Indonesia sekalipun.</div>
+        </div>
+        <div class="bg-[#010603] border border-[#0e291b] rounded-xl p-5 hover:border-[#10b981]/30 transition-all">
+          <div class="text-base font-bold font-mono text-[#10b981] mb-2">04</div>
+          <div class="text-xs font-bold text-white mb-1">Download & Upload ke Sosmed</div>
+          <div class="text-[10px] text-slate-400 leading-relaxed">Hasil siap pakai. Download, posting ke TikTok/YouTube/IG, dan mulai viral.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= SUBSCRIPTION PRICING SECTION ================= -->
+  <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 md:py-24 border-t border-[#0e291b] text-center" id="pricing-section">
+    <div class="mb-8 sm:mb-14">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">PILIH PAKETMU</span>
+      <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-4">
+        Harga Terjangkau, Konten Tak Terbatas
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Tidak ada biaya tersembunyi. Bayar, aktifkan, langsung buat konten.
+      </p>
+    </div>
+
+    <!-- Pricing Cards Grid - stacked on mobile -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 max-w-4xl mx-auto">
+      <!-- Card 1: Weekly -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-[#10b981]/40 transition-all text-left flex flex-col justify-between lg:min-h-[500px]">
+        <div>
+          <div class="text-[10px] sm:text-xs font-bold font-mono text-[#10b981] tracking-widest uppercase mb-2 sm:mb-3">COBA DULU — WEEKLY</div>
+          <!-- Price row -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap mb-1">
+            <span class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white whitespace-nowrap">Rp 49.000</span>
+            <span class="text-slate-400 font-medium text-[10px] sm:text-xs font-mono">/ Minggu</span>
+          </div>
+          <!-- Discount row -->
+          <div class="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-5">
+            <span class="text-slate-500 line-through text-[10px] sm:text-sm font-mono">Rp 69.000</span>
+            <span class="bg-[#10b981]/20 text-[#10b981] text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-[#10b981]/30 whitespace-nowrap">HEMAT 30%</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 mb-4 sm:mb-6 leading-relaxed">
+            Ideal untuk kreator yang baru mau coba. Tidak perlu komitmen panjang.
+          </p>
+
+          <div class="h-[1px] bg-[#0e291b] mb-4 sm:mb-6"></div>
+
+          <ul class="space-y-2 sm:space-y-3.5 text-[11px] sm:text-xs text-slate-300">
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Generate video & gambar AI tanpa batas</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Kualitas sinema — cocok untuk TikTok & Reels</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>1 perangkat, akunmu tidak bisa dipakai orang lain</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Riwayat konten tersimpan otomatis</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Aktivasi instan setelah pembayaran</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>CS siap bantu via WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="mt-4 sm:mt-6 lg:mt-8">
+          <button onclick="triggerCheckout('weekly')" class="w-full py-3 sm:py-3.5 rounded-lg sm:rounded-xl border border-[#10b981] bg-[#010603] text-xs sm:text-sm font-semibold text-[#10b981] hover:bg-[#10b981]/15 transition-all duration-300 text-center cursor-pointer">
+            Coba 7 Hari →
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Monthly (Highlighted) -->
+      <div class="bg-[#060f0a] border-2 border-[#10b981] rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-[#10b981] transition-all text-left flex flex-col justify-between relative lg:min-h-[500px] shadow-emerald-glow">
+        <!-- Recomended ribbon -->
+        <div class="absolute -top-3 right-4 sm:right-6 bg-[#10b981] text-[#010603] font-bold font-mono text-[8px] sm:text-[9px] px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full tracking-wider uppercase shadow-md shadow-emerald-glow/20">
+          REKOMENDASI
+        </div>
+
+        <div>
+          <div class="text-[10px] sm:text-xs font-bold font-mono text-[#10b981] tracking-widest uppercase mb-2 sm:mb-3">PALING POPULER — BULANAN</div>
+          <!-- Price row -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap mb-1">
+            <span class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white whitespace-nowrap">Rp 149.000</span>
+            <span class="text-slate-400 font-medium text-[10px] sm:text-xs font-mono">/ Bulan</span>
+          </div>
+          <!-- Discount row -->
+          <div class="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-5">
+            <span class="text-slate-500 line-through text-[10px] sm:text-sm font-mono">Rp 219.000</span>
+            <span class="bg-[#10b981]/20 text-[#10b981] text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-[#10b981]/30 whitespace-nowrap">HEMAT 32%</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 mb-4 sm:mb-6 leading-relaxed">
+            Untuk kreator serius yang butuh konten konsisten setiap hari.
+          </p>
+
+          <div class="h-[1px] bg-[#0e291b] mb-4 sm:mb-6"></div>
+
+          <ul class="space-y-2 sm:space-y-3.5 text-[11px] sm:text-xs text-slate-300">
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Semua keuntungan paket Mingguan</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>30 hari penuh — produksi setiap hari</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>3 pilihan engine AI — kualitas variatif</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Antrian render diprioritaskan</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Akses grup komunitas eksklusif</li>
+            <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981] shrink-0 mt-0.5"></span>Update fitur terbaru gratis</li>
+          </ul>
+        </div>
+
+        <div class="mt-4 sm:mt-6 lg:mt-8">
+          <button onclick="triggerCheckout('monthly')" class="w-full py-3 sm:py-3.5 rounded-lg sm:rounded-xl bg-[#10b981] hover:bg-emerald-400 text-[#010603] text-xs sm:text-sm font-bold transition-all duration-300 text-center shadow-emerald-glow/30 cursor-pointer">
+            Mulai 30 Hari →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= TRUST SIGNALS / CLIENT TESTIMONIALS ================= -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 py-20 border-t border-[#0e291b] text-center" id="testimoni-section">
+    <div class="mb-14">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">KATA MEREKA YANG SUDAH PAKAI</span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+        Feedback dari Pengguna Awal Kami
+      </h2>
+    </div>
+
+    <!-- Review Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-6xl mx-auto">
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/25 transition-all">
+        <div class="text-amber-500 font-bold text-xs mb-3 font-mono">⭐⭐⭐⭐⭐</div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+          "Baru coba beberapa hari, hasilnya udah lumayan bagus buat thumbnail. Prosesnya lebih cepat dari yang gue bayangin. Recommended buat yang mau mulai bikin konten AI."
+        </p>
+        <div class="font-bold text-sm text-white">Rizky A.</div>
+        <div class="text-[10px] text-[#10b981] font-medium font-mono mt-0.5">YouTuber · Early User</div>
+      </div>
+
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/25 transition-all">
+        <div class="text-amber-500 font-bold text-xs mb-3 font-mono">⭐⭐⭐⭐⭐</div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+          "Harganya terjangkau dibanding tools luar negeri yang gue pakai sebelumnya. Kualitas gambar AI-nya cukup memuaskan untuk kebutuhan konten sehari-hari."
+        </p>
+        <div class="font-bold text-sm text-white">Dinda S.</div>
+        <div class="text-[10px] text-[#10b981] font-medium font-mono mt-0.5">Konten Kreator · Beta Tester</div>
+      </div>
+
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-2xl p-6 hover:border-[#10b981]/25 transition-all">
+        <div class="text-amber-500 font-bold text-xs mb-3 font-mono">⭐⭐⭐⭐⭐</div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+          "CS-nya cepat respons waktu gue ada pertanyaan setup awal. Tools-nya straightforward, nggak perlu skill teknis. Cocok buat yang baru mau nyoba AI untuk konten."
+        </p>
+        <div class="font-bold text-sm text-white">Budi H.</div>
+        <div class="text-[10px] text-[#10b981] font-medium font-mono mt-0.5">Pemilik Bisnis Online · Jakarta</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FAQ SECTION ================= -->
+  <section class="relative z-10 max-w-4xl mx-auto px-6 py-24 border-t border-[#0e291b]" id="faq-section">
+    <div class="text-center mb-14">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-2">PERTANYAAN UMUM</span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Yang Sering Ditanyakan</h2>
+    </div>
+    <div class="space-y-3" id="faqList">
+      <!-- FAQ Item -->
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden faq-item">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white hover:text-[#10b981] transition-colors cursor-pointer">
+          <span>Seberapa cepat hasil video & gambar AI-nya?</span>
+          <span class="text-[#10b981] font-mono text-lg faq-icon">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-xs text-slate-400 leading-relaxed border-t border-[#0e291b] pt-4">
+          Rata-rata waktu generate video adalah 8–20 detik tergantung durasi dan kompleksitas prompt. Untuk gambar, biasanya selesai dalam 3–8 detik. Semua proses berjalan di server cloud kami, jadi tidak membebani laptop atau PC kamu sama sekali.
+        </div>
+      </div>
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden faq-item">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white hover:text-[#10b981] transition-colors cursor-pointer">
+          <span>Bagaimana cara melakukan pembayaran?</span>
+          <span class="text-[#10b981] font-mono text-lg faq-icon">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-xs text-slate-400 leading-relaxed border-t border-[#0e291b] pt-4">
+          Pembayaran bisa dilakukan via Transfer Bank (BCA, Mandiri, BRI, BNI), QRIS (semua e-wallet), dan Dana/GoPay/OVO. Setelah pembayaran terkonfirmasi, lisensi dikirim otomatis dalam 1–5 menit ke WhatsApp/email Anda.
+        </div>
+      </div>
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden faq-item">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white hover:text-[#10b981] transition-colors cursor-pointer">
+          <span>Apakah ada garansi refund jika tidak puas?</span>
+          <span class="text-[#10b981] font-mono text-lg faq-icon">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-xs text-slate-400 leading-relaxed border-t border-[#0e291b] pt-4">
+          Ya! Kami memberikan garansi uang kembali 3 hari (72 jam) sejak pembelian jika software tidak berjalan sesuai deskripsi. Cukup hubungi CS kami via WhatsApp dengan bukti pembelian.
+        </div>
+      </div>
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden faq-item">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white hover:text-[#10b981] transition-colors cursor-pointer">
+          <span>Apakah bisa digunakan di lebih dari 1 perangkat?</span>
+          <span class="text-[#10b981] font-mono text-lg faq-icon">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-xs text-slate-400 leading-relaxed border-t border-[#0e291b] pt-4">
+          Satu lisensi berlaku untuk 1 perangkat aktif. Jika kamu ganti laptop atau reinstall, cukup hubungi CS kami via WhatsApp untuk pindah aktivasi — gratis, prosesnya cepat.
+        </div>
+      </div>
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden faq-item">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white hover:text-[#10b981] transition-colors cursor-pointer">
+          <span>Software ini support OS apa saja?</span>
+          <span class="text-[#10b981] font-mono text-lg faq-icon">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-xs text-slate-400 leading-relaxed border-t border-[#0e291b] pt-4">
+          Saat ini mendukung semua versi Windows (64-bit). Minimal RAM 4GB, koneksi internet stabil wajib untuk proses generate.
+        </div>
+      </div>
+      <div class="bg-[#060f0a] border border-[#0e291b] rounded-xl overflow-hidden faq-item">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-semibold text-white hover:text-[#10b981] transition-colors cursor-pointer">
+          <span>Apakah lisensi bisa diperpanjang setelah expired?</span>
+          <span class="text-[#10b981] font-mono text-lg faq-icon">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-xs text-slate-400 leading-relaxed border-t border-[#0e291b] pt-4">
+          Tentu! Perpanjangan lisensi bisa dilakukan kapan saja sebelum atau sesudah expired dengan harga yang sama. Pengguna lama bahkan mendapat harga loyalitas spesial jika perpanjang sebelum masa aktif habis.
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= WHATSAPP / CONTACT CTA SECTION ================= -->
+  <section class="relative z-10 max-w-7xl mx-auto px-6 py-16 border-t border-[#0e291b]">
+    <div class="bg-[#060f0a] border border-[#0e291b] rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div>
+        <div class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase mb-2">MASIH RAGU?</div>
+        <h2 class="text-2xl font-extrabold text-white mb-2">Tanya dulu, beli belakangan.</h2>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-lg">CS kami adalah sesama kreator konten yang paham kebutuhan kamu. Tanya soal hasil video, cara install, atau minta lihat contoh output — semua bisa.</p>
+        <div class="mt-4 flex flex-wrap gap-3 text-xs text-slate-400 font-mono">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#10b981]"></span> Respons &lt; 5 menit</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#10b981]"></span> 09.00–22.00 WIB</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#10b981]"></span> Garansi 3 Hari</span>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <a href="https://wa.me/6281227717763?text=Halo%2C%20saya%20ingin%20tanya%20tentang%20produk%20AMB%20Media%20AI" target="_blank" class="flex items-center justify-center gap-3 px-6 py-4 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold rounded-xl transition-all duration-300 shadow-lg text-sm w-full sm:w-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat WhatsApp CS
+        </a>
+        <a href="#pricing-section" class="flex items-center justify-center gap-2 px-6 py-4 border border-[#10b981] text-[#10b981] hover:bg-[#10b981]/10 font-bold rounded-xl transition-all duration-300 text-sm">
+          🛒 Langsung Beli Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FINAL CTA SECTION ================= -->
+  <section class="relative z-10 max-w-5xl mx-auto px-6 py-24 text-center border-t border-[#0e291b]">
+    <!-- Ambient glow behind CTA -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="w-full max-w-[600px] h-[300px]" style="background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%);"></div>
+    </div>
+    <div class="relative z-10">
+      <span class="text-xs font-mono text-[#10b981] font-bold tracking-widest uppercase block mb-4">WAKTUNYA LEVEL UP</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+        Kreator lain sudah mulai.<br>Kapan giliranmu?
+      </h2>
+      <p class="text-slate-400 text-base mb-10 max-w-2xl mx-auto leading-relaxed">
+        Setiap hari tanpa alat yang tepat adalah hari yang terbuang. Mulai produksi konten AI berkualitas hari ini — harga promo tidak berlaku selamanya.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+        <a href="#pricing-section" class="w-full sm:w-auto px-10 py-4 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-base rounded-xl shadow-emerald-glow hover:shadow-emerald-glow-strong transition-all duration-300 transform hover:-translate-y-0.5">
+          Mulai Buat Konten — Dari Rp 49.000
+        </a>
+        <a href="https://wa.me/6281227717763" target="_blank" class="w-full sm:w-auto px-10 py-4 bg-[#010603] border border-[#0e291b] hover:border-[#10b981]/50 text-white font-semibold text-base rounded-xl transition-all duration-300 text-center">
+          Chat CS Dulu →
+        </a>
+      </div>
+      <!-- Trust badges -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-mono">
+        <span class="flex items-center gap-1.5">🔒 Pembayaran 100% Aman</span>
+        <span class="flex items-center gap-1.5">✅ Garansi Uang Kembali 3 Hari</span>
+        <span class="flex items-center gap-1.5">⚡ Aktivasi Instan</span>
+        <span class="flex items-center gap-1.5">🛡️ Akun Terlindungi</span>
+        <span class="flex items-center gap-1.5">💬 CS Responsif 24 Jam</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="relative z-10 bg-[#060f0a] border-t border-[#0e291b] pt-16 pb-12 transition-theme">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+      <!-- Col 1 -->
+      <div class="md:col-span-4">
+        <div class="text-xl font-extrabold text-white mb-4 tracking-tight transition-theme id-footer-brand">AMB Media</div>
+        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+          Tools AI video & gambar terpercaya untuk kreator konten Indonesia. Buat konten viral lebih cepat, lebih hemat, tanpa keahlian teknis.
+        </p>
+        <div class="text-[11px] font-mono text-slate-500">
+          © 2026 All rights reserved.
+        </div>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="md:col-span-3">
+        <div class="text-xs font-bold text-[#10b981] font-mono tracking-wider mb-4 uppercase">MENU UTAMA</div>
+        <ul class="space-y-3 text-xs text-slate-400">
+          <li><a href="#fitur-section" class="hover:text-white transition-colors">Kenapa Pilih Kami</a></li>
+          <li><a href="#keamanan-section" class="hover:text-white transition-colors">Cara Kerja</a></li>
+          <li><a href="#pricing-section" class="hover:text-white transition-colors">Harga</a></li>
+          <li><a href="#demo-section" class="hover:text-white transition-colors">Lihat Demo</a></li>
+          <li><a href="#faq-section" class="hover:text-white transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="md:col-span-3">
+        <div class="text-xs font-bold text-[#10b981] font-mono tracking-wider mb-4 uppercase">COCOK UNTUK</div>
+        <ul class="space-y-3 text-xs text-slate-400">
+          <li>YouTuber & Konten Edukasi</li>
+          <li>Creator TikTok & Reels</li>
+          <li>Pemilik Bisnis Online</li>
+          <li>Freelancer Konten Digital</li>
+        </ul>
+      </div>
+
+      <!-- Col 4 -->
+      <div class="md:col-span-2">
+        <div class="text-xs font-bold text-[#10b981] font-mono tracking-wider mb-4 uppercase">HUBUNGI KAMI</div>
+        <ul class="space-y-3 text-xs text-slate-400">
+          <li><a href="#" class="hover:text-white transition-colors">WhatsApp CS</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Telegram Komunitas</a></li>
+          <li><a href="#faq-section" class="hover:text-white transition-colors">Pertanyaan Umum</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Final Commercial banner inside footer -->
+    <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-[#0e291b] text-center text-[11px] text-slate-500 leading-relaxed">
+      Dibuat dengan sepenuh hati untuk kreator konten Indonesia 🇮🇩 · Buat lebih banyak, lebih cepat, lebih hemat.
+    </div>
+  </footer>
+
+
+  <!-- ================= INLINE CORE PREVIEW INTERACTIVE SCRIPTS ================= -->
+  <script>
+    // Theme palette (Emerald fixed)
+    const themes = {
+      emerald: {
+        bodyBg: '#010603',
+        cardBg: '#060f0a',
+        accent: '#10b981',
+        accentGlow: 'rgba(16, 185, 129, 0.15)',
+        textLight: '#f8fafc',
+        textMuted: '#94a3b8',
+        border: '#0e291b',
+        buttonText: '#010603',
+        glowStyle: 'shadow-emerald-glow',
+        glowStyleStrong: 'shadow-emerald-glow-strong'
+      }
+    };
+
+    const activeThemeKey = 'emerald';
+
+
+
+    // Mockup tab switching (Simulation only)
+    let currentMockupTab = 'video';
+    function switchMockupTab(tab) {
+      currentMockupTab = tab;
+      const t = themes[activeThemeKey];
+      
+      const tabVideoBtn = document.getElementById('tab-mock-video');
+      const tabImageBtn = document.getElementById('tab-mock-image');
+      const promptLabel = document.getElementById('mockPromptLabel');
+      const promptInput = document.getElementById('mockPromptVal');
+      const modelName = document.getElementById('mockModelName');
+      
+      // Reset styles
+      tabVideoBtn.className = "w-full text-left py-2 px-3 rounded-md text-xs font-medium text-slate-400 hover:text-white hover:bg-[#0e291b] flex items-center gap-2 transition-all";
+      tabVideoBtn.style.backgroundColor = 'transparent';
+      tabVideoBtn.style.color = '#94a3b8';
+      
+      tabImageBtn.className = "w-full text-left py-2 px-3 rounded-md text-xs font-medium text-slate-400 hover:text-white hover:bg-[#0e291b] flex items-center gap-2 transition-all";
+      tabImageBtn.style.backgroundColor = 'transparent';
+      tabImageBtn.style.color = '#94a3b8';
+
+      if (tab === 'video') {
+        tabVideoBtn.style.backgroundColor = t.accent;
+        tabVideoBtn.style.color = t.buttonText;
+        tabVideoBtn.className = "w-full text-left py-2 px-3 rounded-md text-xs font-semibold flex items-center gap-2 transition-all";
+        
+        promptLabel.innerText = "Prompt Video Dola:";
+        promptInput.value = "Cinematic drone shot of futuristic cyberpunk city with flying neon vehicles, raining night...";
+        modelName.innerText = "Dola-Seedance v2.0 (High Resolution)";
+      } else {
+        tabImageBtn.style.backgroundColor = t.accent;
+        tabImageBtn.style.color = t.buttonText;
+        tabImageBtn.className = "w-full text-left py-2 px-3 rounded-md text-xs font-semibold flex items-center gap-2 transition-all";
+        
+        promptLabel.innerText = "Prompt Gambar Dola:";
+        promptInput.value = "Close-up portrait of cyberpunk woman with glowing holographic specs, neon reflections...";
+        modelName.innerText = "Dola-Fluence-v2 (Ultra Realistic)";
+      }
+      
+      sendToast(`Pindah ke tab mockup: ${tab.toUpperCase()}`, 'info');
+    }
+
+    // Mockup engine switcher
+    function selectMockupEngine(engine) {
+      const byteplus = document.getElementById('eng-mock-byteplus');
+      const dola = document.getElementById('eng-mock-dola');
+      const weavy = document.getElementById('eng-mock-weavy');
+      const t = themes[activeThemeKey];
+
+      // Reset
+      [byteplus, dola, weavy].forEach(el => {
+        el.className = "py-2 px-1 rounded-lg text-[10px] font-bold text-center border border-[#0e291b] bg-[#060f0a] text-slate-400 hover:text-white transition-all";
+        el.style.borderColor = t.border;
+        el.style.backgroundColor = t.cardBg;
+        el.style.color = t.textMuted;
+      });
+
+      let targetEl = dola;
+      let model = 'Dola';
+      let fullModel = 'Dola-Seedance v2.0 (High Resolution)';
+      let accName = 'Dola_Agency_Primary';
+      let quota = '3,420 KB / 5,000 KB';
+      
+      if (engine === 'byteplus') {
+        targetEl = byteplus;
+        model = 'BytePlus';
+        fullModel = 'BytePlus-Animate-x4 (Hyper Dynamic)';
+        accName = 'BytePlus_Enterprise_Shared';
+        quota = '12,501 KB / 20,000 KB';
+      } else if (engine === 'weavy') {
+        targetEl = weavy;
+        model = 'Weavy';
+        fullModel = 'Weavy-Symphony-Audio (Stereo Loop)';
+        accName = 'Weavy_Core_Client_Active';
+        quota = '1,090 KB / 3,000 KB';
+      }
+
+      targetEl.className = "py-2 px-1 rounded-lg text-[10px] font-bold text-center border text-white transition-all";
+      targetEl.style.borderColor = t.accent;
+      targetEl.style.backgroundColor = t.accentGlow;
+      targetEl.style.color = '#ffffff';
+
+      // Update text in dashboard config
+      document.getElementById('mockModelName').innerText = fullModel;
+      document.getElementById('mockAccountName').innerText = accName;
+      document.getElementById('mockQuota').innerText = quota;
+
+      const pLabel = document.getElementById('mockPromptLabel');
+      pLabel.innerText = `Prompt ${currentMockupTab === 'video' ? 'Video' : 'Gambar'} ${model}:`;
+
+      sendToast(`Engine generator diubah ke: ${model}`, 'info');
+    }
+
+    // Generate toast notifications
+    function sendToast(msg, type) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      
+      toast.className = "bg-[#060f0a]/90 backdrop-blur-md border border-[#0e291b] text-white p-4 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-x-12 opacity-0 pointer-events-auto";
+      if (type === 'success') {
+        toast.style.borderColor = '#10b981';
+      }
+      
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-${type === 'success' ? 'emerald' : 'blue'}-500 inline-block animate-pulse"></span>
+        <div class="flex-1 text-xs font-semibold">${msg}</div>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white font-mono font-bold text-[10px]">✕</button>
+      `;
+      
+      container.appendChild(toast);
+      
+      // Animation entry
+      setTimeout(() => {
+        toast.classList.remove('translate-x-12', 'opacity-0');
+      }, 50);
+
+      // Self destroy
+      setTimeout(() => {
+        toast.classList.add('translate-x-12', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 4500);
+    }
+
+    // Simulate task generator inside mockup list
+    let taskIdCounter = 938175;
+    function runSimulatedGenerate() {
+      const promptText = document.getElementById('mockPromptVal').value.trim();
+      const historyList = document.getElementById('mockHistoryList');
+      const t = themes[activeThemeKey];
+
+      if (!promptText) {
+        sendToast("Harap isi prompt generate terlebih dahulu!", "error");
+        return;
+      }
+
+      sendToast("⏱️ Memulai simulasi rendering server...", "info");
+
+      // Add a pending task item in history list
+      const currentTaskId = taskIdCounter++;
+      const taskDiv = document.createElement('div');
+      taskDiv.className = "bg-[#010603] border border-[#0e291b] rounded px-3 py-1.5 flex items-center justify-between text-[10px] font-mono animate-pulse";
+      taskDiv.id = `sim-task-${currentTaskId}`;
+      
+      let engineName = 'Dola';
+      if (document.getElementById('eng-mock-byteplus').style.borderColor === t.accent) {
+        engineName = 'BytePlus';
+      } else if (document.getElementById('eng-mock-weavy').style.borderColor === t.accent) {
+        engineName = 'Weavy';
+      }
+
+      taskDiv.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-slate-400 font-bold">#task_${currentTaskId}</span>
+          <span class="text-slate-400 italic truncate max-w-[200px] sm:max-w-xs">Rendering video...</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-slate-400 font-semibold bg-[#060f0a] px-1.5 py-0.5 rounded">${engineName}</span>
+          <span class="text-amber-500 font-bold">In Progress</span>
+        </div>
+      `;
+
+      historyList.insertBefore(taskDiv, historyList.firstChild);
+
+      // Complete in 2.5 seconds
+      setTimeout(() => {
+        const completeTask = document.getElementById(`sim-task-${currentTaskId}`);
+        if (completeTask) {
+          completeTask.classList.remove('animate-pulse');
+          completeTask.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="text-[#10b981] font-bold">#task_${currentTaskId}</span>
+              <span class="text-slate-300 truncate max-w-[200px] sm:max-w-xs">${promptText}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-slate-400 font-semibold bg-[#060f0a] px-1.5 py-0.5 rounded">${engineName}</span>
+              <span class="text-emerald-500 font-bold">Succeeded (8s)</span>
+            </div>
+          `;
+          completeTask.style.borderColor = '#10b981';
+          sendToast(`🎉 Task #task_${currentTaskId} berhasil diselesaikan & disinkronisasi ke Google Sheets!`, "success");
+        }
+      }, 2500);
+    }
+
+    // Interactive button triggers
+    function triggerCheckout(plan) {
+      // Redirect to order form with package parameter
+      window.location.href = `order-form.html?paket=${plan}`;
+    }
+
+    function triggerMockupAlert(menuName) {
+      sendToast(`💡 Pada rilis nyata aplikasi, modul ${menuName} akan dibuka secara instan.`, 'info');
+    }
+    // ===== FAQ ACCORDION =====
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = !answer.classList.contains('hidden');
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+      if (!isOpen) {
+        answer.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    }
+
+    // ===== MOBILE MENU =====
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // ===== LIVE SOCIAL PROOF NOTIFICATION =====
+    const names = ['Andi S.', 'Dinda M.', 'Budi H.', 'Rizky A.', 'Sarah W.', 'Fajar N.', 'Maya L.', 'Diki K.', 'Nadia R.', 'Galang P.', 'Yuni T.', 'Hendra W.'];
+    const plans = ['Bulanan', 'Mingguan', 'Bulanan', 'Bulanan', 'Mingguan'];
+    const places = ['Jakarta', 'Bandung', 'Surabaya', 'Yogyakarta', 'Medan', 'Makassar', 'Semarang', 'Palembang', 'Denpasar', 'Malang'];
+
+    function showSocialProofNotification() {
+      const notif = document.getElementById('socialProofNotification');
+      const nameEl = document.getElementById('notificationName');
+      const planEl = document.getElementById('notificationPlan');
+      const timeEl = document.getElementById('notificationTime');
+
+      const name = names[Math.floor(Math.random() * names.length)];
+      const plan = plans[Math.floor(Math.random() * plans.length)];
+      const place = places[Math.floor(Math.random() * places.length)];
+
+      nameEl.textContent = name;
+      planEl.textContent = plan;
+      timeEl.textContent = `${place} • Baru saja`;
+
+      notif.classList.remove('translate-x-[-120%]');
+      notif.classList.add('translate-x-0');
+
+      setTimeout(() => {
+        notif.classList.remove('translate-x-0');
+        notif.classList.add('translate-x-[-120%]');
+      }, 5000);
+    }
+
+    // Show first notification after 8 seconds, then random interval
+    setTimeout(() => {
+      showSocialProofNotification();
+      setInterval(() => {
+        showSocialProofNotification();
+      }, 15000 + Math.random() * 20000);
+    }, 8000);
+
+
+    // ===== COUNTDOWN TIMER (12 jam dari load) =====
+    (function() {
+      let endTime;
+      try {
+        const stored = localStorage.getItem('promoEnd');
+        const storedTime = stored ? parseInt(stored) : 0;
+        // Jika waktu sudah lewat, generate waktu baru
+        if (storedTime && storedTime > Date.now()) {
+          endTime = storedTime;
+        } else {
+          endTime = Date.now() + 12*3600000;
+        }
+        localStorage.setItem('promoEnd', endTime);
+      } catch(e) {
+        endTime = Date.now() + 12*3600000;
+      }
+      function tick() {
+        const diff = Math.max(0, endTime - Date.now());
+        const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+        document.getElementById('countdown-hours').textContent = String(h).padStart(2,'0');
+        document.getElementById('countdown-mins').textContent = String(m).padStart(2,'0');
+        document.getElementById('countdown-secs').textContent = String(s).padStart(2,'0');
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+
+	    // ===== EXIT INTENT POPUP =====
+	    let exitIntentShown = sessionStorage.getItem('exitIntentShown');
+
+	    function showExitPopup() {
+	      if (exitIntentShown) return;
+	      const popup = document.getElementById('exitIntentPopup');
+	      if (popup) {
+	        popup.classList.remove('hidden');
+	        popup.classList.add('flex');
+	        exitIntentShown = true;
+	        sessionStorage.setItem('exitIntentShown', 'true');
+	      }
+	    }
+
+	    function closeExitPopup() {
+	      const popup = document.getElementById('exitIntentPopup');
+	      if (popup) {
+	        popup.classList.add('hidden');
+	        popup.classList.remove('flex');
+	      }
+	    }
+
+	    document.addEventListener('mouseout', (e) => {
+	      if (!e.toElement && !e.relatedTarget) {
+	        setTimeout(showExitPopup, 100);
+	      }
+	    });
+
+	    let interactionCount = 0;
+	    document.addEventListener('click', () => { interactionCount++; });
+	    setTimeout(() => {
+	      if (interactionCount < 3) { showExitPopup(); }
+	    }, 30000);
+
+	    function updatePopupCountdown() {
+	      const h = document.getElementById('popupCountdownHours');
+	      const m = document.getElementById('popupCountdownMins');
+	      const s = document.getElementById('popupCountdownSecs');
+	      const mainH = document.getElementById('countdown-hours');
+	      const mainM = document.getElementById('countdown-mins');
+	      const mainS = document.getElementById('countdown-secs');
+	      if (h && mainH) {
+	        h.textContent = mainH.textContent;
+	        m.textContent = mainM.textContent;
+	        s.textContent = mainS.textContent;
+	      }
+	    }
+	    setInterval(updatePopupCountdown, 1000);
+	    updatePopupCountdown();
+
+	  </script>
+
+	  <script src="js/api-client.js?v=20260629_jsonp_v2"></script>
+	  <script>
+	    // Dynamic Landing Video Controller
+	    let activeLandingYoutubeId = "v6_rLWeR2U8"; // Default fallback YouTube video ID
+
+	    function extractYouTubeId(url) {
+	      if (!url) return null;
+	      url = String(url).trim();
+	      
+	      // Try shorts format
+	      const shortsMatch = url.match(/\/shorts\/([a-zA-Z0-9_-]{11})/);
+	      if (shortsMatch) return shortsMatch[1];
+	      
+	      // Try embed format
+	      const embedMatch = url.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+	      if (embedMatch) return embedMatch[1];
+	      
+	      // Try standard watch?v= format
+	      const vMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+	      if (vMatch) return vMatch[1];
+	      
+	      // Try youtu.be/ format
+	      const shortUrlMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+	      if (shortUrlMatch) return shortUrlMatch[1];
+	      
+	      // Fallback regex match
+	      const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+	      const match = url.match(regex);
+	      return match ? match[1] : null;
+	    }
+
+	    function playLandingVideo() {
+	      const wrapper = document.getElementById('landingVideoWrapper');
+	      if (wrapper && activeLandingYoutubeId) {
+	        wrapper.removeAttribute('onclick'); // prevent double play trigger
+	        wrapper.innerHTML = `
+	          <iframe 
+	            src="https://www.youtube.com/embed/${activeLandingYoutubeId}?autoplay=1&rel=0" 
+	            title="Video Landing Page" 
+	            frameborder="0" 
+	            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+	            allowfullscreen 
+	            class="w-full h-full absolute inset-0 rounded-lg sm:rounded-xl">
+	          </iframe>
+	        `;
+	      }
+	    }
+
+	    async function loadLandingSettings() {
+	      try {
+	        if (typeof api !== 'undefined' && typeof api.getSettings === 'function') {
+	          const result = await api.getSettings();
+	          if (result && result.success && result.data && result.data.landing_youtube_link) {
+	            const id = extractYouTubeId(result.data.landing_youtube_link);
+	            if (id) {
+	              activeLandingYoutubeId = id;
+	              console.log('[Landing Page] Custom YouTube Video ID loaded:', activeLandingYoutubeId);
+	              const img = document.getElementById('landingVideoThumbnail');
+	              if (img) {
+	                img.onerror = function() {
+	                  this.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+	                  this.onerror = null;
+	                };
+	                img.src = `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+	              }
+	            }
+	          }
+	        }
+	      } catch (e) {
+	        console.error('[Landing Page] Error loading settings:', e);
+	      }
+	    }
+
+	    // Load custom settings on init
+	    document.addEventListener('DOMContentLoaded', loadLandingSettings);
+	  </script>
+
+	  <!-- EXIT INTENT POPUP -->
+	  <div id="exitIntentPopup" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);">
+	    <div class="bg-[#060f0a] border border-[#10b981] rounded-2xl p-6 sm:p-8 max-w-md w-full relative shadow-2xl shadow-emerald-500/20">
+	      <button onclick="closeExitPopup()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+	        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+	      </button>
+	      <div class="text-center">
+	        <div class="text-4xl mb-4">😱</div>
+	        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Tunggu Dulu!</h3>
+	        <p class="text-sm text-slate-400 mb-4">Jangan pergi dulu! Promo spesial ini terbatas untuk 17 pembeli pertama.</p>
+	        <div class="bg-[#010603] border border-[#10b981]/30 rounded-xl p-4 mb-6">
+	          <div class="text-xs text-slate-500 mb-1">Diskon spesial untuk kamu:</div>
+	          <div class="text-2xl font-extrabold text-[#10b981] mb-2">HEMAT 30%</div>
+	          <div class="text-sm text-slate-400 line-through">Rp 69.000</div>
+	          <div class="text-xl font-bold text-white">Mulai dari Rp 49.000</div>
+	        </div>
+	        <div class="text-xs text-slate-500 mb-4">Promo berakhir dalam:</div>
+	        <div class="flex justify-center gap-2 mb-6">
+	          <div class="bg-[#010603] border border-red-500/50 rounded-lg px-3 py-1 text-red-400 font-mono font-bold" id="popupCountdownHours">00</div>
+	          <span class="text-red-400 font-bold">:</span>
+	          <div class="bg-[#010603] border border-red-500/50 rounded-lg px-3 py-1 text-red-400 font-mono font-bold" id="popupCountdownMins">00</div>
+	          <span class="text-red-400 font-bold">:</span>
+	          <div class="bg-[#010603] border border-red-500/50 rounded-lg px-3 py-1 text-red-400 font-mono font-bold" id="popupCountdownSecs">00</div>
+	        </div>
+	        <a href="#pricing-section" onclick="closeExitPopup()" class="block w-full py-3 bg-[#10b981] hover:bg-emerald-400 text-[#010603] font-bold text-base rounded-xl transition-all text-center mb-3">
+	          Ya, Saya Mau Promo Ini!
+	        </a>
+	        <button onclick="closeExitPopup()" class="text-xs text-slate-500 hover:text-slate-300">Tidak, saya mau keluar</button>
+	      </div>
+	    </div>
+	  </div>
+
+	</body>
+	</html>
